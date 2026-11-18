@@ -1,4 +1,4 @@
-\documentclass[11pt, dvipdfmx]{article}
+\documentclass[11pt, dvipdfmx]{ujreport}
 
 \usepackage[margin=35truemm]{geometry} % 余白を35mmに設定
 \usepackage{tikz-feynhand}
@@ -9,7 +9,7 @@
 \usepackage{physics}      % 物理学の数式用マクロ (bra, ket, dvなど)
 \usepackage{bm}           % 太字の数式 \bm{}
 \usepackage{simplewick}   % Wick縮約 \contraction
-% \usepackage{showkeys}  % ラベル名をPDFに表示（下書き時のみ有効にする）
+\usepackage{showkeys}  % ラベル名をPDFに表示（下書き時のみ有効にする）
 % --- 図や色、レイアウト関連のパッケージ ---
 \usepackage{graphicx}     % 図の挿入
 \usepackage{tikz}         % 図形描画
@@ -18,6 +18,7 @@
 \usepackage{siunitx}      % 単位をきれいに表示 \SI{100}{\kilo\gram}など
 \usepackage{ascmac}       % itemboxなどの囲み枠
 \usepackage{amssymb}      % 数学記号 (\becauseなど)
+\usepackage{mathrsfs}     % 花文字 \mathscr
 \usepackage{lastnum}
 \numberwithin{equation}{section}
 % --- その他 ---
@@ -25,6 +26,8 @@
 \newcommand{\intinf}{\int_{-\infty}^\infty}
 \newcommand{\pathint}{\int \mathcal{D}\varphi}
 \newcommand{\blankline}{\par\vspace{\baselineskip}} % 1行分の空白を入れて段落を分ける
+\newcommand{\lhsm}{( \mathrm{LHS})}
+\newcommand{\rhsm}{( \mathrm{RHS})}
 \newenvironment{note}{
     \vspace{1ex} % 上部の余白（お好みで調整）
     \par\footnotesize\noindent\textbf{【注】}
@@ -104,55 +107,59 @@
 \author{小武}
 \date{\today}
 \maketitle
-\section{A first look at string}
-\subsection{The open string spectrum}
+\setcounter{secnumdepth}{3} % subsubsectionまで番号を付ける
+\setcounter{tocdepth}{3}    % 目次にsubsubsectionまで載せる
+\tableofcontents
+
+\chapter{光円錐ゲージ}
+\section{開弦のスペクトル (The open string spectrum)}
 ここでは、開弦のスペクトルを光円錐ゲージを用いて考察する。
 光円錐ゲージを用いることによって、Diff$\times$Weyl対称性を固定することができる。
 まず光円錐座標を定義する。
 \begin{mydef}{光円錐座標}{light cone coordinates}
-    D次元座標から、光円錐座標を次のように定義する。
+    $D$次元時空の座標$x^\mu\ (\mu=0,1,\dots,D-1)$から、光円錐座標を次のように定義する。
 \begin{align}
-    x^\pm = \frac{1}{\sqrt{2}}(x^0 \pm x^{D-1})
+    x^\pm = \frac{1}{\sqrt{2}}(x^0 \pm x^{1})
 \end{align}
+残りの横方向の座標$x^i\ (i=2,\dots,D-1)$はそのまま用いる。
 \end{mydef}
-この計量を使って、光円錐座標における計量を求めると次のようになる。
+計量$\eta_{\mu\nu}=\mathrm{diag}(-1,1,\dots,1)$を使って、光円錐座標における内積と添字の上げ下げを求めると次のようになる。
 \begin{align}
     &a^\mu b_\mu=-a^+ b^--a^-b^+ + a^i b^i\\
     &a_+=-a^-,  \ a_-=-a^+, \ a_i=a^i
 \end{align}
-世界面の各点$\tau$が時空座標$x^+$に等しくなるように設定する。これにより$x^+$を、$p^-$はエネルギーの
-表す。
-\\\\
+世界面の時間座標$\tau$を時空座標$x^+$に等しくとる。これにより$x^+$が時間の役割を果たし、$x^+$方向の並進を生成する$p^-=-p_+$がエネルギー(ハミルトニアン)の役割を果たす。
+\blankline
 ポリヤコフ作用の冗長性を固定するためにゲージを選択する。
-それにより次の3つの関係が成り立っていることに注意する。
+具体的には次の3つの条件を課す。
 \begin{align}
     X^+=\tau,\label{gauge cond. 1}\\
     \partial_\sigma h_{\sigma\sigma}=0,\label{gauge cond. 2}\\
     \det h_{ab}=-1.\label{gauge cond. 3}
 \end{align}
-この選び方が可能なことの根拠を確認しておこう。$\tau$は最初の式のようにとっているので、$f=h_{\sigma\sigma}(-\det h_{ab})^{-1/2}$とすると
+この選び方が可能なことの根拠を確認しておこう。まず\eqref{gauge cond. 1}は$\tau$の取り方を決める条件である。$\tau$を固定したまま$\sigma\to\sigma'(\tau,\sigma)$と座標を取り替える自由度が残っている。$f=h_{\sigma\sigma}(-\det h_{ab})^{-1/2}$とすると
 次の式が成り立つ。
 \begin{align}
     f'd\sigma'=\qty(\pdv{\sigma}{\sigma'})^2h_{\sigma\sigma}\qty(\pdv{\sigma}{\sigma'})^{-1}(\sqrt{-\det h_{ab}})^{-1}\qty(\pdv{\sigma}{\sigma'})^{-1}d\sigma=fd\sigma
 \end{align}
 \begin{note}
 計量はヤコビ行列$J$を用いて$h'=J^ThJ$と変換される。
-今、$\tau$の取り方からヤコビ行列は次のようになっている。
+今、$\tau$の取り方($\tau'=\tau$)からヤコビ行列は次のようになっている。
 \begin{align}
-    J=\mqty(\pdv{\tau}{\tau'} & \pdv{\tau}{\sigma'} \\ \pdv{\sigma}{\tau'} & \pdv{\sigma'}{\sigma})=\mqty(1 & 0 \\ \pdv{\sigma}{\tau'} & \pdv{\sigma}{\sigma'})
+    J=\mqty(\pdv{\tau}{\tau'} & \pdv{\tau}{\sigma'} \\ \pdv{\sigma}{\tau'} & \pdv{\sigma}{\sigma'})=\mqty(1 & 0 \\ \pdv{\sigma}{\tau'} & \pdv{\sigma}{\sigma'})
 \end{align}
-これにより変換性が決まるのである。
+したがって$h'_{\sigma\sigma}=(\partial\sigma/\partial\sigma')^2h_{\sigma\sigma}$、$\det h'=(\det J)^2\det h=(\partial\sigma/\partial\sigma')^2\det h$となり、上の変換性が決まるのである。
 \end{note}
-この性質を用いて、不変な長さを$fd\sigma=dl$と定義すると
-$\sigma$を$\int dl$に比例するようにパラメータを選ぶことができる。
-この時$f=dl/d\sigma$は$\sigma$によらないが$\tau$には依存することに注意する。
-これはつまり、全体の長さの$\int dl$が$\tau$に依存することを意味している。
-最後に、ワイル変換を行うことにより、$\det h_{ab}=-1$が保たれる。
-$f$はワイル変換の下で不変であるため、$\partial_\sigma h_{\sigma\sigma}=0$となる。
+つまり$fd\sigma$は$\sigma$の取り替えに対して不変である。この不変な長さを$dl=fd\sigma$と定義し、
+$\sigma$が$\int dl$に比例するように座標を選ぶ。
+この時$f=dl/d\sigma$は$\sigma$によらないが、$\tau$には依存してよいことに注意する。
+これは、弦全体の長さ$\int dl$が$\tau$に依存しうることを反映している。
+最後に、ワイル変換によって$\det h_{ab}=-1$とすることができる。
+$f$はワイル変換の下で不変なので、$\det h_{ab}=-1$のもとで$f=h_{\sigma\sigma}$は$\sigma$によらず、$\partial_\sigma h_{\sigma\sigma}=0$となる。
 これで全ての条件が同時に成り立つことが確認できた。
 \blankline
 \eqref{gauge cond. 3}の条件を$h_{\sigma\sigma}$について解く。
-$h_{\sigma\sigma}$は\eqref{gauge cond. 2}から$\sigma$に依存しないので、計量の中で独立なものは$h_{\sigma\sigma}(\tau),h_{\sigma\tau}$のみである。
+$h_{\sigma\sigma}$は\eqref{gauge cond. 2}から$\sigma$に依存しないので、計量の中で独立なものは$h_{\sigma\sigma}(\tau),h_{\sigma\tau}(\tau,\sigma)$のみである($h_{\tau\tau}$は$\det h_{ab}=-1$から決まる)。
 よって、逆行列は次のように書くことができる。
 \begin{align}
     h^{ab}=\mqty(h^{\tau\tau}&h^{\tau\sigma}\\h^{\sigma\tau} & h^{\sigma\sigma})=\frac{1}{\det h_{ab}}\mqty(h_{\sigma\sigma} & -h_{\sigma\tau} \\ -h_{\sigma\tau} & h_{\tau\tau})=\mqty(-h_{\sigma\sigma} & h_{\sigma\tau} \\ h_{\sigma\tau} & h_{\sigma\sigma}^{-1}(1-h_{\sigma\tau}^2))
@@ -180,56 +187,62 @@ Y^-(\tau,\sigma) &= X^-(\tau,\sigma) - x^-(\tau)
     \begin{align}
         L=-\frac{1}{4\pi\alpha'}\int d\sigma \sqrt{-h}h^{ab}\partial_a X^\mu \partial_b X_\mu
     \end{align}
-    ここで、$\det h_{ab}=-1$を用いると、次のように書くことができる。
+    ここで、$\det h_{ab}=-1$($\sqrt{-h}=1$)を用い、$\partial_\tau X^+=1,\ \partial_\sigma X^+=0$に注意すると、次のように書くことができる。
     \begin{align}
-        L=&-\frac{1}{4\pi\alpha'}\int d\sigma h^{\tau\tau}\partial_\tau X^\mu \partial_\tau X_\mu + 2h^{\tau\sigma}\partial_\tau X^\mu \partial_\sigma X_\mu + h^{\sigma\sigma}\partial_\sigma X^\mu \partial_\sigma X_\mu\notag\\
-        =&-\frac{1}{4\pi\alpha'}\int d\sigma\Bigg[-h_{\sigma\sigma}\qty(-2\partial_\tau X^-\partial_\tau X^+ + \partial_\tau X^i \partial_\tau X^i) + h_{\sigma\tau}\qty(-\partial_\sigma X^- \partial_\tau X^+ + \partial_\tau X^i \partial_\sigma X^i) \notag\\
-        & \hspace{2em}+h_{\tau\sigma}\qty(-\partial_\tau X^- \partial_\sigma X^+ + \partial_\sigma X^i \partial_\tau X^i) + h_{\sigma\sigma}^{-1}\qty(1-h_{\sigma\tau}^2)\qty(-2\partial_\sigma X^- \partial_\sigma X^+ + \partial_\sigma X^i \partial_\sigma X^i)\Bigg]\notag\\
-        =&-\frac{1}{4\pi\alpha'}\int d\sigma\Bigg[-h_{\sigma\sigma}\qty(-2\partial_\tau X^-+ \partial_\tau X^i \partial_\tau X^i) + h_{\sigma\tau}\qty(-2\partial_\sigma X^-  + \partial_\tau X^i \partial_\sigma X^i) \notag\\
-        &\ \ \ +h_{\tau\sigma}\qty( \partial_\sigma X^i \partial_\tau X^i) + h_{\sigma\sigma}^{-1}\qty(1-h_{\sigma\tau}^2) \partial_\sigma X^i \partial_\sigma X^i\Bigg]\notag
+        L=&-\frac{1}{4\pi\alpha'}\int d\sigma \qty(h^{\tau\tau}\partial_\tau X^\mu \partial_\tau X_\mu + 2h^{\tau\sigma}\partial_\tau X^\mu \partial_\sigma X_\mu + h^{\sigma\sigma}\partial_\sigma X^\mu \partial_\sigma X_\mu)\notag\\
+        =&-\frac{1}{4\pi\alpha'}\int d\sigma\Bigg[-h_{\sigma\sigma}\qty(-2\partial_\tau X^-\partial_\tau X^+ + \partial_\tau X^i \partial_\tau X^i) \notag\\
+        & \hspace{2em}+2h_{\sigma\tau}\qty(-\partial_\sigma X^- \partial_\tau X^+ -\partial_\tau X^- \partial_\sigma X^+ + \partial_\tau X^i \partial_\sigma X^i) \notag\\
+        & \hspace{2em}+ h_{\sigma\sigma}^{-1}\qty(1-h_{\sigma\tau}^2)\qty(-2\partial_\sigma X^- \partial_\sigma X^+ + \partial_\sigma X^i \partial_\sigma X^i)\Bigg]\notag\\
+        =&-\frac{1}{4\pi\alpha'}\int d\sigma\Bigg[h_{\sigma\sigma}\qty(2\partial_\tau X^- - \partial_\tau X^i \partial_\tau X^i) - 2h_{\sigma\tau}\qty(\partial_\sigma X^-  - \partial_\tau X^i \partial_\sigma X^i) \notag\\
+        &\hspace{2em} + h_{\sigma\sigma}^{-1}\qty(1-h_{\sigma\tau}^2) \partial_\sigma X^i \partial_\sigma X^i\Bigg]\notag
     \end{align}
-ここで、$x^-(\tau),Y^-(\tau,\sigma)$を導入する.
-$X^-=x^-(\tau)+Y^-(\tau,\sigma)$を代入すると、次のように書き換えることができる。
-\begin{align}   
-    L=&-\frac{1}{4\pi\alpha'}\int d\sigma\Bigg[-h_{\sigma\sigma}\qty(-2\partial_\tau x^-+ \partial_\tau X^i \partial_\tau X^i) + h_{\sigma\tau}\qty(-2\partial_\sigma Y^-  + \partial_\tau X^i \partial_\sigma X^i) \notag\\
-    &\hspace{2em} + h_{\tau\sigma}\qty( \partial_\sigma X^i \partial_\tau X^i) + h_{\sigma\sigma}^{-1}\qty(1-h_{\sigma\tau}^2) \partial_\sigma X^i \partial_\sigma X^i\Bigg]\notag
-\end{align}
+ここで、$x^-(\tau),Y^-(\tau,\sigma)$を導入し、
+$X^-=x^-(\tau)+Y^-(\tau,\sigma)$を代入する。
+$h_{\sigma\sigma}$は$\sigma$によらないので$\int d\sigma\, h_{\sigma\sigma}\partial_\tau X^- = h_{\sigma\sigma}\partial_\tau\int d\sigma X^- = \ell h_{\sigma\sigma}\partial_\tau x^-$となり($\int_0^\ell d\sigma\, Y^-=0$)、第1項では$X^-$を$x^-$に置き換えてよい。
+また、$x^-$は$\sigma$によらないので$\partial_\sigma X^-=\partial_\sigma Y^-$である。
 これにより、\eqref{light gauge poly action}が得られる。
 \end{note}
-$Y^-$に関して、時間微分項がないので、$Y^-$は非動的な変数である。
-その代わりラグランジュの未定乗数のように扱うことができて、つまり$\partial_\sigma^2 h_{\sigma\tau}=0$で
-あることがわかる。(変分による微分がつき、それらを部分積分すれば良い。)
+$Y^-$は時間微分を含まないので、非動的な変数である。
+その代わりラグランジュの未定乗数のように扱うことができる。$Y^-$を含む項$\frac{1}{2\pi\alpha'}\int d\sigma\, h_{\sigma\tau}\partial_\sigma Y^-$を部分積分すると$-\frac{1}{2\pi\alpha'}\int d\sigma\, (\partial_\sigma h_{\sigma\tau})Y^-$となる。$Y^-$は$\int d\sigma\, Y^-=0$を満たす任意の関数なので、これを変分すると$\partial_\sigma h_{\sigma\tau}$は$\sigma$によらない定数でなければならない。すなわち
+\begin{align}
+    \partial_\sigma^2 h_{\sigma\tau}=0
+\end{align}
+であることがわかる。
 \blankline
-ここで、作用の停留条件から出てくるノイマン境界条件を次のように書き直すことができる。
+次に、作用の停留条件から出てくるノイマン境界条件$h^{\sigma a}\partial_a X^\mu=0$を考える。$\det h_{ab}=-1$より$h^{\sigma\tau}=h_{\tau\sigma},\ h^{\sigma\sigma}=-h_{\tau\tau}$なので、次のように書き直すことができる。
 
 \begin{align}
     h_{\tau\sigma}\partial_\tau X^\mu-h_{\tau\tau}\partial_\sigma X^\mu = 0 \quad \text{(at the boundary)}
 \end{align}
-ここで、$\mu=+$を選ぶと
+ここで、$\mu=+$を選ぶと($\partial_\tau X^+=1,\ \partial_\sigma X^+=0$)
 \begin{align}
     h_{\tau\sigma}=0\quad \text{(at the boundary)}
 \end{align}
-を得ることができる。2階微分が0であったことを踏まると、$h_{\tau\sigma}$はたかだか2次式であり、境界条件から定数項が0で、$\sigma=l$でも同様から1次の係数も0である。
-$\mu=i$を選ぶと、
+を得ることができる。$\partial_\sigma^2 h_{\sigma\tau}=0$であったことを踏まえると、$h_{\tau\sigma}$は$\sigma$のたかだか1次式であり、$\sigma=0$での境界条件から定数項が0、$\sigma=\ell$での境界条件から1次の係数も0である。よって至るところで
 \begin{align}
-    \partial_\tau X^i = 0 \quad \text{(at the boundary)}\label{light cone Neumann}
+    h_{\tau\sigma}=0
 \end{align}
-を得る。
+となる。
+$\mu=i$を選ぶと、$h_{\tau\sigma}=0$かつ$h_{\tau\tau}=-h_{\sigma\sigma}^{-1}\neq0$より
+\begin{align}
+    \partial_\sigma X^i = 0 \quad \text{(at the boundary)}\label{light cone Neumann}
+\end{align}
+を得る。これは横方向の座標に対する通常のノイマン境界条件である。
 これらを踏まえるとラグランジアンは次のように書き直せる。
 \begin{align}
-    L=-\frac{l}{2\pi \alpha'}h_{\sigma\sigma}\partial_\tau x^-+\frac{1}{4\pi\alpha'}\int d\sigma h_{\sigma\sigma} \partial_\tau X^i \partial_\tau X^i-h_{\sigma\sigma}^{-1}  \partial_\sigma X^i \partial_\sigma X^i
+    L=-\frac{\ell}{2\pi \alpha'}h_{\sigma\sigma}\partial_\tau x^-+\frac{1}{4\pi\alpha'}\int_0^\ell d\sigma \qty(h_{\sigma\sigma} \partial_\tau X^i \partial_\tau X^i-h_{\sigma\sigma}^{-1}  \partial_\sigma X^i \partial_\sigma X^i)
 \end{align}
 \begin{note}
-    \eqref{light gauge poly action}の1項目は$\sigma$依存性がないため積分し、他に2項目と5項目が残った。
+    \eqref{light gauge poly action}で$h_{\sigma\tau}=0$とおくと$Y^-$を含む項は消え、$h_{\sigma\sigma}\partial_\tau x^-$の項は$\sigma$依存性がないので積分して$\ell$倍になる。残りの2項が$X^i$の項である。
 \end{note}
 $x^-$に共役な運動量は
 \begin{align}
-    p_{-} = -p^+=\frac{\partial L}{\partial (\partial_\tau x^-)} = -\frac{l}{2\pi \alpha'} h_{\sigma\sigma}
+    p_{-} = -p^+=\frac{\partial L}{\partial (\partial_\tau x^-)} = -\frac{\ell}{2\pi \alpha'} h_{\sigma\sigma}
 \end{align}
 同様に、$X^i$に共役な運動量密度は
 \begin{align}
     \Pi^i = \frac{\partial L}{\partial (\partial_\tau X^i)} = \frac{1}{2\pi\alpha'} h_{\sigma\sigma} \partial_\tau X^i
-    =\frac{p^+}{l}\partial_\tau X^i
+    =\frac{p^+}{\ell}\partial_\tau X^i
 \end{align}
 とかけることがわかる。
 \blankline
@@ -237,31 +250,31 @@ $x^-$に共役な運動量は
 \begin{align}
     H=&p_-\partial_\tau x^- + \int d\sigma (\Pi_i \partial_\tau X^i )- L\notag\\
 =&\int d\sigma  (\Pi_i \partial_\tau X^i - \frac{1}{4\pi \alpha'}\qty{ h_{\sigma\sigma}\partial_\tau X^i \partial_\tau X^i-h_{\sigma\sigma}^{-1}  \partial_\sigma X^i \partial_\sigma X^i})\notag\\
-=&\int d\sigma  \qty(\Pi^i\frac{l}{p^+}\Pi^i-\frac{1}{4\pi \alpha'} \qty{ \frac{p^+2\pi\alpha'}{l}\frac{l^2}{(p^+)^2}\Pi^i\Pi^i-\frac{l}{2\pi\alpha'p^+}  \partial_\sigma X^i \partial_\sigma X^i})\notag\\
+=&\int d\sigma  \qty(\Pi^i\frac{\ell}{p^+}\Pi^i-\frac{1}{4\pi \alpha'} \qty{ \frac{p^+2\pi\alpha'}{\ell}\frac{\ell^2}{(p^+)^2}\Pi^i\Pi^i-\frac{\ell}{2\pi\alpha'p^+}  \partial_\sigma X^i \partial_\sigma X^i})\notag\\
 =&\frac{\ell}{4\pi\alpha' p^+} \int_0^{\ell} d\sigma \left( 2\pi\alpha' \Pi^i \Pi^i + \frac{1}{2\pi\alpha'} \partial_\sigma X^i \partial_\sigma X^i \right)\label{light cone hamiltonian}
 \end{align}
 これは$D-2$自由場$X^i$に対するハミルトニアンと同じである。ここでは$p^+$が保存量(時間によらない)である。
 ハミルトン方程式より運動方程式は次のようになる。
 \begin{align}
     \partial_\tau x^-=\frac{\delta H}{\delta p_-}, \quad\partial_\tau p^+ = -\frac{\delta H}{\delta x^-}=0, \notag\\
-    \partial_\tau X^i = \frac{\delta H}{\delta \Pi^i} = \frac{l}{ p^+} \Pi^i, \quad
-    \partial_\tau \Pi^i = -\frac{\delta H}{\delta X^i} = \frac{l}{4\pi^2\alpha'^2 p^+} \partial_\sigma^2 X^i
+    \partial_\tau X^i = \frac{\delta H}{\delta \Pi^i} = \frac{\ell}{ p^+} \Pi^i, \quad
+    \partial_\tau \Pi^i = -\frac{\delta H}{\delta X^i} = \frac{\ell}{4\pi^2\alpha'^2 p^+} \partial_\sigma^2 X^i
 \end{align}
 
-これにより波動方程式が成り立つことがわかる。
+これにより波動方程式が成り立つことがわかる。これは光円錐に使われていない$D-2$個の各空間座標に対して成り立つことに注意する。
 \begin{align}
-    \partial_\tau^2 X^i=\frac{l}{p^+}\partial_\tau \Pi^i =  \frac{l^2}{(2\pi\alpha' p^+)^2} \partial_\sigma^2 X^i=c^2\partial_\sigma^2 X^i
+    \partial_\tau^2 X^i=\frac{\ell}{p^+}\partial_\tau \Pi^i =  \frac{\ell^2}{(2\pi\alpha' p^+)^2} \partial_\sigma^2 X^i=c^2\partial_\sigma^2 X^i
 \end{align}
-ここで$c=\frac{l}{2\pi\alpha' p^+}$と置いている。
-相互作用は光円錐ゲージでは扱わないので、$l$を$p^+$に比例するように座標系をとれば、$c=1$とできる。
-ここで$p^+$は長さに比例した量であり、保存量であったことを考えると$l$は時間によらず一定である。
+ここで$c=\frac{\ell}{2\pi\alpha' p^+}$と置いている。
+$\sigma$の座標範囲$\ell$はまだ自由に選べるので、$\ell=2\pi\alpha'p^+$と選べば$c=1$とできる。
+$p^+$は保存量なので、このとき$\ell$は時間によらず一定である(ここでは自由な弦だけを考えるのでこの選び方でよい。相互作用を考える場合は$\ell\propto p^+$となる長さの異なる弦をつなぐ必要がある)。
 \begin{note}
-    $c = 1$ と選ぶことは、世界面の計量を平坦なミンコフスキー計量に決めることと同じです。
+    $c = 1$ と選ぶことは、$h_{\sigma\sigma}=2\pi\alpha'p^+/\ell=1$、すなわち($h_{\sigma\tau}=0$と合わせて)世界面の計量を平坦なミンコフスキー計量$h_{ab}=\mathrm{diag}(-1,1)$に決めることと同じである。
 \end{note}
 横座標は自由場として扱われ、波動方程式に従うことから通常の展開を行うことができる。
-\eqref{light cone Neumann}式を満たすことに気をつけて次のように展開を行う。
+ノイマン境界条件\eqref{light cone Neumann}式を満たすことに気をつけて次のように展開を行う。
 \begin{align}
-    X^i(\tau,\sigma) = x^i +\frac{p^i}{p^+}\tau +i(2\alpha')^{1/2} \sum_{n\neq 0} \frac{1}{n} \alpha_n^i e^{-in\pi c \tau/l} \cos\frac{n\pi\sigma}{l}\label{fourie expansion}
+    X^i(\tau,\sigma) = x^i +\frac{p^i}{p^+}\tau +i(2\alpha')^{1/2} \sum_{n\neq 0} \frac{1}{n} \alpha_n^i e^{-in\pi c \tau/\ell} \cos\frac{n\pi\sigma}{\ell}\label{fourie expansion}
 \end{align}
 $X^i$は実であるので、
 \begin{align}
@@ -269,11 +282,11 @@ $X^i$は実であるので、
 \end{align}
 が成り立つ。また、重心と全運動量として次を定義する。
 \begin{align}
-    x^i=&\frac{1}{l}\int_0^ld \sigma \ X^i(\tau,\sigma)\\
-    p^i=&\frac{1}{l}\int_0^ld \sigma \ \Pi^i=\frac{p^+}{l}\int d\sigma \ \partial_\tau X^i
+    x^i=&\frac{1}{\ell}\int_0^\ell d \sigma \ X^i(\tau,\sigma)\Big|_{\tau=0}\\
+    p^i=&\int_0^\ell d \sigma \ \Pi^i=\frac{p^+}{\ell}\int_0^\ell d\sigma \ \partial_\tau X^i
 \end{align}
 \blankline
-量子化をするため、同時刻正隼交換関係をかす。
+量子化をするため、同時刻正準交換関係を課す。
 \begin{align}
     [x^-,p^+]=i\eta^{-+}=&-i\\
     [X^i(\sigma),\Pi^j(\sigma')]=&i\delta^{ij}\delta(\sigma-\sigma')
@@ -285,37 +298,31 @@ $X^i$は実であるので、
     [\alpha_m^i, \alpha_n^j] =& m \delta^{ij} \delta_{m+n,0}\label{anihilation commutator}
 \end{align}
 \begin{note}
-    ここではこの交換関係の導出は行わないが、確認としてフーリエ成分に対する交換関係が正しいことを示す。
+    ここではこの交換関係の導出は行わないが、確認としてフーリエ成分に対する交換関係から正準交換関係が再現されることを示す。
+    同時刻$\tau$で考える。$\Pi^j=\frac{p^+}{\ell}\partial_\tau X^j$であるから
+    \begin{align*}
+        \Pi^j(\sigma')=\frac{p^j}{\ell}+\frac{p^+}{\ell}(2\alpha')^{1/2}\frac{\pi c}{\ell}\sum_{m\neq0}\alpha_m^j e^{-im\pi c\tau/\ell}\cos\frac{m\pi\sigma'}{\ell}
+    \end{align*}
+    である。ゼロモードと振動子は交換するので
     \begin{lalign}
     [X^i(\sigma), \Pi^j(\sigma')]
-&= \Big[ x^i + \frac{p^i}{p^+}\tau
-   + i(2\alpha')^{1/2} \sum_{n\neq 0} \frac{1}{n}
-     \alpha_n^i e^{-in\pi c \tau/l} \cos\frac{n\pi\sigma}{l}, \\
-&\qquad \frac{p^+}{l}\,\partial_\tau \qty( \frac{p^j}{p^+}\tau
-   + i(2\alpha')^{1/2} \sum_{n\neq 0} \frac{1}{n}
-     \alpha_n^j e^{-in\pi c \tau/l} \cos\frac{n\pi\sigma'}{l} ) \Big] \\
-&= \Big[ x^i + \frac{p^i}{p^+}\tau
-   + i(2\alpha')^{1/2} \sum_{n\neq 0} \frac{1}{n}
-     \alpha_n^i e^{-in\pi c \tau/l} \cos\frac{n\pi\sigma}{l}, \\
-&\qquad \frac{p^+}{l} \qty( \frac{p^j}{p^+}
-   + i(2\alpha')^{1/2} \sum_{n\neq 0} \frac{-in\pi c}{nl}
-     \alpha_n^j e^{-in\pi c \tau/l} \cos\frac{n\pi\sigma'}{l} ) \Big] \\
-&= [x^i, p^j/l] + \sum_{n\neq 0} \frac{1}{n} \frac{p^+}{l} i(2\alpha')^\frac{-in\pi c}{l} [\alpha_n^i, \alpha_{-n}^j] \cos\frac{n\pi\sigma}{l} \cos\frac{n\pi\sigma'}{l} \\
-&= [x^i, p^j/l] + \sum_{n\neq 0} \frac{1}{n} \frac{p^+}{l} i(2\alpha')\frac{-in\pi c}{l} n \delta^{ij} \delta_{n+(-n),0} \cos\frac{n\pi\sigma}{l} \cos\frac{n\pi\sigma'}{l} \\
-&= [x^i, p^j/l] + \sum_{n>0} \frac{2p^+}{l} (2\alpha') \frac{\pi c}{l} \delta^{ij} \cos\frac{n\pi\sigma}{l} \cos\frac{n\pi\sigma'}{l} \\
-&=  \delta^{ij} \delta(\sigma-\sigma')
+&= \frac{1}{\ell}[x^i, p^j] + i(2\alpha')\frac{p^+\pi c}{\ell^2}\sum_{n,m\neq 0} \frac{1}{n} [\alpha_n^i, \alpha_{m}^j]\, e^{-i(n+m)\pi c\tau/\ell} \cos\frac{n\pi\sigma}{\ell} \cos\frac{m\pi\sigma'}{\ell} \\
+&= \frac{i\delta^{ij}}{\ell} + i(2\alpha')\frac{p^+\pi c}{\ell^2}\sum_{n\neq 0} \frac{1}{n}\, n\, \delta^{ij} \cos\frac{n\pi\sigma}{\ell} \cos\frac{n\pi\sigma'}{\ell} \\
+&= i\delta^{ij}\qty(\frac{1}{\ell} + \frac{2}{\ell}\sum_{n=1}^\infty \cos\frac{n\pi\sigma}{\ell} \cos\frac{n\pi\sigma'}{\ell} )\\
+&=  i\delta^{ij} \delta(\sigma-\sigma')
 \end{lalign}
-最後の行は間 $[0,\ell]$ 上のノイマン境界条件の固有関数 $\{1, \cos(n\pi\sigma/\ell)\}$ の完全性関係
+2行目では$m=-n$の項のみが残り、時間依存性が打ち消し合うことを用いた。3行目では$c=\ell/(2\pi\alpha'p^+)$より$2\alpha' p^+\pi c/\ell^2=1/\ell$となること、および$n$と$-n$の項が等しいことを用いた。
+最後の行は区間 $[0,\ell]$ 上のノイマン境界条件の固有関数 $\{1, \cos(n\pi\sigma/\ell)\}$ の完全性関係
 
 
 \[\frac{1}{\ell} + \frac{2}{\ell}\sum_{n=1}^{\infty}\cos\frac{n\pi\sigma}{\ell}\cos\frac{n\pi\sigma'}{\ell} = \delta(\sigma - \sigma') \qquad (0 \le \sigma,\sigma' \le \ell)\]を用いた。
 \end{note}
-さらに各$m,i$に対して、調和振動子代数を満たすように再規格化を行う。
+さらに各$m>0$と$i$に対して、調和振動子代数$[a_m^i,a_n^{j\dagger}]=\delta^{ij}\delta_{mn}$を満たすように再規格化を行う。
 \begin{align}
-    \alpha_n^i\sim m^{1/2}a, \ \ \alpha_{-n}^i\sim m^{1/2}a^\dagger
+    \alpha_m^i= m^{1/2}a_m^i, \ \ \alpha_{-m}^i= m^{1/2}a_m^{i\dagger}\qquad(m>0)
 \end{align}
 \blankline
-次に状態との対応を見る。状態$\ket{0;k},k=(k^+,k^i)$は下降演算子が作用した時に消滅する用に定義される。
+次に状態との対応を見る。状態$\ket{0;k},k=(k^+,k^i)$は下降演算子が作用した時に消滅するように定義される。
 また重心運動量の固有状態でもあり、次の式を満たすものである。
 \begin{align}
     &p^+ \ket{0;k} = k^+ \ket{0;k}  \quad
@@ -327,59 +334,58 @@ $X^i$は実であるので、
     \ket{N;k} = \qty[ \prod_{i=2}^{D-1} \prod_{n=1}^{\infty}
   \frac{(\alpha_{-n}^i)^{N_{in}}}{(n^{N_{in}} N_{in}!)^{1/2}} ] \ket{0;k}
 \end{align}
-独立な状態が重心$k^+,k^i$と占有数$N_{in}$によって指定される。重心運動量が点粒子の自由度の程度を表していることが窺える。一方で、調和振動子は無限の内部自由度を持っている。
+独立な状態が重心運動量$k^+,k^i$と占有数$N_{in}$によって指定される。重心運動量の部分は点粒子と同じ自由度を表している。一方で、調和振動子は無限個の内部自由度を与える。
 \blankline
 \eqref{fourie expansion}式を\eqref{light cone hamiltonian}式に代入することにより、ハミルトニアンは調和振動子の形に書き直される。
 \begin{align}
-    H=\frac{p^ip^i}{2p^+}+\frac{1}{2p^+ \alpha'} \sum_{n\neq 0} (\alpha_{-n}^i \alpha_n^i+A)
+    H=\frac{p^ip^i}{2p^+}+\frac{1}{2p^+ \alpha'} \qty(\sum_{n=1}^{\infty} \alpha_{-n}^i \alpha_n^i+A)\label{light cone oscillator hamiltonian}
 \end{align}
-となる。
+となる。ここで$A$は演算子の順序から生じる定数である。
 \begin{note}
-    具体的な計算を行う。
+    具体的な計算を行う。$c=1$、すなわち$\ell=2\pi\alpha'p^+$とすると、$2\pi\alpha'(p^+/\ell)^2=p^+/\ell=1/(2\pi\alpha')$なので
 \begin{lalign}
-H &= \frac{l}{4\pi\alpha' p^+} \int_0^{l} d\sigma
+H &= \frac{\ell}{4\pi\alpha' p^+} \int_0^{\ell} d\sigma
   \qty( 2\pi\alpha' \Pi^i \Pi^i
   + \frac{1}{2\pi\alpha'} \partial_\sigma X^i \partial_\sigma X^i ) \\
-&= \frac{l}{4\pi\alpha' p^+} \int_0^{l} d\sigma \,
-  \Bigg[ 2\pi\alpha' \qty(\frac{p^+}{l})^2 \nonumber \\
-&\qquad \times \qty( \frac{p^i}{p^+}
-  + i(2\alpha')^{1/2} \sum_{n\neq 0} \frac{1}{n}
-    \alpha_n^i\, \partial_\tau e^{-in\pi c \tau/l}
-    \cos\frac{n\pi\sigma}{l} )^2 \nonumber \\
-&\qquad + \frac{1}{2\pi\alpha'} \qty[ \partial_\sigma \qty( x_0^i + \frac{p^i}{p^+}\tau
-   + i(2\alpha')^{1/2} \sum_{n\neq 0} \frac{1}{n}
-   \alpha_n^i e^{-in\pi c \tau/l} \cos\frac{n\pi\sigma}{l} ) ]^2 \Bigg]\\
-   &=\frac{l}{4\pi\alpha' p^+} \int_0^{l} d\sigma \,
-  \Bigg[ 2\pi\alpha' \qty(\frac{p^+}{l})^2 \nonumber \\
-&\qquad \times \qty( \qty(\frac{p^i}{p^+})^2
-  + \qty(i(2\alpha')^{1/2} \sum_{n\neq 0} \frac{1}{n}
-    \alpha_n^i\, \frac{-in\pi c}{l} e^{-in\pi c \tau/l}
-    \cos\frac{n\pi\sigma}{l} )^2)\\
-  &\quad + \frac{1}{2\pi\alpha'}   \qty( i(2\alpha')^{1/2} \sum_{n\neq 0} \frac{1}{n}
-   \alpha_n^i e^{-in\pi c \tau/l} \frac{n\pi}{l}\sin\frac{n\pi\sigma}{l} )^2 \Bigg]\\
-   &=\frac{p^ip^i}{2p^+}+\frac{l}{4\pi^2\alpha' p^+}\int _0^{l} d\sigma \qty(\frac{\pi}{l})^2\frac{1}{2}(\alpha^i_n\alpha^i_{-n}+\alpha^i_{-n}\alpha^i_n)
+&= \frac{1}{4\pi\alpha'} \int_0^{\ell} d\sigma \,
+  \qty[ (\partial_\tau X^i)^2 + (\partial_\sigma X^i)^2 ]
 \end{lalign}
-ここで昇降演算子の交換関係を用いると次のように書き直せる。
+となる。展開\eqref{fourie expansion}から
+\begin{align*}
+    \partial_\tau X^i&=\frac{p^i}{p^+}+(2\alpha')^{1/2}\frac{\pi}{\ell}\sum_{n\neq0}\alpha_n^i e^{-in\pi\tau/\ell}\cos\frac{n\pi\sigma}{\ell},\\
+    \partial_\sigma X^i&=-i(2\alpha')^{1/2}\frac{\pi}{\ell}\sum_{n\neq0}\alpha_n^i e^{-in\pi\tau/\ell}\sin\frac{n\pi\sigma}{\ell}
+\end{align*}
+である。$n,m\neq0$に対して
+\begin{align*}
+    \int_0^\ell d\sigma\cos\frac{n\pi\sigma}{\ell}\cos\frac{m\pi\sigma}{\ell}=\frac{\ell}{2}(\delta_{n,m}+\delta_{n,-m}),\quad
+    \int_0^\ell d\sigma\sin\frac{n\pi\sigma}{\ell}\sin\frac{m\pi\sigma}{\ell}=\frac{\ell}{2}(\delta_{n,m}-\delta_{n,-m})
+\end{align*}
+および$\int_0^\ell d\sigma\cos(n\pi\sigma/\ell)=0$を用いると、$\alpha_n\alpha_n e^{-2in\pi\tau/\ell}$の項は$(\partial_\tau X)^2$と$(\partial_\sigma X)^2$で打ち消し合い
+\begin{lalign}
+H&=\frac{1}{4\pi\alpha'}\qty[\ell\frac{p^ip^i}{(p^+)^2}+2\alpha'\frac{\pi^2}{\ell}\sum_{n\neq0}\alpha_{-n}^i\alpha_n^i]\\
+&=\frac{p^ip^i}{2p^+}+\frac{1}{4\alpha' p^+}\sum_{n=1}^{\infty}\qty(\alpha_{-n}^i\alpha_n^i+\alpha_{n}^i\alpha_{-n}^i)
+\end{lalign}
+となる。ここで昇降演算子の交換関係$\alpha_{n}^i\alpha_{-n}^i=\alpha_{-n}^i\alpha_{n}^i+n$($i$について和をとると$(D-2)n$)を用いると次のように書き直せる。
 \begin{lalign}
        H=\frac{p^ip^i}{2p^+}+\frac{1}{4\alpha' p^+} \sum_{n=1}^{\infty} (2\alpha_{-n}^i \alpha_n^i+(D-2)n)
 \end{lalign}
-これはある定数$A$を除き、\eqref{light cone hamiltonian}式の形になっている。
+これは$A=\frac{D-2}{2}\sum_{n=1}^\infty n$として\eqref{light cone oscillator hamiltonian}式の形になっている。
 \end{note}
-次にこの定数$A$の表式を決めよう。
-光円錐ゲージとは、ローレンツ対称性が見えにくいゲージ固定である。
-なので、ローレンツ変換の生成子$M^{\mu\nu}$を見つっけることが必要であり、$p^{\mu}$などと正しい交換関係を満たすか確かめる必要がある。
-この結果$A=-1$だとわかり、それは時空次元が$D=26$の時であるときのみ成り立つことが確かめられる。
+次にこの定数$A$の値を決めよう。
+光円錐ゲージは、ローレンツ対称性が見えにくい形のゲージ固定である。
+したがって、ローレンツ変換の生成子$M^{\mu\nu}$を構成し、それが$p^{\mu}$などと正しい交換関係(ローレンツ代数)を満たすか確かめる必要がある。
+この計算を実行すると、ローレンツ代数が閉じるのは$A=-1$かつ時空次元が$D=26$のときのみであることが確かめられる。
 \blankline
-これの説明を試みてみよう。
-$A,D$が間違った値を取る時、ローレンツ対称性が破れることになることの説明も試みてみる。
+ここではその計算は行わず、より簡便な議論でこの結果を説明してみよう。
+$A,D$が間違った値を取る時、ローレンツ対称性が破れることも説明する。
 \blankline
-まず、ハミルトニアンに含まれる交換子由来の定数項は、各調和振動子のモードのゼロ点エネルギー$\frac{1}{2}\omega$をボソン場$X^\mu$に対して足し合わせたものである。
-言い換えると、自然な演算子の順序はいつも平均をとったもの $\tfrac12\omega(aa^{\dagger} + a^\dagger a)$ になり、これは $\omega(a^\dagger a + \tfrac12)$ と同じある。
+まず、ハミルトニアンに含まれる交換子由来の定数項は、各調和振動子のモードのゼロ点エネルギー$\frac{1}{2}\omega$を横方向のボソン場$X^i$($D-2$個)に対して足し合わせたものである。
+言い換えると、自然な演算子の順序は対称化したもの $\tfrac12\omega(aa^{\dagger} + a^\dagger a)$ であり、これは $\omega(a^\dagger a + \tfrac12)$ と同じである。
 ハミルトニアンの中で、$A$は次のような表式をとる。
 \begin{align}
     A=\frac{D-2}{2}\sum_{n=1}^{\infty} n
 \end{align}
-$D-2$とは横方向に足し上げたことに由来する。この表式を見ると、ゼロ点エネルギーの総和は発散することがわかる。理論を正則化し、そのうえで繰り込みの際にローレンツ不変性を保つよう注意深く扱うことで、この和を評価できます。通常は、リーマンゼータ関数の正則化を用いて
+$D-2$は横方向について足し上げたことに由来する。この表式を見ると、ゼロ点エネルギーの総和は発散することがわかる。理論を正則化し、そのうえで繰り込みの際にローレンツ不変性を保つよう注意深く扱うことで、この和を評価できる。結果は、リーマンゼータ関数による正則化を用いて
 \begin{align}
     \sum_{n=1}^{\infty} n = \zeta(-1) = -\frac{1}{12}
 \end{align}
@@ -390,16 +396,17 @@ $D-2$とは横方向に足し上げたことに由来する。この表式を見
 
 \[\sum_{n=1}^\infty n\,e^{-\epsilon n} = \frac{e^{-\epsilon}}{(1-e^{-\epsilon})^2} = \frac{1}{4\sinh^2(\epsilon/2)}\]
 
-となり、$\epsilon \to 0$ で展開すると、$\sinh \frac{\epsilon}{2}=\frac{\epsilon}{2} + O(\epsilon^3)$より
-\[\sum_{n=1}^\infty n\,e^{-\epsilon n} = \frac{1}{4}\cdot \frac{1}{(\frac{\epsilon}{2})^2}\qty(1-\frac{\epsilon^2}{3!2^2})+\cdots=\frac{1}{\epsilon^2} - \frac{1}{12} + O(\epsilon^2)\]
+となり、$\epsilon \to 0$ で展開すると、$\sinh \frac{\epsilon}{2}=\frac{\epsilon}{2}\qty(1 + \frac{1}{3!}\qty(\frac{\epsilon}{2})^2+ O(\epsilon^4))$より
+\[\sum_{n=1}^\infty n\,e^{-\epsilon n} = \frac{1}{4}\cdot \frac{1}{(\frac{\epsilon}{2})^2}\qty(1-\frac{1}{3}\qty(\frac{\epsilon}{2})^2)+\cdots=\frac{1}{\epsilon^2} - \frac{1}{12} + O(\epsilon^2)\]
 
-です。発散する部分 $1/\epsilon^2$ と、有限で $\epsilon$ によらない部分 $-1/12$ にきれいに分かれます。
+となる。発散する部分 $1/\epsilon^2$ と、有限で $\epsilon$ によらない部分 $-1/12$ にきれいに分かれる。
+発散部分は(カットオフ$\epsilon$を世界面上の長さで測ると)弦の長さ$\ell$に比例する寄与になり、世界面の宇宙項に対応する局所的な counterterm で打ち消すことができる。ローレンツ不変性を保つにはこの counterterm を入れる必要があり、有限部分$-1/12$だけが残る。
 \end{note}これにより
 \begin{align}
     A = \frac{D-2}{2} \cdot \left(-\frac{1}{12}\right) = -\frac{D-2}{24}
 \end{align}
-となる。光円錐ゲージでローレンツ対称性を保つためには、$A=-1$である必要があり、これにより$D-2=24$、すなわち$D=26$が導かれる。
-この有限のエネルギーはカシミアエネルギーと呼ばれ、弦が有限の長さを持つことによって生じる。
+となる。後で見るように、光円錐ゲージでローレンツ対称性を保つためには$A=-1$である必要があり、これにより$D-2=24$、すなわち$D=26$が導かれる。
+この有限のエネルギーはカシミールエネルギーと呼ばれ、弦が有限の長さを持つことによって生じる。
 \blankline
 \blankline
 質量殻条件 $p^\mu p_\mu = -m^2$ を光円錐座標で書くと
@@ -409,50 +416,105 @@ $D-2$とは横方向に足し上げたことに由来する。この表式を見
 
 で、$p^- = H$ を代入すると
 \begin{align}
-    m^2=2p^+H - p^ip^i=\frac{1}{\alpha'}\qty(N+\frac{2-D}{24})\label{light cone mass shell}
+    m^2=2p^+H - p^ip^i=&\frac{1}{\alpha'}\qty(N+A)\label{light cone mass shell}\\
+    =&\frac{1}{\alpha'}\qty(N+\frac{2-D}{24})\notag
 \end{align}
-ここで個数演算子を次のように定義すると
+ここで$N$はレベル演算子である。モードごとの個数演算子を次のように定義すると($i$について和はとらない)
 \begin{align}
     N_{in} = a^{i\dagger}_n a^i_n = \frac{1}{n}\alpha^i_{-n}\alpha^i_n
 \end{align}
-$N$次のように定義される。
+$N$は次のように定義される。
 \begin{align}
-    N = \sum_{i=2}^{D-1}\sum_{n=1}^{\infty} nN_{in} = \sum_{n=1}^{\infty}n a^{i\dagger}_n a^i_n = \sum_{n=1}^{\infty} \alpha^i_{-n}\alpha^i_n
+    N = \sum_{i=2}^{D-1}\sum_{n=1}^{\infty} nN_{in} = \sum_{i=2}^{D-1}\sum_{n=1}^{\infty} \alpha^i_{-n}\alpha^i_n
 \end{align}
 ここでいくつかの軽い弦の状態を見てみよう。
 もっとも軽い状態は
 \begin{align}
-    \ket{0;k}\ , \ m^2 = -\frac{2-D}{24\alpha'}
+    \ket{0;k}\ , \ m^2 = \frac{2-D}{24\alpha'}
 \end{align}
-$D>0$の時は質量の2乗が負であり、これはタキオンであることを意味する。
+$D>2$の時は質量の2乗が負であり、これはタキオンであることを意味する。
 場の理論を考えてみると、スカラー場のポテンシャルエネルギーは$\frac{1}{2}m^2\phi^2$であり、
 質量2乗が負であるとは、弦がない状態、所謂真空状態が不安定であることを意味する。
 これは実は重大な問題であり、ボソン弦の中に安定な真空状態があるのかどうかは知られていない。
 \blankline
-次にもっとも低い励起状態に注目する。その状態と質量は次のようにかける。
+次にもっとも低い励起状態に注目する。ここでは$A$と$D$の関係$A=-\frac{D-2}{24}$をいったん忘れ、$A$を未定の定数として扱う。\eqref{light cone mass shell}式の1行目に$N=1$を代入すると、
 \begin{align}
-    \ket{1;k} = \alpha^{i\dagger}_1 \ket{0;k}\ , \ m^2 =  \frac{26-D}{24\alpha'}\label{light cone massless}
+    \ket{1;k} = \alpha^{i}_{-1} \ket{0;k}\ , \ m^2 =  \frac{1+A}{\alpha'}\label{light cone massless}
 \end{align}
-ローレンツ不変性は下記で示すようにある特別な値を取ることが要求される。
-スピン統計はmassless状態かmassive状態かによって異なる。massive状態では座標系を静止系に持っていくことより$p^\mu=(m,0,0,0)$となり、スピンの表現は回転群$SO(D-1)$の表現として分類される。\\
-一方、massless状態では静止系に持っていくことができない。$p^\mu=(E,E,0,\dots,0)$のように選ぶと
-$SO(D-2)$の群に対して状態は不変に保たれる。つまり、内部状態はより小さい回転群$SO(D-2)$の表現として分類される。\\
-massive粒子はスピン$j$によってつまり$SO(3)$の表現として分類され$2j+1$個の状態を持つ。
-massless粒子はヘリシティ$h$によって分類され、それは$SO(2)$の生成子の固有値となっている。
-したがって、ローレンツ不変性だけなら状態は1つであるが、CPT対称性は $\lambda$ を $-\lambda$ に移すので、$\lambda \neq 0$ の場合には2つの状態が必要になる。
+である。以下で示すように、ローレンツ不変性からこの状態の質量はゼロでなければならず、したがって$A=-1$でなければならない。
+\subsection{粒子の内部状態の分類(小群)}
+そのために、ローレンツ不変な理論で粒子の内部状態(スピン)がどのように分類されるかを確認しておく。
+運動量$p^\mu$を持つ1粒子状態$\ket{p,s}$($s$は内部状態のラベル)にローレンツ変換$\Lambda$を作用させると、運動量は$\Lambda p$に移る。
+そこで$p^\mu$を1つ固定し、$p^\mu$を変えないローレンツ変換全体のなす部分群(小群, little group)を考える。小群は$p^\mu$を固定したまま内部状態$s$だけを混ぜるので、
+\emph{同じ運動量$p^\mu$を持つ内部状態は、小群の表現をなしていなければならない}。
+小群が何になるかは、massiveかmasslessかによって異なる。
+\begin{itemize}
+    \item \textbf{massive ($m^2>0$)の場合}:
+    ローレンツ変換で静止系に移ることにより$p^\mu=(m,0,\dots,0)$とできる。これを変えないのは空間方向$x^1,\dots,x^{D-1}$の回転であるから、小群は$SO(D-1)$である。
+    したがって内部状態は$SO(D-1)$の表現として分類される。
+    \item \textbf{massless ($m^2=0$)の場合}:
+    静止系は存在しないが、$p^\mu=(E,E,0,\dots,0)$と選ぶことができる。これを変えない変換として、まず横方向$x^2,\dots,x^{D-1}$の回転$SO(D-2)$がある。
+    (厳密には、これに加えて$p^\mu$を変えない「ヌル回転」$M^{i+}$に相当する生成子があり、小群は$D-2$次元ユークリッド群$ISO(D-2)$となる。しかし、内部状態が有限個の粒子ではこのヌル回転は自明に作用するので、実質的には$SO(D-2)$が残る。)
+    したがって内部状態は、より小さい回転群$SO(D-2)$の表現として分類される。
+\end{itemize}
+例えば$D=4$では、massive粒子はスピン$j$によって、つまり$SO(3)$の表現として分類され、$2j+1$個の状態を持つ。
+massless粒子はヘリシティ$\lambda$によって分類され、それは$SO(2)$の生成子の固有値となっている。
+したがって、ローレンツ不変性だけなら状態は1つでよいが、CPT対称性は $\lambda$ を $-\lambda$ に移すので、$\lambda \neq 0$ の場合には2つの状態が必要になる。光子が($D=4$のmasslessベクトル粒子として)2つの偏極しか持たず、massiveなベクトル粒子(例えば$W$ボソン)が3つの偏極を持つのはこのためである。
 \blankline
-$D$次元では、massiveなベクトル粒子は$D-1$個の状態を持ち、一方でmasslessなベクトル粒子は$D-2$個の状態を持つ。ナイーブに、第一励起状態でmasslessなベクトル粒子$\alpha_{-1}^i \ket{0;k}$が$D-2$個の状態を持つための条件を考えてみる。
-\eqref{light cone massless}式から質量がゼロとなる条件は
+$D$次元に一般化すると、ベクトル粒子は次のようになる。
+\begin{itemize}
+    \item massiveなベクトル粒子は$SO(D-1)$のベクトルとして$D-1$個の状態を持つ。
+    \item masslessなベクトル粒子は$SO(D-2)$のベクトルとして$D-2$個の状態を持つ。
+\end{itemize}
+\subsection{ローレンツ不変性と$A=-1$}
+第一励起状態$\alpha_{-1}^i \ket{0;k}$に戻ろう。この状態は横方向の添字$i=2,\dots,D-1$を持ち、ちょうど$D-2$個の状態からなる。
+光円錐ゲージで明白に見えている対称性は横方向の回転$SO(D-2)$であり、$\alpha^i_{-1}$は$SO(D-2)$のベクトルとして変換する。
+\begin{itemize}
+    \item もし$m^2\neq0$(つまり$A\neq-1$)であったとすると、静止系に移ればこの$D-2$個の状態は$SO(D-1)$の表現をなしていなければならない。
+    ところが$SO(D-1)$の表現を部分群$SO(D-2)$に制限したとき、$SO(D-2)$のベクトルを含む最小の表現は$SO(D-1)$のベクトル($D-1$個の状態)であり、それは
+    \[
+        \mathbf{D-1} = (\mathbf{D-2}) \oplus \mathbf{1}\qquad(\text{左辺は$SO(D-1)$、右辺は$SO(D-2)$の表現})
+    \]
+    と分解する。つまり$SO(D-1)$の表現にまとめるにはスカラー1個分の状態が足りない。
+    レベル$N=1$の状態は$\alpha^i_{-1}\ket{0;k}$しかないので、この足りない1状態を他から補うこともできない。したがって$m^2\neq0$ではローレンツ不変性が破れる。
+    \item 一方$m^2=0$(つまり$A=-1$)であれば、小群は$SO(D-2)$なので、$D-2$個の状態はちょうどmasslessベクトル粒子の正しい自由度になっている。
+\end{itemize}
+以上より、ローレンツ不変性を保つためには第一励起状態がmasslessでなければならず、\eqref{light cone massless}式から
 \begin{align}
-  D = 26\ \quad A=-1
+    A=-1
 \end{align}
-である。
+が必要である。これをゼロ点エネルギーの計算結果$A=-\frac{D-2}{24}$と合わせると
+\begin{align}
+  -\frac{D-2}{24}=-1\quad\Rightarrow\quad D = 26
+\end{align}
+が得られる。
 これは注目するべき結果であり、質量スペクトラムがローレンツ不変性を保つのは時空の次元が$D=26$のときのみであることを表している。
-実は、古典的な理論ではいかなる時空次元でもローレンツ不変性は保たれる。しかし、そこにはアノマリーがある。
+\begin{note}
+    ここでの議論は第一励起状態だけを見た簡便なものである。より直接的には、光円錐ゲージでローレンツ生成子$M^{\mu\nu}$を弦の自由度で構成し、ローレンツ代数を確かめればよい。
+    光円錐ゲージで非自明なのは$M^{i-}$を含む交換子で、ローレンツ代数は$[M^{i-},M^{j-}]=0$を要求する。$A,D$を未定のまま計算すると
+    \begin{align}
+        [M^{i-},M^{j-}]\propto\frac{1}{(p^+)^2}\sum_{m=1}^{\infty}\Delta_m\qty(\alpha^i_{-m}\alpha^j_m-\alpha^j_{-m}\alpha^i_m),\quad
+        \Delta_m=m\,\frac{26-D}{12}+\frac{1}{m}\qty[\frac{D-26}{12}+2(1+A)]
+    \end{align}
+    となることが知られている。これがすべての$m\geq1$で消えるためには、$m$の係数と$1/m$の係数がともに0、すなわち$D=26$かつ$A=-1$でなければならない。
+    上の第一励起状態による議論はこの結果と整合している。
+\end{note}
+\begin{note}
+    レベル2の状態でも、ローレンツ不変性と整合することを確かめておこう。$D=26$,$A=-1$とすると、レベル2の状態は$\alpha'm^2=1$のmassive状態であり、次の2種類がある。
+    \begin{align}
+        \alpha^i_{-2}\ket{0;k}\ &:\ D-2\ \text{個}\\
+        \alpha^i_{-1}\alpha^j_{-1}\ket{0;k}\ &:\ \frac{(D-2)(D-1)}{2}\ \text{個}
+    \end{align}
+    合計は$\frac{(D-2)(D+1)}{2}$個($D=26$で324個)である。一方、$SO(D-1)$の2階対称トレースレステンソルの成分数は$\frac{(D-1)D}{2}-1=\frac{(D-2)(D+1)}{2}$であり、ちょうど一致する。
+    実際、$SO(D-2)$の表現として見ると、2階対称トレースレステンソルは(対称トレースレステンソル)$\oplus$(ベクトル)$\oplus$(スカラー)に分解し、$\alpha^i_{-1}\alpha^j_{-1}$がテンソルとスカラー(トレース部分)を、$\alpha^i_{-2}$がベクトルを与えている。
+    このように、massiveな状態では$SO(D-2)$の表現が組み合わさって$SO(D-1)$の表現になっている。レベル1ではこの組み合わせができなかったので、masslessである必要があったのである。
+\end{note}
+実は、古典的な理論ではいかなる時空次元でもローレンツ不変性は保たれる。しかし、量子化の際に演算子の順序の問題からアノマリーが生じる。
 そのアノマリーの消去条件、つまり量子論においても同じように保たれるためには時空次元が26次元であることが必要なのである。
 \begin{mythm}{光円錐量子化におけるローレンツ不変性の条件}{light cone quantization}
-    光円錐量子化において、ローレンツ不変性を保つため(アノマリーを消去するため)には時空次元が$D=26$である必要がある。
+    光円錐量子化において、ローレンツ不変性を保つため(アノマリーを消去するため)には、ゼロ点エネルギーの定数が$A=-1$、時空次元が$D=26$である必要がある。
 \end{mythm}
+\subsection{スピンとレッジェ軌跡}
 スピンについてさらなる考察を与えておく。
 光円錐量子化は2つの方向を特別扱いし、横方向に作用する $SO(D-2)$ だけを明白な形で残す。
 横方向に対するスピン生成子は次のようにかける。
@@ -463,48 +525,48 @@ $D$次元では、massiveなベクトル粒子は$D-1$個の状態を持ち、�
     この表式がどのようにして出てきたのか確認しておく。
     ローレンツ生成子は弦の座標と共役運動量を用いて次のようにかける。
     \begin{align}
-        M^{\mu\nu} = \int_0^\pi d\sigma \left( X^\mu P^\nu - X^\nu P^\mu \right)
+        M^{ij} = \int_0^\ell d\sigma \left( X^i \Pi^j - X^j \Pi^i \right)
     \end{align}
-    これにフーリエ変換した式を代入すると、次のように変形することができる。
+    これにモード展開を代入する($c=1$とする)。ゼロモードと振動子の積の項は$\int_0^\ell d\sigma\cos(n\pi\sigma/\ell)=0$により消え、ゼロモード部分の$\tau$に比例する項は反対称化で消える。よって、$\ell=2\pi\alpha'p^+$を用いると次のように変形することができる。
     \begin{align}
-        M^{\mu\nu}=&x^ip^j - x^jp^i+\int X^i_{\text{osc}}\Pi^j_{\text{osc}} -(i \leftrightarrow j)\notag\\
-        =& x^ip^j - x^jp^i+\frac{i}{2}\sum_{n\neq0}\frac{1}{n}\left(\alpha^i_n\alpha^j_{-n} + \alpha^i_n\alpha^j_n e^{-2i\pi nc\tau/\ell}- (i \leftrightarrow j)\right)
+        M^{ij}=&x^ip^j - x^jp^i+\int_0^\ell d\sigma\, X^i_{\text{osc}}\Pi^j_{\text{osc}} -(i \leftrightarrow j)\notag\\
+        =& x^ip^j - x^jp^i+\frac{i}{2}\sum_{n\neq0}\frac{1}{n}\left(\alpha^i_n\alpha^j_{-n} + \alpha^i_n\alpha^j_n e^{-2\pi i n\tau/\ell}- (i \leftrightarrow j)\right)
     \end{align}
-   反対称化により、$\alpha^i_n\alpha^j_n e^{-2i\pi nc\tau/\ell}$の項は消え、最終的に
+   $n\neq0$では$[\alpha^i_n,\alpha^j_n]=0$なので、反対称化により$\alpha^i_n\alpha^j_n e^{-2\pi in\tau/\ell}$の項は消える。残りの和を$n>0$と$n<0$に分け、$n>0$の項に交換関係を用いると$\alpha^i_n\alpha^j_{-n}-\alpha^j_n\alpha^i_{-n}=\alpha^j_{-n}\alpha^i_n-\alpha^i_{-n}\alpha^j_n$となる(定数項$n\delta^{ij}$は打ち消し合う)。$n<0$の項も同じ形になるので、最終的に
    \begin{align}
-       M^{ij} = x^i p^j - x^j p^i + \frac{i}{2} \sum_{n\neq0} \frac{1}{n} \left( \alpha^i_n \alpha^j_{-n} - \alpha^j_n \alpha^i_{-n} \right)
+       M^{ij} = x^i p^j - x^j p^i -i \sum_{n=1}^\infty \frac{1}{n} \left( \alpha^i_{-n} \alpha^j_{n} - \alpha^j_{-n} \alpha^i_{n} \right)
    \end{align}
-   となる。これが光円錐量子化における横方向のスピン生成子の由来である。
+   となる。第3項が光円錐量子化における横方向のスピン生成子$S^{ij}$である。
 \end{note}
-    $i,j$に関して反対称であり、ローレンツ不変性はゼロ点の定数の寄与は残らない。
-   massiveな粒子において明白になるのは$SO(D-1)$スピン対象群の部分群$SO(D-2)$だけでは光円錐量子化において役にたつ。
-   例えば、$(D-1)$次元のベクトルは$SO(D-2)$の表現で分解すると、1つのスカラーと$D-2$個のベクトルに分かれる。
+   $S^{ij}$は$i,j$に関して反対称なので、演算子の順序の取り方による定数項(ゼロ点の寄与)の曖昧さはない。
+   massiveな粒子については、光円錐量子化で明白に見えるのはスピンの対称性$SO(D-1)$の部分群$SO(D-2)$だけである。それでも、ローレンツ不変性が成り立つなら、状態は$SO(D-1)$の表現にまとまっていなければならない。
+   例えば、$(D-1)$次元のベクトルは$SO(D-2)$の表現で分解すると、1つのスカラーと1つの($D-2$成分の)ベクトルに分かれる。
    \[\mathbf v = (v^1, 0, \dots, 0) + (0, v^2, \dots, v^{D-1})\]
 \blankline
-   massiveな高次の弦の励起状態として、$SO(D-1)$の表現は完全体になる。
+   実際、弦のより高いmassiveな励起状態は、$SO(D-2)$の表現を組み合わせると$SO(D-1)$の完全な表現にまとまっていることが確かめられる。
 \blankline
-   レベル$N$においては、例えばスピン成分$S^{23}$の最大値はN
-   であり、したがって
+   レベル$N$においては、例えばスピン成分$S^{23}$の最大値は$N$である(状態$(\alpha^2_{-1}+i\alpha^3_{-1})^N\ket{0;k}$で実現される)。したがって、\eqref{light cone mass shell}式で$D=26$とした$\alpha'm^2=N-1$を用いると
 
 \begin{align}
-S^{23} \le 1 + \alpha' m^2 =N\quad \text{(\eqref{light cone mass shell})}
+S^{23} \le N = 1 + \alpha' m^2
 \end{align}
 
-です。この不等式の傾きはレッジェ・スロープとして知られています。中間子の共鳴状態は、$\alpha' \sim (1\ \text{GeV})^{-2}$ としてこの形の線形関係に従います。これをはじめとするいくつかの理由から、弦理論はもともと1970年に強い相互作用の理論として提案されました。しかし数年のうちに、$SU(3)$ ゲージ理論である QCD が正しい理論であることがわかり、弦のような振る舞いは特定の極限でしか現れないことが明らかになりました。\\
+である。スピンの最大値が$m^2$に線形に増えるこの関係の傾き$\alpha'$はレッジェ・スロープとして知られている。中間子の共鳴状態は、$\alpha' \sim (1\ \text{GeV})^{-2}$ としてこの形の線形関係に従う。これをはじめとするいくつかの理由から、弦理論はもともと1970年前後に強い相互作用の理論として提案された。しかし数年のうちに、$SU(3)$ ゲージ理論である QCD が正しい理論であることがわかり、弦のような振る舞いは特定の極限でしか現れないことが明らかになった。\\
 今では、弦は重力と量子力学を統合する素粒子物理学の理論だと考えられている。
 
+\chapter{共形場理論}
 \section{共形変換}
-相対論的場の量子論は、ローレンツ対称性が成り立つ。一方、共形場理論は、共形変換に対する対称性が成り立つ場の理論である。まず共形変換の定義を与える。
+相対論的場の量子論では、ローレンツ対称性が成り立つ。一方、共形場理論は、共形変換に対する対称性が成り立つ場の理論である。まず共形変換の定義を与える。
 \subsection{共形変換の定義}
-共形変換は、二つの多様体$M,N$の開集合$U,V$に対して、微分可能写像を$\varphi: U \to V$とする。
+二つの多様体$M,N$の開集合$U,V$と、その間の微分可能写像$\varphi: U \to V$を考える。
 $g$と$g'$はそれぞれ$M$と$N$の計量テンソルである。
-このとき引き戻しが$\varphi^* g' = \Omega g$を満たすとき、共形変換であると言う。ここで$\Omega$は$U$上のスカラー関数である。\\
-このとき$M,N$の局所座標をそれぞれ$x,x'$とすると$T_pM$の基底ベクトル$\pdv{x^\mu},\pdv{x^\nu}$を代入して\[g'\qty(\phi_*\qty(\pdv{x^\mu}),\phi_*\qty(\pdv{x^\nu})) = \Lambda g\qty(\pdv{x^\mu},\pdv{x^\nu})\]が成り立つ。すなわち、
+引き戻しが$\varphi^* g' = \Lambda g$を満たすとき、$\varphi$を共形変換であると言う。ここで$\Lambda$は$U$上の正値スカラー関数である。\\
+このとき$M,N$の局所座標をそれぞれ$x,x'$とすると、$T_pM$の基底ベクトル$\pdv{x^\mu},\pdv{x^\nu}$を代入して\[g'\qty(\varphi_*\qty(\pdv{x^\mu}),\varphi_*\qty(\pdv{x^\nu})) = \Lambda g\qty(\pdv{x^\mu},\pdv{x^\nu})\]が成り立つ。すなわち、
 \begin{align}
     g'\qty(\pdv{x'^\rho}{x^\mu}\pdv{x'^\rho},\pdv{x'^\sigma}{x^\nu}\pdv{x'^\sigma}) &= \Lambda g\qty(\pdv{x^\mu},\pdv{x^\nu})\\
     g'_{\rho\sigma}\pdv{x'^\rho}{x^\mu}\pdv{x'^\sigma}{x^\nu} &= \Lambda g_{\mu\nu}
 \end{align}
-$M=M',g=g'$とすると次の関係が成り立つ。
+$M=N$で、計量が平坦$g=g'=\eta$の場合は次の関係が成り立つ。
 \begin{align}
     \eta_{\rho \sigma}\pdv{x'^\rho}{x^\mu}\pdv{x'^\sigma}{x^\nu} &= \Lambda(x) \eta_{\mu\nu}\label{conformal condition}
 \end{align}
@@ -514,17 +576,17 @@ ds^2= \eta_{\rho \sigma}dx'^\rho dx'^\sigma
 = \eta_{\rho \sigma}\pdv{x'^\rho}{x^\mu}\pdv{x'^\sigma}{x^\nu}dx^\mu dx^\nu
 = \Lambda \eta_{\mu\nu}dx^\mu dx^\nu
 \end{align}
-つまり、共形変換とは座標変換とスケール変換の組み合わせである。
+つまり、共形変換とは線素を各点ごとに局所的なスケール因子$\Lambda(x)$倍する変換であり、ベクトルのなす角度を保つ変換である。
 \blankline
 2つの共形変換の合成も共形変換であるので、共形変換全体は群を成す。この群を共形群と呼ぶ。$\Lambda(x)=1$なら等長写像群に対応する。
 これ以降平坦な空間を仮定して考える。
 \subsection{無限小変換}
-ここでは無限小共形変換を考える。$x^\mu \to x'^\mu = x^\mu + \epsilon^\mu(x) (\epsilon\ll1),\Lambda(x)=1+K(x)$とする。
-これを\eqref{conformal condition}式に代入する。
-\begin{align}
-    \eta_{\rho \sigma}\pdv{x'^\rho}{x^\mu}\pdv{x'^\sigma}{x^\nu} &= \Lambda(x) \eta_{\mu\nu}\\
-\end{align}
-変形して次の式を得る。
+ここでは無限小共形変換を考える。$x^\mu \to x'^\mu = x^\mu + \epsilon^\mu(x) \ (\epsilon\ll1),\ \Lambda(x)=1+K(x)$とする。
+これを\eqref{conformal condition}式に代入すると、$\epsilon$の1次までで
+\begin{align*}
+    \eta_{\rho \sigma}\qty(\delta^\rho_\mu+\partial_\mu\epsilon^\rho)\qty(\delta^\sigma_\nu+\partial_\nu\epsilon^\sigma) = \eta_{\mu\nu}+\partial_\mu\epsilon_\nu+\partial_\nu\epsilon_\mu= (1+K(x)) \eta_{\mu\nu}
+\end{align*}
+となる。よって次の式を得る。
 \begin{align}
     \partial_\mu \epsilon_\nu + \partial_\nu \epsilon_\mu &= K(x) \eta_{\mu\nu}\label{conformal Killing K}
 \end{align}
@@ -542,9 +604,12 @@ ds^2= \eta_{\rho \sigma}dx'^\rho dx'^\sigma
     \partial^\nu\partial_\mu \epsilon_\nu + \partial^2 \epsilon_\mu &= \frac{2}{d}\partial^\nu\eta_{\mu\nu}(\partial\cdot\epsilon)\\
     \partial_\mu(\partial\cdot\epsilon) + \square \epsilon_\mu &= \frac{2}{d}\partial_\mu(\partial\cdot\epsilon)\label{trans}
 \end{align}
-\eqref{trans}式の$\mu$と$\nu$を入れ替えたものを用意し、辺々足しあげると
+\eqref{trans}式に$\partial_\nu$を作用させたものと、そこで$\mu$と$\nu$を入れ替えたものを用意し、辺々足しあげると
 \begin{align}
-    2\partial_\mu\partial_\nu(\partial\cdot\epsilon) + 2\square \epsilon_\mu &= \frac{4}{d}\partial_\mu\partial_\nu(\partial\cdot\epsilon)\\
+    2\partial_\mu\partial_\nu(\partial\cdot\epsilon) + \square (\partial_\nu\epsilon_\mu+\partial_\mu\epsilon_\nu) &= \frac{4}{d}\partial_\mu\partial_\nu(\partial\cdot\epsilon)
+\end{align}
+左辺第2項に\eqref{conformal Killing}式を用い、両辺に$d/2$をかけると
+\begin{align}
     d \partial_\mu\partial_\nu(\partial\cdot\epsilon) + \square \eta_{\mu\nu}(\partial \cdot \epsilon) &= 2\partial_\mu\partial_\nu(\partial\cdot\epsilon)\\
     \eta_{\mu\nu}\square(\partial\cdot\epsilon) +(d-2)\partial_\mu\partial_\nu(\partial\cdot\epsilon)&=0\label{conformal Killing d-2}
 \end{align}
@@ -553,12 +618,13 @@ $\eta^{\mu\nu}$をかけてトレースをとると
     \square(\partial\cdot\epsilon) +(d-2)\square(\partial\cdot\epsilon)&=0\\
     (d-1)\square(\partial\cdot\epsilon)&=0\label{box divergence epsilon}
 \end{align}
-\eqref{conformal Killing}式に$\partial_\rho $を作用させ、添え字を入れ替えたもの3式を用意し、辺辺足し引きすることにより、次の式を得る。
+\eqref{conformal Killing}式に$\partial_\rho $を作用させた式
+$\partial_\rho\partial_\mu\epsilon_\nu+\partial_\rho\partial_\nu\epsilon_\mu=\frac{2}{d}\eta_{\mu\nu}\partial_\rho(\partial\cdot\epsilon)$と、その添え字を$(\rho,\mu,\nu)\to(\mu,\rho,\nu)$、$(\rho,\mu,\nu)\to(\nu,\rho,\mu)$と入れ替えた3式を用意し、1式目$+$2式目$-$3式目をとることにより、次の式を得る。
 \begin{align}
-    2\partial_\rho\partial_\mu \epsilon_\nu &= \frac{2}{d}\qty(\eta_{\mu\rho}\partial_\nu + \eta_{\nu\rho}\partial_\mu - \eta_{\mu\nu}\partial_\rho)(\partial\cdot\epsilon)\label{second derivative epsilon}
+    2\partial_\rho\partial_\mu \epsilon_\nu &= \frac{2}{d}\qty(\eta_{\mu\nu}\partial_\rho + \eta_{\rho\nu}\partial_\mu - \eta_{\rho\mu}\partial_\nu)(\partial\cdot\epsilon)\label{second derivative epsilon}
 \end{align}
 ここから先は2次元と3次元以上の場合で、$\epsilon$の多項式の次数が異なってくるので、分けて考える。
-\subsection{3次元以上の共形場理論}
+\subsection{3次元以上の場合}
 3次元以上に限って考える。
 その場合、\eqref{box divergence epsilon}式から$\square(\partial \cdot \epsilon)=0$となる。\eqref{conformal Killing d-2}式に立ち返ると、それは$\partial_\mu\partial_\nu (\partial\cdot\epsilon)=0$を意味する。
 従って、$\partial\cdot\epsilon$は高々1次の多項式である。つまり、$\partial\cdot\epsilon = A + B_\mu x^\mu$と書ける。
@@ -577,28 +643,29 @@ $\eta^{\mu\nu}$をかけてトレースをとると
     b_{\mu\nu} + b_{\nu\mu} = \frac{2}{d}b^\rho_{\ \rho} \eta_{\mu\nu}\label{b condition}
 \end{align}
 $b_{\mu\nu}$をさらに対称成分と反対称成分に分ける。$b_{\mu\nu}=n_{\mu\nu}+m_{\mu\nu}\ \ (n_{\mu\nu}=n_{\nu\mu}, m_{\mu\nu}=-m_{\nu\mu})$
-とすると、計量が対角行列であることから、$m_{\mu\nu}$は\eqref{b condition}式を満たしている。つまり、反対称な部分は特に条件が課されない。一方、対称な部分に関しては$n_{\mu\nu}=\frac{1}{d}n^\rho_{\ \rho}\eta_{\mu\nu}$である。
+とすると、$m_{\mu\nu}+m_{\nu\mu}=0$かつ$m^\rho_{\ \rho}=0$なので、$m_{\mu\nu}$は\eqref{b condition}式を自動的に満たしている。つまり、反対称な部分には特に条件が課されない。一方、対称な部分に関しては$n_{\mu\nu}=\frac{1}{d}n^\rho_{\ \rho}\eta_{\mu\nu}$である。
 つまり、対称な部分については$\eta_{\mu\nu}$に比例している。以上より、次のように表示することが出来る。
 \begin{align}
     b_{\mu\nu} = m_{\mu\nu} + \alpha \eta_{\mu\nu}
 \end{align}
-ここで$m_{\mu\nu}$は反対称テンソルであり、$\alpha$はスカラーである。1項目は回転を表しており、2項目はdilationを表している。dilationとはスケール変換のことである。
-    反対称な部分は$x'^{\mu}=(\delta^\mu_\nu+m^\mu_{\ \nu})x^\nu$という変換を表しており、この変換は$\phi'(x)=\phi(x-mx )=\phi(x)-m^{\mu}_{\ \nu}x^\nu\partial_\mu \phi(x)=\phi(x)-m^{\mu\nu}x_{\nu}\partial_\mu\phi(x)$となる。 生成子は$\phi'(x)=\phi(s)-iG_a\phi$の$G_a$であるので、
-    反対称なテンソルであることに注意して、この変換の生成子$L_{\mu\nu}$は $L_{\mu\nu} =i (x_\mu \partial_\nu - x_\nu \partial_\mu)$ の形式である。
+ここで$m_{\mu\nu}$は反対称テンソルであり、$\alpha$はスカラーである。1項目は回転(ローレンツ変換)を表しており、2項目はdilationを表している。dilationとはスケール変換のことである。
+    反対称な部分は$x'^{\mu}=(\delta^\mu_\nu+m^\mu_{\ \nu})x^\nu$という変換を表しており、スカラー場はこの変換で$\phi'(x)=\phi(x-mx )=\phi(x)-m^{\mu}_{\ \nu}x^\nu\partial_\mu \phi(x)=\phi(x)-m^{\mu\nu}x_{\nu}\partial_\mu\phi(x)$と変換する。 生成子は$\phi'(x)=\phi(x)-i\omega_aG_a\phi(x)$で定義される$G_a$であるので、
+    $m^{\mu\nu}$が反対称なテンソルであることに注意して$-m^{\mu\nu}x_\nu\partial_\mu=-\frac{i}{2}m^{\mu\nu}L_{\mu\nu}$と書くと、この変換の生成子$L_{\mu\nu}$は $L_{\mu\nu} =i (x_\mu \partial_\nu - x_\nu \partial_\mu)$ となる。
 \blankline
-  2次の係数$c_{\mu\nu\rho}$について考える。\eqref{second derivative epsilon}式に代入すると次の関係が得られる。
+  2次の係数$c_{\mu\nu\rho}$について考える。$\partial_\nu\partial_\rho\epsilon_\mu=2c_{\mu\nu\rho}$、$\partial_\alpha(\partial\cdot\epsilon)=2c^\sigma_{\ \sigma\alpha}$であるから、\eqref{second derivative epsilon}式に代入すると次の関係が得られる。
 \begin{align}
-    2c_{\mu\nu\rho} = \frac{2}{d}\qty(\eta_{\mu\rho}c^\sigma_{\ \nu\sigma} + \eta_{\nu\rho}c^\sigma_{\ \mu\sigma} - \eta_{\mu\nu}c^\sigma_{\ \rho\sigma})\label{c condition}
+    c_{\mu\nu\rho} = \frac{1}{d}\qty(\eta_{\mu\rho}c^\sigma_{\ \sigma\nu} + \eta_{\mu\nu}c^\sigma_{\ \sigma\rho} - \eta_{\nu\rho}c^\sigma_{\ \sigma\mu})\label{c condition}
 \end{align}
-ここで、$f_\mu=\frac{1}{d}c^\rho_{\ \rho\mu}$と置くと、次のように書き換ええることが出来る。
+ここで、$f_\mu=\frac{1}{d}c^\rho_{\ \rho\mu}$と置くと、次のように書き換えることが出来る。
 \begin{align}
-    c_{\mu\nu\rho} = \eta_{\mu\rho}f_\nu + \eta_{\nu\rho}f_\mu - \eta_{\mu\nu}f_\rho\label{c solution}
+    c_{\mu\nu\rho} = \eta_{\mu\rho}f_\nu + \eta_{\mu\nu}f_\rho - \eta_{\nu\rho}f_\mu\label{c solution}
 \end{align}
+これは確かに$\nu,\rho$について対称である。
 これは次のような変換に対応している。
 \begin{align}
     x'^\mu=x^\mu + 2x^\mu (f\cdot x) - f^\mu (x\cdot x)\label{special conformal}
 \end{align}
-一見異なるように見えるが、\eqref{c solution}式の1,2項目が\eqref{special conformal}式の1項目に対応しており、\eqref{c solution}式の3項目が\eqref{special conformal}式の2項目に対応している。
+実際、$\epsilon_\mu=c_{\mu\nu\rho}x^\nu x^\rho$に\eqref{c solution}式を代入すると、1,2項目が$2x_\mu(f\cdot x)$を、3項目が$-f_\mu(x\cdot x)$を与え、\eqref{special conformal}式の第2,3項に一致する。
 この変換は特殊共形変換(Special conformal transformation , SCT)と呼ばれる。\\
 以上は座標変換を考えていたが、最後に場の無限小変換について考える。
 \begin{align}
@@ -617,7 +684,7 @@ $b_{\mu\nu}$をさらに対称成分と反対称成分に分ける。$b_{\mu\nu}
         変換の名前 & 有限変換 & 生成子 \\
         \hline
         並進 &$x'^\mu=x^\mu + a^\mu$& $P_\mu = -i\partial_\mu$ \\
-        回転 & $x'^\mu = \Lambda^\mu_{\ \nu} x^\nu$ & $M_{\mu\nu} = i(x_\mu\partial_\nu - x_\nu\partial_\mu)$ \\
+        回転 & $x'^\mu = M^\mu_{\ \nu} x^\nu$ & $L_{\mu\nu} = i(x_\mu\partial_\nu - x_\nu\partial_\mu)$ \\
         dilation & $x'^\mu = \alpha x^\mu$ & $D = -ix^\mu\partial_\mu$ \\
         特殊共形変換 & $x'^\mu = \frac{x^\mu - b^\mu x^2}{1 - 2b\cdot x + b^2 x^2}$ & $K_\mu = -i(2x_\mu x^\nu\partial_\nu - x^2\partial_\mu)$ \\
         \hline
@@ -648,10 +715,10 @@ SCTについて説明してく。まず、このSCTの有限変換が無限小�
 \begin{align}
     x''^\mu \to x'''^\mu = \frac{x''^\mu}{x''^2} = \frac{\frac{x^\mu}{x^2} - b^\mu}{\qty(\frac{x^\mu}{x^2} - b^\mu)^2} = \frac{x^\mu - b^\mu x^2}{1 - 2b\cdot x + b^2 x^2}
 \end{align}
-こうして、SCFTの有限変換が得られる。
+こうして、SCTの有限変換が得られる。
 \section{2次元の共形場理論}
 \subsection{複素平面とのつながり}
-二次元の共形場理論に限って考える。平坦な空間のため、計量を$\eta_{00}=1,\eta_{11}=1,\eta _{01}=\eta_{10}=0$とすると\eqref{conformal Killing}より次の関係が成り立つ。
+二次元の共形場理論に限って考える。ユークリッド平面上で、計量を$\eta_{11}=\eta_{22}=1,\ \eta _{12}=\eta_{21}=0$とすると\eqref{conformal Killing}より次の関係が成り立つ。
 \begin{align}
     \partial_1\epsilon_1 &= \partial_2\epsilon_2\\
     \partial_1\epsilon_2 &= -\partial_2\epsilon_1
@@ -661,7 +728,7 @@ SCTについて説明してく。まず、このSCTの有限変換が無限小�
 更に、複素平面における任意の正則変換は共形変換である。
 共形変換の条件を満たすことを確認する。線素は次のように表される。
 \begin{align}
-    ds^2 &= dx^1 + dx^2\\
+    ds^2 &= (dx^1)^2 + (dx^2)^2\\
     &= dz d\overline{z}  
 \end{align}
 対称テンソルであることに注意して複素座標の場合の計量は次のように書くことが出来る。
@@ -689,7 +756,7 @@ SCTについて説明してく。まず、このSCTの有限変換が無限小�
 座標の無限小変換から場の無限小変換を求める。そのためにまず、無限小変換に対してローラン展開をする。
 \begin{align}
     z' &= z + \epsilon(z)=z+\sum_{n\in \mathbb{Z}}\epsilon_n\cdot(-z^{n+1})\\
-    \overline{z'}&=\overline{z}+\overline{\epsilon}(\epsilon)=\overline{z}+\sum_{n\in \mathbb{Z}}\overline{\epsilon}_n\cdot(-\overline{z}^{n+1})
+    \overline{z'}&=\overline{z}+\overline{\epsilon}(\overline{z})=\overline{z}+\sum_{n\in \mathbb{Z}}\overline{\epsilon}_n\cdot(-\overline{z}^{n+1})
 \end{align}
 ここでは無次元スカラー場を考える。
 \begin{align}
@@ -706,20 +773,23 @@ SCTについて説明してく。まず、このSCTの有限変換が無限小�
 \blankline
 これらの交換関係は
 \begin{align}
-    [l_n,l_m] 
-    &= (m-n)l_{n+m}\\
-    [\overline{l}_n,\overline{l}_m] 
-    &= (m-n)\overline{l}_{n+m}\\
+    [l_n,l_m]
+    &= (n-m)l_{n+m}\\
+    [\overline{l}_n,\overline{l}_m]
+    &= (n-m)\overline{l}_{n+m}\\
     [l_n,\overline{l}_m] &= 0
 \end{align}
 となる。
-これらの代数関係はwitt algebraと呼ばれる。
+\begin{note}
+    $[z^{n+1}\partial,z^{m+1}\partial]=\qty((m+1)-(n+1))z^{n+m+1}\partial$であり、$l_n=-z^{n+1}\partial$なので$[l_n,l_m]=(m-n)z^{n+m+1}\partial=(n-m)l_{n+m}$となる。
+\end{note}
+これらの代数関係はWitt代数と呼ばれる。
 \blankline
 
-この節の最後に、大域的な共形変換について述べる。大域的共形変換とは、リーマン面$S^2\simeq \mathbb{C}\cup \{\infty\}$上の正則関数で表される変換である。
-witt代数に注目した時、$z=0$で特異点でないのは、$n\leq-1$の時である。
-同様に、$z=\infty$で特異点ないのは、$z=1/w$と変換し、$w=0$で特異点でないときと等価なので、$n\geq1$である。
-以上より、大域的共形変換の生成子は$l_{-1},l_0,l_1$の3つであることがわかる。
+この節の最後に、大域的な共形変換について述べる。大域的共形変換とは、リーマン球面$S^2\simeq \mathbb{C}\cup \{\infty\}$全体で至るところ正則かつ可逆な写像で表される変換である。
+Witt代数の生成子$l_n=-z^{n+1}\partial_z$に注目した時、$z=0$で特異点を持たないのは、$n\geq-1$の時である。
+同様に、$z=\infty$での振る舞いは$z=1/w$と変数変換して$w=0$で調べればよい。$\partial_z=-w^2\partial_w$より$l_n=w^{1-n}\partial_w$となるので、$w=0$で特異点を持たないのは$n\leq1$の時である。
+以上より、大域的共形変換の生成子は$l_{-1},l_0,l_1$の3つであることがわかる。それぞれ並進、dilationと回転、特殊共形変換に対応している。
 \subsection{ネーターの定理}
 ネーターの定理とは、作用を不変に保つ対称性があるとき、それに対応する保存量が存在することを保証する定理である。
 ネーターの定理
@@ -742,23 +812,22 @@ $\omega_a$が定数の場合は、作用の変分は次のように表される�
     \delta S[\Phi] &\equiv\int d^dx \mathcal{L}(\Phi'(x),\partial_\mu \Phi'(x)) - \int d^dx \mathcal{L}(\Phi(x),\partial_\mu \Phi(x))\notag\\
     &= \int d^dx \qty(\pdv{\mathcal{L}}{\Phi}\delta \Phi + \pdv{\mathcal{L}}{(\partial_\mu \Phi)}\delta(\partial_\mu \Phi))\notag\\
     &= \int d^dx \qty(\pdv{\mathcal{L}}{\Phi}\delta \Phi + \pdv{\mathcal{L}}{(\partial_\mu \Phi)}\partial_\mu(\delta \Phi))\notag\\
-    &=\int d^dx \qty(\pdv{\mathcal{L}}{\Phi} \qty(-\omega_a\frac{\delta x^\mu}{\delta\omega_a}\partial_\mu \Phi(x)) + \pdv{\mathcal{L}}{(\partial_\mu \Phi)}\omega_a\partial_\mu\qty(-\frac{\delta x^\mu}{\delta\omega_a}\partial_\mu \Phi(x)))
+    &=\int d^dx \qty(\pdv{\mathcal{L}}{\Phi} \qty(-\omega_a\frac{\delta x^\nu}{\delta\omega_a}\partial_\nu \Phi(x)) + \pdv{\mathcal{L}}{(\partial_\mu \Phi)}\omega_a\partial_\mu\qty(-\frac{\delta x^\nu}{\delta\omega_a}\partial_\nu \Phi(x)))
  \end{align}
-このとき、この変換が対称性であるとき、$\delta S=0$となる。
+以下では簡単のため$\delta x^\nu/\delta\omega_a$は定数(並進)とする。このとき被積分関数は$-\omega_a\frac{\delta x^\nu}{\delta\omega_a}\partial_\nu\mathcal{L}$という全微分になるので、この変換は対称性であり$\delta S=0$となる。
    つぎに$\omega_a$を定数ではなく、座標依存にした場合を考える。
-   このとき、先ほど表面項として無視した部分が重要になる。
+   このとき、$\partial_\mu\omega_a$に比例する項が新たに現れる。
    \begin{align}
    \delta S[\Phi]
     &= \int d^dx \qty(\pdv{\mathcal{L}}{\Phi}\delta \Phi + \pdv{\mathcal{L}}{(\partial_\mu \Phi)}\partial_\mu(\delta \Phi))\notag\\
-   &= \int d^dx \qty(\pdv{L}{\Phi})\qty(-\omega_a\frac{\delta x^\mu}{\delta\omega_a}\partial_\mu \Phi(x))+\pdv{L}{\partial_\mu \Phi}\partial_\mu\qty(-\omega_a\frac{\delta x^\mu}{\delta\omega_a}\partial_\mu \Phi(x))\notag\\
-   &=\int d^dx \qty(\pdv{L}{\Phi})\qty(-\omega_a\frac{\delta x^\mu}{\delta\omega_a}\partial_\mu \Phi(x))-\pdv{L}{(\partial_\nu \Phi)}\qty(\frac{\delta x^\mu}{\delta\omega_a}\partial_\nu\partial_\mu \Phi(x))\omega_a\notag\\
-   &\hspace{5mm}+\pdv{\delta \mathcal{L}}{\partial_\mu \Phi} \partial_\mu(\omega_a)\qty(-\frac{\delta x^\mu}{\delta\omega_a}\partial_\mu \Phi(x))
+   &= \int d^dx \qty[\pdv{\mathcal{L}}{\Phi}\qty(-\omega_a\frac{\delta x^\nu}{\delta\omega_a}\partial_\nu \Phi(x))+\pdv{\mathcal{L}}{(\partial_\mu \Phi)}\partial_\mu\qty(-\omega_a\frac{\delta x^\nu}{\delta\omega_a}\partial_\nu \Phi(x))]\notag\\
+   &=\int d^dx \qty[-\omega_a\frac{\delta x^\nu}{\delta\omega_a}\qty(\pdv{\mathcal{L}}{\Phi}\partial_\nu \Phi+\pdv{\mathcal{L}}{(\partial_\mu \Phi)}\partial_\mu\partial_\nu \Phi)-\pdv{\mathcal{L}}{(\partial_\mu \Phi)} (\partial_\mu\omega_a)\frac{\delta x^\nu}{\delta\omega_a}\partial_\nu \Phi]
 \end{align}
- ここで1,2項目は$\omega_a$でくくるとラグランジアンの微分に対応し$\frac{\delta x^\mu}{\delta \omega_a}\partial_\mu\mathcal{L}=\pdv{\mathcal{L}}{\Phi}\frac{\delta x^\mu}{\delta \omega_a }\partial_\mu\Phi+\pdv{\mathcal{L}}{(\partial_\nu \Phi)}\frac{\delta x^\mu}{\delta \omega_a}\partial_\nu\partial_\mu \Phi$が現れ、3項目と合わせて、カレントを定義する。
+ ここで1項目の括弧の中はラグランジアンの微分$\partial_\nu\mathcal{L}=\pdv{\mathcal{L}}{\Phi}\partial_\nu\Phi+\pdv{\mathcal{L}}{(\partial_\mu \Phi)}\partial_\mu\partial_\nu \Phi$である。これを部分積分すると$\int d^dx\,(\partial_\nu\omega_a)\frac{\delta x^\nu}{\delta\omega_a}\mathcal{L}$となり(表面項は落とす)、2項目と合わせて$\partial_\mu\omega_a$に比例する形にまとまる。これによりカレントを定義する。
 \begin{align}
-    \delta S[\Phi] &\equiv-\int d^dx j_a^\mu \partial_\mu \omega_a 
+    \delta S[\Phi] &\equiv-\int d^dx j_a^\mu \partial_\mu \omega_a
 \end{align}
-したがって、カレントは次のように書くことが出来る。2項目は部分積分を行っている。
+したがって、カレントは次のように書くことが出来る。
 \begin{align}
     j_a^\mu &= \qty(\pdv{\mathcal{L}}{(\partial_\mu\Phi)}\partial_\nu \Phi(x)-\delta^\mu_\nu \mathcal{L})\frac{\delta x^\nu}{\delta\omega_a}
 \end{align}
@@ -767,7 +836,7 @@ $\omega_a$が定数の場合は、作用の変分は次のように表される�
     \delta S &=-\int d^dx j_a^\mu \partial_\mu \omega_a\\
     &=-\int d^dx \partial_\mu (j_a^\mu \omega_a) + \int d^dx \omega_a \partial_\mu j_a^\mu  
 \end{align}
-運動方程式より$\delta S=0$であるので、
+運動方程式が成り立つとき、作用は任意の変分に対して停留するので$\delta S=0$である。$\omega_a(x)$は任意なので(1項目は表面項)、
 \begin{align}
     \partial_\mu j^\mu_a=0\label{current conservation}
 \end{align}
@@ -778,7 +847,7 @@ $\omega_a$が定数の場合は、作用の変分は次のように表される�
 \end{align}
 これはカレントの保存\eqref{current conservation}式を用いることにより、電荷が保存していることが分かる。
 \begin{align}
-    \frac{d}{d t}Q_a=\int d^{d-1}\partial_0j_a^0=-\int d^{d-1}x \partial_i j^i=0 
+    \frac{d}{d t}Q_a=\int d^{d-1}x\, \partial_0j_a^0=-\int d^{d-1}x\, \partial_i j_a^i=0
 \end{align}
 最後はガウスの発散定理を用いて、無限遠においてカレントが0になることを使った。
 このカレントに反対称なテンソルを含んだ$\partial_\nu B^{\nu\mu}$を加えても保存の式は成り立つ。
@@ -789,8 +858,9 @@ $\omega_a$が定数の場合は、作用の変分は次のように表される�
 \blankline
 次にエネルギーモーメントテンソルを考える。各添え字に対して、変化量を任意にとるため
 $x'^\mu=x^\mu +\omega^\mu(x)$という座標変換を考える。
+このとき対応するカレントとしてエネルギー運動量テンソル$T^{\mu\nu}$を次のように定義する。
 \begin{align}
-    \delta S=\int d^dxT^{\mu\nu}\partial_\mu \omega_\nu
+    \delta S=-\int d^dx\, T^{\mu\nu}\partial_\mu \omega_\nu
 \end{align}
 以下でエネルギー運動量テンソルの表式を求める。
 \begin{align}
@@ -798,18 +868,22 @@ $x'^\mu=x^\mu +\omega^\mu(x)$という座標変換を考える。
     =& \int d^dx \qty(\pdv{\mathcal{L}}{\Phi}\qty(-\omega^\nu \partial_\nu \Phi) + \pdv{\mathcal{L}}{(\partial_\mu \Phi)}\partial_\mu\qty(-\omega^\nu \partial_\nu \Phi))\notag\\
     =& \int d^dx \qty(\pdv{\mathcal{L}}{\Phi}\qty(-\omega^\nu \partial_\nu \Phi) - \pdv{\mathcal{L}}{(\partial_\mu \Phi)}\omega^\nu \partial_\mu\partial_\nu \Phi-\pdv{\mathcal{L}}{(\partial_\mu \Phi)}\partial_\nu \Phi\partial_\mu\omega^\nu )\notag\\
     =& \int d^dx \qty(-\omega^\nu \partial_\nu \mathcal{L}-\pdv{\mathcal{L}}{(\partial_\mu \Phi)}\partial_\nu \Phi\partial_\mu\omega^\nu )\notag\\
-    =& \int d^dx \qty(-\partial_\mu \omega^\nu \eta^\mu_\nu \mathcal{L}-\pdv{\mathcal{L}}{(\partial_\mu \Phi)}\partial_\nu \Phi\partial_\mu\omega^\nu )
+    =& \int d^dx \qty(\partial_\mu \omega^\nu \delta^\mu_\nu \mathcal{L}-\pdv{\mathcal{L}}{(\partial_\mu \Phi)}\partial_\nu \Phi\partial_\mu\omega^\nu )\notag\\
+    =& -\int d^dx \qty(\pdv{\mathcal{L}}{(\partial_\mu \Phi)}\partial_\nu \Phi-\delta^\mu_\nu \mathcal{L})\partial_\mu\omega^\nu
 \end{align}
+最後から2番目の等号では1項目を部分積分した。
 したがって、エネルギー運動量テンソルは次の表式である。
 \begin{align}
-    T_c^{\mu\nu}=-\eta^{\mu\nu}\mathcal{L}+\pdv{\mathcal{L}}{\partial_\mu \Phi}\partial^\nu \Phi\label{energy momentum tensor}
+    T_c^{\mu\nu}=-\eta^{\mu\nu}\mathcal{L}+\pdv{\mathcal{L}}{(\partial_\mu \Phi)}\partial^\nu \Phi\label{energy momentum tensor}
 \end{align}
-この様に定義したエネルギー運動量テンソルは添字$(\mu\nu)$に関して対称ではない。しかし、カレントの場合の手順
-と同様にして対称化することができる。
+これをカノニカルなエネルギー運動量テンソルと呼ぶ。
+この様に定義したエネルギー運動量テンソルは一般に添字$(\mu\nu)$に関して対称ではない。しかし、カレントの場合の手順
+と同様にして、保存則を保ったまま対称化することができる(ベリンファンテのテンソル)。
 \begin{align}
-    T_B^{\mu\nu}=T^{\mu\nu}+\partial_\rho B^{\rho \mu\nu} \ \ B^{\rho\mu\nu}=-B^{\mu \rho \nu}
+    T_B^{\mu\nu}=T_c^{\mu\nu}+\partial_\rho B^{\rho \mu\nu} ,\ \ B^{\rho\mu\nu}=-B^{\mu \rho \nu}
 \end{align}
-共形変換$x'^\mu =x^\mu +\epsilon^\mu (x)$
+以下では$T^{\mu\nu}$は対称であるとする。
+共形変換$x'^\mu =x^\mu +\epsilon^\mu (x)$を考える。
 このとき、カレントとエネルギー運動量テンソルの関係は次のようになっている。
 \begin{align}
     j_\mu=T_{\mu\nu}\epsilon^\nu\label{current and T}
@@ -827,7 +901,8 @@ $\epsilon$は任意であるので、$\partial^\mu T_{\mu\nu}=0$が得られる�
     &= \frac{1}{d}(\partial \cdot \epsilon)T^{\ \mu}_\mu\label{T traceless}
 \end{align}
 \eqref{T trace form}式では共形キリング方程式\eqref{conformal Killing}式を用いた。
-\eqref{T traceless}式より、エネルギー運動量テンソルのトレースが0であるか、$\epsilon$がキリングベクトル($\partial \cdot \epsilon=0$)である場合に保存の式が成り立つ。共形キリングベクトルの場合は$\epsilon$はキリングベクトルではあるとは限らないので、エネルギー運動量テンソルのトレースが0である必要がある。
+\eqref{T symmetrized}式では$T_{\mu\nu}$が対称であることを用いた。
+\eqref{T traceless}式より、エネルギー運動量テンソルのトレースが0であるか、$\epsilon$がキリングベクトル($\partial \cdot \epsilon=0$)である場合にカレントの保存則が成り立つ。共形キリングベクトル$\epsilon$は一般にキリングベクトルであるとは限らないので、全ての共形変換に対して保存カレントが存在するためには、エネルギー運動量テンソルのトレースが0である必要がある。
 \subsection{Ward-Takahashiの恒等式}
 場を量子化した場合を考える。今までは古典的に連続対称性に焦点ををあてていたが、量子レベルでは相関関数が重要になる。
 \subsubsection{相関関数}
@@ -840,7 +915,7 @@ $\epsilon$は任意であるので、$\partial^\mu T_{\mu\nu}=0$が得られる�
     Z_0(J)\equiv \braket{0}{0}_J=\int \mathcal{D}\phi \exp\qty[i\int d^4x \qty(\mathcal{L}+J(x)\phi(x))]
 \end{align}    
 ここで$J$は外部から加えられるソース項である。
-$[D\phi]$は可能なすべての場の配置にわたる積分を表している。
+$\mathcal{D}\phi$は可能なすべての場の配置にわたる積分を表している。
 相関関数は次のように書くことが出来る。
 \begin{align}
     \mel**{0}{T\phi(x_1)\phi(x_2)\cdots \phi(x_n)}{0}=\frac{1}{i^n}\frac{1}{Z_0(0)}\qty(\frac{\delta}{\delta J(x_1)}\frac{\delta}{\delta J(x_2)}\cdots \frac{\delta}{\delta J(x_n)})Z_0(J)\Bigg|_{J=0}
@@ -850,7 +925,7 @@ $[D\phi]$は可能なすべての場の配置にわたる積分を表してい�
 \begin{align}
     \mel**{0}{T\phi(x_1)\phi(x_2)\cdots \phi(x_n)}{0}=\frac{\int \mathcal{D}\phi \ \phi(x_1)\phi(x_2)\cdots \phi(x_n) \exp\qty[i\int d^4x \ \mathcal{L}]}{\int \mathcal{D}\phi \exp\qty[i\int d^4x \ \mathcal{L}]}
 \end{align}
-経路積分の中に含まれる場は自由に入れ替えることが出来る。したがって場の入れ替えに対して時間順序は自動的に満たされている。
+経路積分の中に含まれる場は(演算子ではなく)ただの関数なので自由に入れ替えることが出来る。経路積分表示では時間順序は自動的に実現されている。
 \begin{align}
       \mel**{0}{T\phi(x_1)\phi(x_2)\cdots \phi(x_n)}{0}=\ev{\phi(x_1)\phi(x_2)\cdots \phi(x_n)}
 \end{align}
@@ -859,38 +934,38 @@ $[D\phi]$は可能なすべての場の配置にわたる積分を表してい�
 連続変換により座標が$x\rightarrow x'$に、場が$\phi\rightarrow \phi'$に変化したとする。
 このとき次のような関係が成り立つ。
 \begin{align}
-    \ev{\phi(x'_1)\phi(x'_2)\cdots \phi(x'_n)}=&\frac{1}{Z_0}\int \mathcal{D}\phi \ \phi(x'_1)\phi(x'_2)\cdots \phi(x'_n) \exp\qty[i\int d^4x \ \mathcal{L}[\phi]]\notag\\
-    =&\frac{1}{Z_0}\int \mathcal{D}\phi' \ \phi'(x'_1)\phi(x'_2)\cdots \phi(x'_n) \exp\qty[i\int d^4x \ \mathcal{L}[\phi']]\notag\\
-=&\frac{1}{Z_0}\int \mathcal{D}\phi \ \mathcal{F}(\phi(x_1))\mathcal{F}(\phi(x_2))\cdots \mathcal{F}(\phi(x_n)) \exp\qty[i\int d^4x \ \mathcal{L}[\phi]]\notag\\
-=&\ev{\mathcal{F}(\phi(x_1))\mathcal{F}(\phi(x_2))\cdots \mathcal{F}(\phi(x_n))}
+    \ev{\phi(x'_1)\cdots \phi(x'_n)}=&\frac{1}{Z_0}\int \mathcal{D}\phi \ \phi(x'_1)\cdots \phi(x'_n)\, e^{iS[\phi]}\notag\\
+    =&\frac{1}{Z_0}\int \mathcal{D}\phi' \ \phi'(x'_1)\cdots \phi'(x'_n)\, e^{iS[\phi']}\notag\\
+=&\frac{1}{Z_0}\int \mathcal{D}\phi \ \mathcal{F}(\phi(x_1))\cdots \mathcal{F}(\phi(x_n))\, e^{iS[\phi]}\notag\\
+=&\ev{\mathcal{F}(\phi(x_1))\cdots \mathcal{F}(\phi(x_n))}
 \end{align}  
-2つ目の等号では積分変数を変えているに過ぎない。3つ目の等号では場の変換\eqref{field transformation}と、変換に対して積分変数と作用は不変であることを用いている。
+2つ目の等号では積分変数の名前を$\phi$から$\phi'$に変えているに過ぎない。3つ目の等号では場の変換\eqref{field transformation}($\phi'(x')=\mathcal{F}(\phi(x))$)と、変換に対して積分測度と作用が不変であることを用いている。
 \subsubsection{Ward-Takahashi恒等式}
-ネーターの定理の量子論版がWard-Takahashi恒等式である。まず無限小変換を考える。
+ネーターの定理の量子論版がWard-Takahashi恒等式である。以降の2次元共形場理論ではユークリッド化した理論を扱うので、ここでも経路積分の重みを$e^{-S}$とし、$\ev{X}=\frac{1}{Z}\int\mathcal{D}\Phi\, X e^{-S[\Phi]}$とする。まず無限小変換を考える。
 \begin{align}
     \Phi'(x)=\Phi(x)-i\omega_a G_a\Phi(x)\label{infty trans}
 \end{align}
 ここで$G_a$は変換の生成子である。
-相関関数は対称性に対して不変であるので、次のように書くことが出来る。
+積分変数を$\Phi$から$\Phi'$に取り替えても相関関数の値は変わらない。パラメータ$\omega_a(x)$を座標に依存させると、作用は$\delta S=-\int d^dx\, j^\mu_a\partial_\mu\omega_a=\int d^dx\,\omega_a\partial_\mu j^\mu_a$だけ変化する(表面項は落とした)。積分測度は不変であるとすると、次のように書くことが出来る。
 \begin{align}
-    \ev{X}=\frac{1}{Z_0}\int \mathcal{D}\Phi \ (X+\delta X) \exp\qty[iS(\Phi)-i\int d^dx \omega_a(x)\partial_\mu j_a^\mu (x)]%この部分怪しい
+    \ev{X}=\frac{1}{Z}\int \mathcal{D}\Phi \ (X+\delta X) \exp\qty[-S[\Phi]-\int d^dx\, \omega_a(x)\partial_\mu j_a^\mu (x)]
 \end{align}
-ここで$X=\Phi(x_1)\Phi(x_2)\cdots \Phi(x_n)$である。$S[\Phi]=\int d^dx \mathcal{L}[\Phi]$を表している。最後の部分はネーターの定理を用いて作用の変分を表している。
-これを展開すると次のようになる。
+ここで$X=\Phi(x_1)\Phi(x_2)\cdots \Phi(x_n)$であり、$S[\Phi]=\int d^dx \mathcal{L}[\Phi]$を表している。指数の最後の部分はネーターの定理を用いて作用の変分を表したものである。
+これを$\omega_a$の1次まで展開すると次のようになる。
 \begin{align}
-   \ev{X}=\ev{X}+\ev{\delta X}-i\int d^dx \ \omega_a(x)\ev{X\partial_\mu j_a^\mu (x)}\\
-\ev{\delta X}=i\int d^dx \ \omega_a(x)\ev{X\partial_\mu j_a^\mu (x)}
+   &\ev{X}=\ev{X}+\ev{\delta X}-\int d^dx \ \omega_a(x)\ev{\partial_\mu j_a^\mu (x)X}\\
+&\ev{\delta X}=\int d^dx \ \omega_a(x)\partial_\mu\ev{ j_a^\mu (x)X}
 \end{align}
 \eqref{infty trans}式により変分$\delta X$は次のように書くことが出来る。
 \begin{align}
     \delta X=&-i\sum_{j=1}^n (\Phi(x_1)\cdots G_a\Phi(x_j)\cdots \Phi(x_n))\omega_a(x_j)\\
-    =&-i\int d^dx \ \omega_a(x)\sum_{j=1}^n \delta(x-x_j)\Phi(x_1)\cdots G_a \Phi(x_j)\cdots \Phi(x_n)
+    =&-i\int d^dx \ \omega_a(x)\sum_{j=1}^n \delta^{(d)}(x-x_j)\Phi(x_1)\cdots G_a \Phi(x_j)\cdots \Phi(x_n)
 \end{align}
 これら2つの表現が任意の関数$\omega_a(x)$に対して成り立つためには次の関係が成り立つ必要がある。
 \begin{align}
-    \ev{X\partial_\mu j_a^\mu (x)}=-\sum_{j=1}^n \delta(x-x_j)\ev{\Phi(x_1)\cdots G_a \Phi(x_j)\cdots \Phi(x_n)}\label{Ward takahashi}
+    \partial_\mu\ev{ j_a^\mu (x)X}=-i\sum_{j=1}^n \delta^{(d)}(x-x_j)\ev{\Phi(x_1)\cdots G_a \Phi(x_j)\cdots \Phi(x_n)}\label{Ward takahashi}
 \end{align}
-この関係式はWard-Takahashiの恒等式と呼ばれる。左辺を見ると、時空座標$x$が場の引数と等しくなったときに発散することが分かる。逆に、場が挿入されていない点においてはカレントが保存していることが分かる。
+この関係式はWard-Takahashiの恒等式と呼ばれる。右辺はデルタ関数なので、カレントの発散は場の挿入点$x=x_j$でのみ値を持つ(接触項)。逆に、場が挿入されていない点においては、相関関数の中でもカレントが保存していることが分かる。
 \blankline
 
 この恒等式により、系の対称性に対応する保存量、およびヒルベルト空間における変換の生成子を定義することができる。
@@ -898,27 +973,26 @@ $[D\phi]$は可能なすべての場の配置にわたる積分を表してい�
 \begin{align}
     Q_a=\int d^{d-1}x \ j_a^0(x)
 \end{align}
-ストークスの定理を用いることにより、この保存電荷は次のように書き換えることが出来る。
+\eqref{Ward takahashi}式を時刻$t_0<x^0<t_1$の間の領域で積分し、ガウスの定理を用いると、左辺は次のように時刻$t_1$と$t_0$での保存電荷の差になる。
 \begin{align}
-    \int d^{d}x \partial_\mu j_a^\mu (x)=\int dS_\mu j^\mu_a = Q(t_1)-Q(t_0)
+    \int_{t_0}^{t_1} dx^0\int d^{d-1}x\, \partial_\mu j_a^\mu (x)=\int dS_\mu j^\mu_a = Q_a(t_1)-Q_a(t_0)
 \end{align}
-ただし$t_1>t_0$。
-この保存電荷は場に対して次のように作用する。
+ただし$t_1>t_0$。経路積分の中では時間順序が自動的についているので、場を1つだけ挿入した場合を考えると、この保存電荷は場に対して次のように作用する。
 \begin{align}
-    \ev{Q_a(t_1)\Phi(x_1)\cdots \Phi(x_n)} - \ev{\Phi(x_1)\cdots \Phi(x_n) Q_a(t_0)}=&-\ev{G_a\Phi(x_1)\cdots \Phi(x_n)}\\
+    \ev{Q_a(t_1)\Phi(x)} - \ev{\Phi(x) Q_a(t_0)}=&-i\ev{G_a\Phi(x)}\\
     [Q_a,\Phi(x)]=&-i G_a \Phi(x)
 \end{align}
-ここで、$t_1> x^0 > t_0$であることに注意する。
+ここで、$t_1> x^0 > t_0$であることに注意する。$t_1,t_0\to x^0$の極限で、左辺は同時刻の交換子になる。
 この関係式は保存電荷が場に対してどのように作用する
-かを示している。したがって、保存電荷は変換の生成子である。
+かを示している。すなわち$\delta\Phi=-i\omega_aG_a\Phi=\omega_a[Q_a,\Phi]$であり、保存電荷は変換の生成子である。
 \subsection{プライマリ場}
-共形場理論において中心的な役割を果たす場をプライマリ場を定義する。
+共形場理論において中心的な役割を果たす場として、プライマリ場を定義する。
 \blankline
-その前に、まず準プライマリ場を定義する。大域的共形変換$z\rightarrow w(z),\overline{z}\rightarrow \overline{w}(\overline{z})$の下で、場$\phi(x)$が次のように変換するとき、その場を準プライマリ場と呼ぶ。
+その前に、まず準プライマリ場を定義する。大域的共形変換$z\rightarrow w(z),\overline{z}\rightarrow \overline{w}(\overline{z})$の下で、場$\phi(z,\bar z)$が次のように変換するとき、その場を準プライマリ場と呼ぶ。
 \begin{align}
     \phi'(w,\overline{w})=\qty(\dv{w}{z})^{-h}\qty(\dv{\overline{w}}{\overline{z}})^{-\overline{h}}\phi(z,\overline{z})
 \end{align}
-ここで、$h,\overline{h}$は場の共形次元と呼ばれる無次元数である。
+ここで、実数$h,\overline{h}$は場の共形次元(共形ウェイト)と呼ばれる。$\Delta=h+\bar h$はスケーリング次元、$s=h-\bar h$はスピンを表す。
 \blankline
 座標の無限小変換を次のように与える。
 \begin{align}
@@ -932,9 +1006,9 @@ $[D\phi]$は可能なすべての場の配置にわたる積分を表してい�
     &= -h\pdv{\epsilon(z)}{z}\phi(z,\overline{z}) - \overline{h}\pdv{\overline{\epsilon}(\overline{z})}{\overline{z}}\phi(z,\overline{z}) - \epsilon(z)\partial_z \phi(z,\overline{z}) - \overline{\epsilon}(\overline{z})\partial_{\overline{z}} \phi(z,\overline{z})\\
     &=-(h\phi \partial_z \epsilon + \epsilon \partial_z \phi) - (\overline{h}\phi \partial_{\overline{z}} \overline{\epsilon} + \overline{\epsilon} \partial_{\overline{z}} \phi)\label{primary variation}
 \end{align}
-プライマリ場は準プライマリ場のうち、任意の共形変換に対して上記の変換則を満たす場である。
-つまり、場の変分に影響するのは$\epsilon$の1次までである。逆に、そのような場をプライマリ場と呼ぶ。
-この定義よりプライマリ場は準プライマリ場の条件を満たす。しかし、その逆は成り立たない。
+大域的変換に限らず、任意の(局所的な)共形変換$w(z)$に対して上記の変換則を満たす場をプライマリ場と呼ぶ。
+無限小変換で言えば、任意の正則関数$\epsilon(z)$に対して\eqref{primary variation}式が成り立ち、場の変分に$\epsilon$の2階以上の微分が現れない場である。
+この定義よりプライマリ場は準プライマリ場の条件を満たす。しかし、その逆は成り立たない(後で見るエネルギー運動量テンソルがその例である)。
 \blankline
 \subsubsection{2点関数}
 次に準プライマリ場の相関関数にはその変換性より制約が課されることを確認する。
@@ -942,24 +1016,25 @@ $[D\phi]$は可能なすべての場の配置にわたる積分を表してい�
 \begin{align}
     \ev{\phi_1(z)\phi_2(w)}=g(z-w)
 \end{align}
-ここで、大域的な共形変換$z\rightarrow \lambda z$, $w\rightarrow \lambda w$を考える。
-このとき、2点関数は次のように変換する。
+(ここでは$\phi(z)$は$\phi(z,\bar z)$の略記であり、$g$は$z-w$と$\bar z-\bar w$の関数である。)
+ここで、大域的な共形変換$z\rightarrow \lambda z$, $w\rightarrow \lambda w$($\lambda\in\mathbb{C}$、$\bar z\to\bar\lambda\bar z$)を考える。これはdilationと回転の組み合わせである。
+準プライマリ場の変換則から、2点関数は次のように変換する。
 \begin{align}
-    \ev{\phi_1(\lambda z)\phi_2(\lambda w)}=&\lambda^{-h_1 - h_2}\lambda^{-\overline{h}_1 - \overline{h}_2}\ev{\phi_1(z)\phi_2(w)}\\
-    =&\lambda^{-h_1 - h_2}\lambda^{-\overline{h}_1 - \overline{h}_2}g(z-w)\label{2point scaling 1}
+    \ev{\phi_1(\lambda z)\phi_2(\lambda w)}=&\lambda^{-h_1 - h_2}\bar\lambda^{-\overline{h}_1 - \overline{h}_2}\ev{\phi_1(z)\phi_2(w)}\\
+    =&\lambda^{-h_1 - h_2}\bar\lambda^{-\overline{h}_1 - \overline{h}_2}g(z-w)\label{2point scaling 1}
 \end{align}
 一方で、2点関数は次のようにも変換する。
 \begin{align}
     \ev{\phi_1(\lambda z)\phi_2(\lambda w)}=&g(\lambda z - \lambda w)\\
     =&g(\lambda (z-w))\label{2point scaling 2}
 \end{align}
-\eqref{2point scaling 1}式と\eqref{2point scaling 2}式を見比べ、これが任意の定数$\lambda$に対して成り立つためには、$g(z-w)$は次の形をとる必要がある。
+\eqref{2point scaling 1}式と\eqref{2point scaling 2}式を見比べ、これが任意の複素定数$\lambda$に対して成り立つためには、$g(z-w)$は次の形をとる必要がある。
 \begin{align}
     g(z-w)=\frac{C_{12}}{(z-w)^{h_1 + h_2}(\overline{z}-\overline{w})^{\overline{h}_1 + \overline{h}_2}}
 \end{align}
 ここで、$C_{12}$は定数である。
 更に,
-反転変換$z\rightarrow -\frac{1}{z},\omega\rightarrow -\frac{1}{\omega}$を考える。このとき、2点関数は次のように変換する。
+反転変換$z\rightarrow -\frac{1}{z},w\rightarrow -\frac{1}{w}$を考える。$\dv{z}(-1/z)=1/z^2$なので、2点関数は次のように変換する。
 \begin{align}
     \ev{\phi_1\qty(-\frac{1}{z})\phi_2\qty(-\frac{1}{w})}=&\qty(\frac{1}{z^2})^{-h_1}\qty(\frac{1}{w^2})^{-h_2}\qty(\frac{1}{\overline{z}^2})^{-\overline{h}_1}\qty(\frac{1}{\overline{w}^2})^{-\overline{h}_2}\ev{\phi_1(z)\phi_2(w)}\\
     =&\frac{(z)^{2h_1}(w)^{2h_2}(\overline{z})^{2\overline{h}_1}(\overline{w})^{2\overline{h}_2}C_{12}}{(z-w)^{h_1 + h_2}(\overline{z}-\overline{w})^{\overline{h}_1 + \overline{h}_2}}\label{2point inversion 1}
@@ -971,44 +1046,53 @@ $[D\phi]$は可能なすべての場の配置にわたる積分を表してい�
     =&\frac{C_{12}}{(\frac{z-w}{zw})^{h_1 + h_2}(\frac{\overline{z}-\overline{w}}{\overline{z}\overline{w}})^{\overline{h}_1 + \overline{h}_2}}\\
     =&\frac{(z)^{h_1 + h_2}(w)^{h_1 + h_2}(\overline{z})^{\overline{h}_1 + \overline{h}_2}(\overline{w})^{\overline{h}_1 + \overline{h}_2}C_{12}}{(z-w)^{h_1 + h_2}(\overline{z}-\overline{w})^{\overline{h}_1 + \overline{h}_2}}\label{2point inversion 2}
 \end{align}
-\eqref{2point inversion 1}式と\eqref{2point inversion 2}式を見比べ、これが任意の$z,w$に対して成り立つためには、$h_1=h_2$かつ$\overline{h}_1=\overline{h}_2$が必要である。
+\eqref{2point inversion 1}式と\eqref{2point inversion 2}式を見比べ、これが任意の$z,w$に対して成り立つためには、$h_1=h_2$かつ$\overline{h}_1=\overline{h}_2$が必要である(そうでなければ$C_{12}=0$)。
 したがって
 \begin{align}
     \ev{\phi_1(z)\phi_2(w)}=&\frac{C_{12}}{(z-w)^{2h}(\overline{z}-\overline{w})^{2\overline{h}}}\label{2point primary}
 \end{align}
 が成り立つ。
 \subsubsection{3点関数}
-次に準プライマリ場の3点関数を考える。先ほどと同様に並進対称性より、次のように書くことが出来る。
+次に準プライマリ場の3点関数を考える。ここでは一般の$d$次元で考え、$\Delta_i$を場$\phi_i$のスケーリング次元とする(スケール変換$x\to\lambda x$で$\phi_i'(\lambda x)=\lambda^{-\Delta_i}\phi_i(x)$と変換する)。また、特殊共形変換の下で場は$\phi_i'(x')=\abs{\pdv{x'}{x}}^{-\Delta_i/d}\phi_i(x)$と変換するものとする。
+先ほどと同様に並進・回転対称性より、3点関数は距離$r_{ij}=\abs{x_i - x_j}$のみの関数として次のように書くことが出来る。
 \begin{align}
-    \ev{\phi_1(x_1)\phi_2(x_2)\phi_3(x_3)}&=g(x_1 - x_2,x_2 - x_3,x_3 - x_1)\\
-    &=g(r_{12},r_{23},r_{31})
-    \end{align}
-ここで、$r_{ij}=x_i - x_j$と定義した。スケール変換$\lambda$の下で、3点関数は次のように変換する。
-\begin{align}
-    g(r_{12},r_{23},r_{31})&=\lambda^{-(h_1 + h_2 + h_3)}g(\lambda r_{12},\lambda r_{23},\lambda r_{31})\label{3point scaling}
+    \ev{\phi_1(x_1)\phi_2(x_2)\phi_3(x_3)}=g(r_{12},r_{23},r_{31})
 \end{align}
-$\lambda r_{12}=r_{12}^0$とすると、\eqref{3point scaling}式は次のように書ける。
+スケール変換$x\to\lambda x$の下で、
+\begin{align*}
+    \ev{\phi_1(\lambda x_1)\phi_2(\lambda x_2)\phi_3(\lambda x_3)}=\lambda^{-(\Delta_1+\Delta_2+\Delta_3)}\ev{\phi_1(x_1)\phi_2(x_2)\phi_3(x_3)}
+\end{align*}
+であるから、3点関数は次のように変換する。
 \begin{align}
-    g(r_{12},r_{23},r_{31})&=\frac{1}{(r_{12})^{h_1 + h_2 + h_3}}g\qty(r_{12}^0,\frac{r_{23}r_{12}^0}{r_{12}},\frac{r_{31}r_{12}^0}{r_{12}})\label{3point reduced}
+    g(r_{12},r_{23},r_{31})&=\lambda^{\Delta_1 + \Delta_2 + \Delta_3}g(\lambda r_{12},\lambda r_{23},\lambda r_{31})\label{3point scaling}
 \end{align}
-右辺は$\frac{r_{23}}{r_{12}}$,$\frac{r_{31}}{r_{12}}$が十分小さい場合展開することが出来る。
+$\lambda r_{12}=r_{12}^0$(定数)とすると、\eqref{3point scaling}式は次のように書ける。
 \begin{align}
-    g(r_{12},r_{23},r_{31})&=\sum_{a,b,c}\frac{C_{abc}}{r_{12}^ar_{23}^br_{31}^c}
+    g(r_{12},r_{23},r_{31})&=\qty(\frac{r_{12}^0}{r_{12}})^{\Delta_1 + \Delta_2 + \Delta_3}g\qty(r_{12}^0,\frac{r_{23}r_{12}^0}{r_{12}},\frac{r_{31}r_{12}^0}{r_{12}})\label{3point reduced}
 \end{align}
-次に特殊共形変形$x'^{\mu} =\frac{x^\mu-b^\mu x^2}{1-2bx+b^{2} x^{2}}$を考える。
-その下で、3点関数の変換の変換性は次のようになる。ここで、特殊共形変換は反転→平行移動→反転で、表現されることを用いる。\footnote{
-   簡単のため1次元の場合を考える。まず、平行移動$x' = x - b$の変換は$\pdv{x'}{x}=1$である。次に
-    反転による変換は$\pdv{y}{x}=-\frac{1}{x^2}$
+したがって$g$は全体として$-(\Delta_1+\Delta_2+\Delta_3)$次の同次関数である。右辺を$\frac{r_{23}}{r_{12}}$,$\frac{r_{31}}{r_{12}}$のべきで展開することを考えると、$g$は次のような和で書ける。
+\begin{align}
+    g(r_{12},r_{23},r_{31})&=\sum_{a_{12},a_{23},a_{31}}\frac{C_{a_{12}a_{23}a_{31}}}{r_{12}^{a_{12}}r_{23}^{a_{23}}r_{31}^{a_{31}}},\qquad a_{12}+a_{23}+a_{31}=\Delta_1+\Delta_2+\Delta_3
+\end{align}
+次に特殊共形変換$x'^{\mu} =\frac{x^\mu-b^\mu x^2}{1-2b\cdot x+b^{2} x^{2}}$を考える。
+$\gamma(x)=1-2b\cdot x + b^2 x^2$とおくと、特殊共形変換のヤコビアンは$\abs{\pdv{x'}{x}}=\gamma^{-d}$である。\footnote{
+   簡単のため1次元の場合を考える。特殊共形変換は反転$y=1/x$、平行移動$y'=y-b$、反転$x'=1/y'$の合成である。平行移動では$\pdv{y'}{y}=1$、
+    反転では$\pdv{y}{x}=-\frac{1}{x^2}$
     である。したがって、特殊共形変換は
-    $\pdv{x'}{x}=\pdv{x'}{y}\pdv{y}{x}=-\frac{1}{(1/x-b)^2}\cdot \qty(-\frac{1}{x^2})=\frac{1}{(1-2bx+b^2 x^2)^2}$
-    のようになる。
+    $\pdv{x'}{x}=\pdv{x'}{y'}\pdv{y'}{y}\pdv{y}{x}=-\frac{1}{(1/x-b)^2}\cdot \qty(-\frac{1}{x^2})$ $=\frac{1}{(1-bx)^2}=\frac{1}{1-2bx+b^2 x^2}=\gamma^{-1}$
+    となる。$d$次元では$\pdv{x'^\mu}{x^\nu}=\gamma^{-1}R^\mu_{\ \nu}(x)$($R$は直交行列)となり、$\abs{\pdv{x'}{x}}=\gamma^{-d}$である。
 }
+$\gamma_i=\gamma(x_i)$と書くと、場の変換則は$\phi_i'(x_i')=\gamma_i^{\Delta_i}\phi_i(x_i)$であり、3点関数は
+\begin{align*}
+    \ev{\phi_1(x_1)\phi_2(x_2)\phi_3(x_3)}=\gamma_1^{-\Delta_1}\gamma_2^{-\Delta_2}\gamma_3^{-\Delta_3}\ev{\phi_1(x_1')\phi_2(x_2')\phi_3(x_3')}
+\end{align*}
+を満たす。展開の各項についてこれを書くと次のようになる。
 \begin{align}
-  \frac{C_{abc}}{r_{12}^a r_{23}^b r_{31}^c}=&\frac{C_{abc}}{r_{12}^{'a} r_{23}^{'b} r_{31}^{'c}\cdot (1-2b\cdot x_1 + b^2 x_1^2)^{h_1}(1-2b\cdot x_2 + b^2 x_2^2)^{h_2}(1-2b\cdot x_3 + b^2 x_3^2)^{h_3}}\label{a}\\
-  =&\frac{C_{abc}}{r_{12}^{a} r_{23}^{b} r_{31}^{c}}\cdot\frac{\gamma_1^{\frac{a+c}{2}}\gamma_2^{\frac{a+b}{2}}\gamma_3^{\frac{b+c}{2}}}{\gamma_1^{h_1}\gamma_2^{h_2}\gamma_3^{h_3}}\label{b}
+  \frac{C}{r_{12}^{a_{12}} r_{23}^{a_{23}} r_{31}^{a_{31}}}=&\frac{C}{r_{12}^{'a_{12}} r_{23}^{'a_{23}} r_{31}^{'a_{31}}\cdot \gamma_1^{\Delta_1}\gamma_2^{\Delta_2}\gamma_3^{\Delta_3}}\label{a}\\
+  =&\frac{C}{r_{12}^{a_{12}} r_{23}^{a_{23}} r_{31}^{a_{31}}}\cdot\frac{\gamma_1^{\frac{a_{12}+a_{31}}{2}}\gamma_2^{\frac{a_{12}+a_{23}}{2}}\gamma_3^{\frac{a_{23}+a_{31}}{2}}}{\gamma_1^{\Delta_1}\gamma_2^{\Delta_2}\gamma_3^{\Delta_3}}\label{b}
 \end{align}
-ここで、$\gamma_i=1-2b\cdot x_i + b^2 x_i^2$とした。\eqref{a}式から
-\eqref{b}式への変換は特殊共形変換が反転と平行移動を用いて表現されることを用いる。まず、反転変換$x^\mu \rightarrow \frac{x^\mu}{x^2}$の下での距離の変換を考える。
+\eqref{a}式から
+\eqref{b}式への変形には、特殊共形変換の下で距離が$r_{ij}'^2=\frac{r_{ij}^2}{\gamma_i\gamma_j}$と変換することを用いた。これは特殊共形変換が反転と平行移動を用いて表現されることから次のように確かめられる。まず、反転変換$x^\mu \rightarrow \frac{x^\mu}{x^2}$の下での距離の変換を考える。
 \begin{align}
     r_{ij}^{'2}=\qty(\frac{x_i^\mu}{x_i^2}-\frac{x_j^\mu}{x_j^2})^2=\frac{r_{ij}^2}{x_i^2 x_j^2}
 \end{align}
@@ -1018,41 +1102,45 @@ $\lambda r_{12}=r_{12}^0$とすると、\eqref{3point scaling}式は次のよう
 \end{align}
 最後に再び反転変換を行うと次のようになる。
 \begin{align}
-    r_{ij}^{'''2}=\qty(\frac{\frac{x_i^\mu}{x_i^2}-b^\mu}{\qty(\frac{x_i^\mu}{x_i^2}-b^\mu)^2}-\frac{\frac{x_j^\mu}{x_j^2}-b^\mu}{\qty(\frac{x_j^\mu}{x_j^2}-b^\mu)^2})^2=\frac{r_{ij}^{'2}}{\qty(\frac{x_i^\mu}{x_i^2}-b^\mu)^2\qty(\frac{x_j^\mu}{x_j^2}-b^\mu)^2}
+    r_{ij}^{'''2}=\qty(\frac{\frac{x_i^\mu}{x_i^2}-b^\mu}{\qty(\frac{x_i^\mu}{x_i^2}-b^\mu)^2}-\frac{\frac{x_j^\mu}{x_j^2}-b^\mu}{\qty(\frac{x_j^\mu}{x_j^2}-b^\mu)^2})^2=\frac{r_{ij}^{''2}}{\qty(\frac{x_i^\mu}{x_i^2}-b^\mu)^2\qty(\frac{x_j^\mu}{x_j^2}-b^\mu)^2}
 \end{align}
-これらを組み合わせると次のようになる。
+これらを組み合わせると、$x_i^2\qty(\frac{x_i^\mu}{x_i^2}-b^\mu)^2=1-2b\cdot x_i+b^2x_i^2=\gamma_i$より次のようになる。
 \begin{align}
-    r_{ij}^{'''2}=\frac{r_{ij}^2}{x_i^2 x_j^2 \qty(\frac{x_i^\mu}{x_i^2}-b^\mu)^2\qty(\frac{x_j^\mu}{x_j^2}-b^\mu)^2}=\frac{r_{ij}^2}{(1-2b\cdot x_i + b^2 x_i^2)(1-2b\cdot x_j + b^2 x_j^2)}
+    r_{ij}^{'''2}=\frac{r_{ij}^2}{x_i^2 x_j^2 \qty(\frac{x_i^\mu}{x_i^2}-b^\mu)^2\qty(\frac{x_j^\mu}{x_j^2}-b^\mu)^2}=\frac{r_{ij}^2}{\gamma_i\gamma_j}
 \end{align}
-以上より、\eqref{b}式の変換は特殊共形変換が反転と平行移動を用いて表現されることを用いていることが分かる。
 \blankline
-\eqref{b}式が任意の$b$に対して成り立つためには、次の関係式が成り立つ必要がある。
-%https://gemini.google.com/share/b225813d907f
+\eqref{b}式が任意の$b^\mu$に対して成り立つためには、次の関係式が成り立つ必要がある。
 \begin{align}
-    h_1=&\frac{a+c}{2}\\
-    h_2=&\frac{a+b}{2}\\
-    h_3=&\frac{b+c}{2}
+    \Delta_1=&\frac{a_{12}+a_{31}}{2}\\
+    \Delta_2=&\frac{a_{12}+a_{23}}{2}\\
+    \Delta_3=&\frac{a_{23}+a_{31}}{2}
 \end{align}
-これらの式$a,b,c$について解くと次のようになる。
+これらの式を$a_{12},a_{23},a_{31}$について解くと次のようになる。
 \begin{align}
-    a=&h_1 + h_2 - h_3\\
-    b=&-h_1 + h_2 + h_3\\
-    c=&h_1 - h_2 + h_3
+    a_{12}=&\Delta_1 + \Delta_2 - \Delta_3\\
+    a_{23}=&-\Delta_1 + \Delta_2 + \Delta_3\\
+    a_{31}=&\Delta_1 - \Delta_2 + \Delta_3
 \end{align}
-したがって、3点関数は次のように書ける。
+すなわち和の中で1つの項だけが許される。したがって、3点関数は次のように書ける。
 \begin{align}
-    \ev{\phi_1(x_1)\phi_2(x_2)\phi_3(x_3)}=&\frac{C_{123}}{r_{12}^{h_1 + h_2 - h_3}r_{23}^{-h_1 + h_2 + h_3}r_{31}^{h_1 - h_2 + h_3}}
+    \ev{\phi_1(x_1)\phi_2(x_2)\phi_3(x_3)}=&\frac{C_{123}}{r_{12}^{\Delta_1 + \Delta_2 - \Delta_3}r_{23}^{-\Delta_1 + \Delta_2 + \Delta_3}r_{31}^{\Delta_1 - \Delta_2 + \Delta_3}}
 \end{align}
+2次元で正則部分と反正則部分を分けて同様の議論を行うと、準プライマリ場の3点関数は
+\begin{align}
+    \ev{\phi_1\phi_2\phi_3}=\frac{C_{123}}{z_{12}^{h_1+h_2-h_3}z_{23}^{h_2+h_3-h_1}z_{13}^{h_3+h_1-h_2}\,\bar z_{12}^{\bar h_1+\bar h_2-\bar h_3}\bar z_{23}^{\bar h_2+\bar h_3-\bar h_1}\bar z_{13}^{\bar h_3+\bar h_1-\bar h_2}}
+\end{align}
+となる($z_{ij}=z_i-z_j$)。
 
 \subsection{共形Ward-Takahashi恒等式}
 Ward-Takahashi恒等式を共形変換の場合に適用する。
-共形不変性の場合のカレントはエネルギー運動量テンソルを用いて
-\eqref{current and T}式は次のように表されていた。
-このとき、共形Ward-Takahashi恒等式は次のようになる。
+共形変換に対応するカレントは、エネルギー運動量テンソルを用いて
+\eqref{current and T}式のように$j^\mu=T^{\mu\nu}\epsilon_\nu$と表されていた。
+\eqref{Ward takahashi}式を領域$D$で積分すると、右辺は$-i\sum_j\ev{\cdots G\Phi(x_j)\cdots}$、すなわち$D$内の場を変換したときの相関関数の変化$\delta_\epsilon\ev{X}$を与える(パラメータは$j^\mu$の中の$\epsilon$に含めた)。
+よって、共形Ward-Takahashi恒等式は次のようになる。
 \begin{align}
    \delta_{\epsilon}\ev{X}=\int_D d^dx \ \partial_\mu \ev{T^{\mu\nu}\epsilon_\nu (x)X}
 \end{align}
-$X$には場の積が入る。$D$は場の挿入点$x_i$を含む任意の領域である。
+$X$には場の積が入る。$D$は場の挿入点$x_i$を全て含む任意の領域である。
 ここで、2次元では、複素平面に移って解析することができたので、複素座標に変換して考える。
 エネルギー運動量テンソルを複素座標の成分で表す。$dz\wedge d\overline{z}=(dx^1 +idx^2)\wedge(dx^1-idx^2) =-2idx^1\wedge dx^2
 $に注意する。
@@ -1065,150 +1153,157 @@ $に注意する。
     + \partial^{\bar{z}} \langle T_{\bar{z}z}\epsilon^z X \rangle
 \Big)
 \end{align}
-ここで$\frac{\partial}{\partial z}=\frac{1}{2}\qty(\pdv{x^1}+\frac{1}{i}\pdv{x^2})$,$\frac{\partial}{\partial \overline{z}}=\frac{1}{2}\qty(\pdv{x^1}-\frac{1}{i}\pdv{x^2})$と書けることと、複素座標での計量に注意し、次のようにエネルギー運動量テンソルを表す。
+ここで$\frac{\partial}{\partial z}=\frac{1}{2}\qty(\pdv{x^1}+\frac{1}{i}\pdv{x^2})$,$\frac{\partial}{\partial \overline{z}}=\frac{1}{2}\qty(\pdv{x^1}-\frac{1}{i}\pdv{x^2})$と書けること($x^1=\frac{z+\bar z}{2},\ x^2=\frac{z-\bar z}{2i}$より$\pdv{x^1}{z}=\frac12,\ \pdv{x^2}{z}=-\frac{i}{2}$)と、複素座標での計量に注意し、次のようにエネルギー運動量テンソルを表す。
 \begin{align}
     T_{zz}=&\pdv{x^\mu}{z}\pdv{x^\nu}{z}T_{\mu\nu}=\frac{1}{4}T_{11}-\frac{1}{4}T_{22}-\frac{i}{4}T_{12}-\frac{i}{4}T_{21}=\frac{1}{4}(T_{11}-2iT_{12}-T_{22})
 \end{align}
-以下同様にして他の成分も計算することが出来る。
+以下同様にして他の成分も計算することが出来る($T_{\mu\nu}$は対称とする)。
 \begin{align}
-    T_{zz}&=\frac{1}{4}\qty(T_{11}-T_{22}+iT_{12}+iT_{21})=\frac{1}{4}(T_{11}-2iT_{12}-T_{22})\\
-    T_{\overline{z}\overline{z}}&=\frac{1}{4}\qty(T_{11}-T_{22}-iT_{12}-iT_{21})=\frac{1}{4}(T_{11}+2iT_{12}-T_{22})\\
-    T_{z\overline{z}}&=\frac{1}{4}\qty(T_{11}+T_{22}-iT_{12}+iT_{21})=\frac{1}{4}(T_{11}+T_{22})\\
-    T_{\overline{z}z}&=\frac{1}{4}\qty(T_{11}+T_{22}+iT_{12}-iT_{21})=\frac{1}{4}(T_{11}+T_{22})
+    T_{zz}&=\frac{1}{4}\qty(T_{11}-T_{22}-iT_{12}-iT_{21})=\frac{1}{4}(T_{11}-2iT_{12}-T_{22})\\
+    T_{\overline{z}\overline{z}}&=\frac{1}{4}\qty(T_{11}-T_{22}+iT_{12}+iT_{21})=\frac{1}{4}(T_{11}+2iT_{12}-T_{22})\\
+    T_{z\overline{z}}&=\frac{1}{4}\qty(T_{11}+T_{22}+iT_{12}-iT_{21})=\frac{1}{4}(T_{11}+T_{22})\\
+    T_{\overline{z}z}&=\frac{1}{4}\qty(T_{11}+T_{22}-iT_{12}+iT_{21})=\frac{1}{4}(T_{11}+T_{22})
 \end{align}
-トレースレス性$T^\mu_{\ \mu}=0$より、$T_{z\overline{z}}=T_{\overline{z}z}=0$であることに注意する。
+トレースレス性$T^\mu_{\ \mu}=T_{11}+T_{22}=0$より、$T_{z\overline{z}}=T_{\overline{z}z}=0$であることに注意する。
 したがって、次のように書ける。
 \begin{align}
     \int_D d^2x \ \partial_\mu \ev{T^{\mu\nu}\epsilon_\nu (x)X}=&\int_D d^2z\cdot \frac{i}{2} \ \qty(\partial_z \ev{T^{zz}\epsilon_zX}+\partial_{\overline{z}} \ev{T^{\overline{z}\overline{z}} \epsilon_{\overline{z}} X})
 \end{align}
 
-ガウスの定理を用いると、次のように書くことが出来る。$d^2z=dz\wedge d\overline{z}$の意味であったことに注意して、
+ストークスの定理を用いると、次のように書くことが出来る。$d^2z=dz\wedge d\overline{z}$の意味であったことに注意する。$d(F\,d\bar z)=\partial_zF\,dz\wedge d\bar z$、$d(G\,dz)=-\partial_{\bar z}G\,dz\wedge d\bar z$より
 \begin{align}
-   \delta_{\epsilon,\overline{\epsilon}}\ev{X}=\frac{i}{2}\oint_{\partial D} \qty(d\overline{z} \ev{T^{zz}\epsilon_zX}-dz \ev{T^{\overline{z}\overline{z}}\overline{\epsilon}_{\overline{z}}X})
+   \delta_{\epsilon,\overline{\epsilon}}\ev{X}=\frac{i}{2}\oint_{\partial D} \qty(d\overline{z} \ev{T^{zz}\epsilon_zX}-dz \ev{T^{\overline{z}\overline{z}}\epsilon_{\overline{z}}X})
 \end{align}
-保存の式$\partial^\mu T_{\mu\nu}=0$より、$\partial^1T_{1z}+\partial^2T_{2z}=0$が成り立ち、これを変形すると$\partial^zT_{zz}=0$が成り立つ。これは計量をかけることにより$\partial_{\bar{z}}T_{zz}$と書けるので、$T_{zz}$は正則な場である。同様にして、$T_{\bar{z}\bar{z}}$は反正則な場である。ここで、複素の場合の計量は非対角成分のみが残っていることに注意すると、$T_{zz}$は正則な関数であり、$T_{\overline{z}\overline{z}}$は反正則な関数であることが分かる。
-ここで、複素の場合の計量は非対角成分のみが残っていることに注意すると、$T_{zz}$は正則な関数であり、$T_{\overline{z}\overline{z}}$は反正則な関数であることが分かる。
+保存の式$\partial^\mu T_{\mu z}=0$を複素座標で書くと$g^{z\bar z}\partial_{\bar z}T_{zz}+g^{\bar zz}\partial_zT_{\bar zz}=0$となる。$T_{\bar zz}=0$なので$\partial_{\bar{z}}T_{zz}=0$であり、$T_{zz}$は正則な場である。同様にして、$T_{\bar{z}\bar{z}}$は反正則な場である。
 \blankline
-$T=-2\pi T_{zz},\overline{T}=-2\pi T_{\overline{z}\overline{z}},\epsilon^z=\epsilon(z),\epsilon^{\overline{z}}=\overline{\epsilon}(\overline{z})$と定義すると、
-共形Ward-Takahashiの恒等式は次のように書ける。$T^{\bar{z}\bar{z}}\epsilon_{\overline{z}}=g^{\bar{z}z}T_{zz}\epsilon^z=2T_{zz}\epsilon^z$と変形することに注意する。
+$T(z)=-2\pi T_{zz},\ \overline{T}(\bar z)=-2\pi T_{\overline{z}\overline{z}},\ \epsilon^z=\epsilon(z),\ \epsilon^{\overline{z}}=\overline{\epsilon}(\overline{z})$と定義すると、
+共形Ward-Takahashiの恒等式は次のように書ける。ここで$g_{z\bar z}=\frac12,\ g^{z\bar z}=2$より$T^{\bar{z}\bar{z}}\epsilon_{\overline{z}}=g^{\bar{z}z}g^{\bar zz}g_{\bar zz}T_{zz}\epsilon^z=2T_{zz}\epsilon^z$、同様に$T^{zz}\epsilon_z=2T_{\bar z\bar z}\epsilon^{\bar z}$と変形することに注意する。
 \begin{align}
     \delta_{\epsilon,\overline{\epsilon}}\ev{X}=-\frac{1}{2\pi i}\oint_{\partial D} dz \ \epsilon(z) \ev{T(z)X} + \frac{1}{2\pi i}\oint_{\partial D} d\overline{z} \ \overline{\epsilon}(\overline{z}) \ev{\overline{T}(\overline{z})X}\label{conformal Ward takahashi}
 \end{align}
-$X$には場の積が入る。これをプライマリ場の場合に適用することを考えると、任意の局所的な共形変換に対する相関関数の変化の定義式と捉えることが出来る。それが共形Ward-Takahashiの恒等式である。
+積分路$\partial D$は反時計回りにとる。$X$には場の積が入る。これは任意の局所的な共形変換に対する相関関数の変化を、エネルギー運動量テンソルを含む相関関数の周回積分で表す式と捉えることが出来る。これが共形Ward-Takahashiの恒等式である。
 \blankline
 
-簡単のためにここでは場が1つ挿入された場合について考えてみる。
-場が1つの場合は、積分領域$D$をいくらでも小さく取れるので、エネルギー運動量テンソルの位置$z$がプライマリ場の位置$z_1$に近づくときの特異的な振る舞いが積分に効いてくる。
-そのために次の関係式を持ち出す。以下はコーシーの積分定理を用いている。
+$X=\phi_1(w_1,\bar w_1)\cdots\phi_n(w_n,\bar w_n)$をプライマリ場の積とする。
+被積分関数は$D$内で場の挿入点以外では正則なので、積分路$\partial D$は各挿入点$w_i$を囲む小さな円$C_i$の和に変形できる。したがって、エネルギー運動量テンソルの位置$z$がプライマリ場の位置$w_i$に近づくときの特異的な振る舞いが積分に効いてくる。
+そのために次の関係式を持ち出す。以下はコーシーの積分公式を用いている。
 \begin{align}
-    (\partial_{\omega_i}\epsilon(\omega_i))\phi_i(\omega_i,\overline{\omega}_i)=&\frac{1}{2\pi i}\oint_{C_i} dz \ \frac{\epsilon(z)}{(z-\omega_i)^2}\phi_i(\omega_i,\overline{\omega_i})\\
-\epsilon(\omega_i)(\partial_{\omega_i}\phi_i(\omega_i,\overline{\omega}_i))=&\frac{1}{2\pi i}\oint_{C_i} dz \ \frac{\epsilon(z)}{(z-\omega_i)}\partial_{\omega_i}\phi_i(\omega_i,\overline{\omega}_i)
+    (\partial_{w_i}\epsilon(w_i))\phi_i(w_i,\overline{w}_i)=&\frac{1}{2\pi i}\oint_{C_i} dz \ \frac{\epsilon(z)}{(z-w_i)^2}\phi_i(w_i,\overline{w}_i)\\
+\epsilon(w_i)(\partial_{w_i}\phi_i(w_i,\overline{w}_i))=&\frac{1}{2\pi i}\oint_{C_i} dz \ \frac{\epsilon(z)}{(z-w_i)}\partial_{w_i}\phi_i(w_i,\overline{w}_i)
 \end{align}
 これを用いることによりプライマリ場の無限小変換\eqref{primary variation}式を次のように書き換える。holomorphic部分にのみ注目する。
 \begin{align}
-    \delta_{\epsilon}\phi_i(\omega_i,\overline{\omega}_i)=&-\frac{1}{2\pi i}\oint_{C_i} dz \ \epsilon(z)\qty(\frac{h_i}{(z-\omega_i)^2}\phi_i(\omega_i,\overline{\omega}_i)+\frac{1}{z-\omega_i}\partial_{\omega_i}\phi_i(\omega_i,\overline{\omega}_i))
+    \delta_{\epsilon}\phi_i(w_i,\overline{w}_i)=&-\frac{1}{2\pi i}\oint_{C_i} dz \ \epsilon(z)\qty(\frac{h_i}{(z-w_i)^2}\phi_i(w_i,\overline{w}_i)+\frac{1}{z-w_i}\partial_{w_i}\phi_i(w_i,\overline{w}_i))
 \end{align}
-共形Ward-Takahashiの恒等式と見比べることにより、次の関係が成り立つ。
+$\delta_\epsilon\ev{X}=\sum_i\ev{\phi_1\cdots\delta_\epsilon\phi_i\cdots\phi_n}$を共形Ward-Takahashiの恒等式と見比べると、任意の$\epsilon(z)$に対して成り立つことから、次の関係が成り立つ。
 \begin{align}
-\ev{T_z X}=&\sum_{i=1}^n \qty(\frac{h_i}{(z-z_i)^2}+\frac{1}{z-z_i}\partial_{z_i})\ev{X}+reg.
+\ev{T(z) X}=&\sum_{i=1}^n \qty(\frac{h_i}{(z-w_i)^2}+\frac{1}{z-w_i}\partial_{w_i})\ev{X}+\text{reg.}
 \end{align}
-ここで、$reg.$は正則な部分を表している。同様にして反正則な部分も書ける。
-この表現はすなわち、エネルギー運動量テンソルの時空点
-$z$がプライマリ場の時空点$z_i$に近づくときの特異的な振る舞いを示している。
-したがって、エネルギー運動量テンソルの演算子積展開は次のように書き下せる。
+ここで、reg.は$z\to w_i$で正則な部分を表している。同様にして反正則な部分も書ける。
+この表現はすなわち、エネルギー運動量テンソルの位置
+$z$がプライマリ場の位置$w_i$に近づくときの特異的な振る舞いを示している。
+したがって、エネルギー運動量テンソルとプライマリ場の演算子積展開は次のように書き下せる。
 \begin{align}
     T(z)\phi_i(w,\overline{w})\sim \frac{h_i}{(z-w)^2}\phi_i(w,\overline{w})+\frac{1}{z-w}\partial_w \phi_i(w,\overline{w})\label{OPE of T and phi }
 \end{align}
-ここで$\sim$というのは、等式ではなく、特異的な振る舞いを示している。
+ここで$\sim$というのは、等式ではなく、特異的な振る舞いが等しいことを示している。
 すなわち、正則な部分(特異性のない部分)は無視している。
 それらの寄与はWard-Takahashiの恒等式からは得ることができない。
 \blankline
 (追記)
 \blankline
 共形Ward-Takahashiの恒等式の拡張として、エネルギー運動量テンソルを2個挿入する場合を考える。
-相関関数にエネルギー運動量テンソルを含ませるためには、計量について汎函数微分を行う必要がある。
+この小節ではPolchinskiの規約に従い、エネルギー運動量テンソルを$T^{\mu\nu}=\frac{4\pi}{\sqrt g}\frac{\delta S}{\delta g_{\mu\nu}}$で定義し、$T(z)=T_{zz}$と書く。これは前節のカノニカルなエネルギー運動量テンソルと$T^{\mu\nu}_{\text{Pol}}=-2\pi T^{\mu\nu}_{\text{can}}$の関係にあるので、$T(z)$は前節の$T(z)=-2\pi T_{zz}$と同じものである。また、この小節の$\delta_\epsilon$は前節とは符号が逆で、プライマリ場に対して$\delta_\epsilon\phi=(h\partial\epsilon+\epsilon\partial)\phi$である。
+相関関数にエネルギー運動量テンソルを含ませるためには、計量について汎函数微分を行えばよい。
 \begin{align}
     \ev{T^{\mu\nu}X}=-\frac{4\pi}{\sqrt{g}}\frac{\delta}{\delta g_{\mu\nu}}\ev{X}
 \end{align}
 \begin{note}
-    右辺に対して、期待値は経路積分表示を用いて次のように書き直せることに注意する。
+    期待値を(規格化しない)経路積分表示で書くと、計量についての微分は$e^{-S}$にのみ作用するので、次のように確かめられる。
     \begin{align}
-        \ev{T^{\mu\nu}X}=&-\frac{4\pi}{\sqrt{g}}\frac{\delta}{\delta g_{\mu\nu}}\int \mathcal{D}\phi \ e^{-S[\phi,g]} X[\phi]\\
-        =&-\frac{4\pi}{\sqrt{g}}\int \mathcal{D}\phi \ \frac{\delta S}{\delta g_{\mu\nu}}( X[\phi] e^{-S[\phi,g]} 
+        -\frac{4\pi}{\sqrt{g}}\frac{\delta}{\delta g_{\mu\nu}}\int \mathcal{D}\phi \ e^{-S[\phi,g]} X[\phi]
+        =\int \mathcal{D}\phi \ \frac{4\pi}{\sqrt{g}}\frac{\delta S}{\delta g_{\mu\nu}} X[\phi]\, e^{-S[\phi,g]} =\ev{T^{\mu\nu}X}
     \end{align}
 \end{note}
-まず一般の曲がった2次元時空上のワード高橋恒等式は次のようにかける。
+一般の曲がった2次元時空上のWard-Takahashi恒等式
 \begin{align}
-    \frac{1}{2\pi}\int d^2\xi \ \sqrt{g} \ \nabla_\mu \epsilon_\nu \ev{T^{\mu\nu}X}+\sum_i \ev{\delta_{\epsilon} \phi_i(x_i) X} = 0
+    \frac{1}{2\pi}\int d^2\xi \ \sqrt{g} \ \nabla_\mu \epsilon_\nu \ev{T^{\mu\nu}X}+\sum_i \ev{\phi_1\cdots\delta_{\epsilon} \phi_i(x_i)\cdots \phi_n} = 0
 \end{align}
-から主発する。求めたいのは平坦な時空での$T(z)$を挿入であるから、
+から出発する。求めたいのは平坦な時空で$T(z)$を挿入した相関関数であるから、
 計量に対して小さな摂動を加える。
 \begin{align}
     g_{\mu\nu}=\delta_{\mu\nu}+h_{\mu\nu}(\xi), \quad \delta g_{\bar{z}\bar{z}}=h(\xi)\quad,\delta g_{\alpha\beta}=0\ \qty((\alpha,\beta) \neq (\bar{z},\bar{z}))\label{ma}
 \end{align}
-$h$の1次の寄与を考える。
+$h$の1次の寄与を考える。$T^{\bar z\bar z}=g^{\bar zz}g^{\bar zz}T_{zz}=4T(z)$であるから、
 \begin{align}
-    -\pi \frac{\delta}{\delta h(\xi)}\ev{X}|_{h=0}=\ev{T(\xi)X}\label{h1order}
+    -\pi \frac{\delta}{\delta h(\xi)}\ev{X}\Big|_{h=0}=\ev{T(\xi)X}\label{h1order}
 \end{align}
-ここで大事なことは一般にワイル不変性はアノマリーを持ち、
-曲がった時空ではエネルギー$\cdot$ 運動量テンソルのトレースの期待値はゼロにはならないと言う事実である。
-この後に書くようにトレースアノマリーは幾何的な量にしか依存することができない。
-特に、質量次元2を持つこと、計量テンソルのみから作られるスカラーであることといった性質がある。
+となる。
+ここで大事なことは、一般にワイル不変性はアノマリーを持ち、
+曲がった時空ではエネルギー運動量テンソルのトレースの期待値はゼロにはならないという事実である。
+トレースアノマリーは局所的な幾何学的量にしか依存することができない。
+特に、質量次元2を持つこと、計量テンソルのみから作られるスカラーであることといった性質から、スカラー曲率$R$に比例する形に限られる。
 2次元の共形場理論におけるトレースアノマリーの一般形は
 \begin{align}
     \ev{T^\mu_{\ \mu}}=-\frac{c}{12}R(\xi)Z
 \end{align}
-ここで$Z$は分配関数であり、平坦な時空において規格化していたとしても、曲がった時空上では計量に依存することに注意。
-$c$はトレースアノマリーの大きさを表す量である。
-これをもう少し拡張すると、
+である。ここで左辺は規格化しない期待値、$Z$は分配関数であり、平坦な時空において規格化していたとしても、曲がった時空上では計量に依存することに注意。
+$c$はトレースアノマリーの大きさを表す量であり、後で見る中心電荷と一致する。
+これを演算子方程式として、場を挿入した場合に拡張すると、
 \begin{align}
     \ev{T^\mu_{\ \mu}X}=-\frac{c}{12}R\ev{X}
 \end{align}
-微分幾何の計算により、$R=4\partial_z^2 h$が得られる。
+となる。微分幾何の計算により、$R=4\partial_z^2 h$が得られる。
 \begin{note}
-    クリストッフェル記号は $\Gamma \sim \tfrac12(\partial h + \partial h - \partial h)$ と $h$ の1次で、曲率は $R \sim \partial\Gamma + \Gamma\Gamma$ ですが、$\Gamma\Gamma$ は $h$ の2次なので落とせます。スカラー曲率は $h$ の1次で
+    クリストッフェル記号は $\Gamma \sim \tfrac12(\partial h + \partial h - \partial h)$ と $h$ の1次で、曲率は $R \sim \partial\Gamma + \Gamma\Gamma$ であるが、$\Gamma\Gamma$ は $h$ の2次なので落とせる。スカラー曲率は $h$ の1次で
 \[R = \partial_\mu\partial_\nu h^{\mu\nu} - \partial^2 h^\mu{}_\mu + O(h^2)\]
-となります。トレースは今回は消え、1項目のみが残り計量の上げ下げを行えばよい。
+となる。今回は$h_{z\bar z}=0$なのでトレース$h^\mu{}_\mu=2g^{z\bar z}h_{z\bar z}$は消え、1項目のみが残る。計量の上げ下げを行うと$h^{zz}=g^{z\bar z}g^{z\bar z}h_{\bar z\bar z}=4h$なので、$R=\partial_z\partial_z h^{zz}=4\partial_z^2h$である。
 \end{note}
-今回の計量の変分の取り方に対して、
+今回の計量の変分の取り方に対して、$g_{z\bar z}=\frac12,\ g_{\bar z\bar z}=h$より
 \begin{align}
-    T^\mu_{\ \mu}=T^{z\bar{z}}+4hT
+    T^\mu_{\ \mu}=g_{\mu\nu}T^{\mu\nu}=T^{z\bar{z}}+hT^{\bar z\bar z}=T^{z\bar{z}}+4hT
 \end{align}
-トレースアノマリーの一般に
+である。したがってトレースアノマリーの式より
 \begin{align}
     \ev{T^{z\bar{z}}X}=-\frac{c}{3} \partial_z^2 h \ev{X}-4h\ev{T(\xi)X}\label{trace anomaly}
 \end{align}
-また、共変微分$\nabla_{\mu}\epsilon_{\bar{z}}$を計算すると次のようになる。
+となる。$T^{z\bar z}$自身が$h$の1次の量であることに注意する。
+また、ここでは正則な変換$\epsilon^z=\epsilon(z),\ \epsilon^{\bar z}=0$を考える。このとき$\epsilon_z=0,\ \epsilon_{\bar z}=\frac12\epsilon^z$である。クリストッフェル記号は$h$の1次で$\Gamma^{\bar z}_{\ \bar z\bar z}=-\partial_zh,\ \Gamma^{\bar z}_{\ z\bar z}=0$となるので、共変微分$\nabla_{\mu}\epsilon_{\bar{z}}$を計算すると次のようになる。
 \begin{align}
-    \nabla_{\bar{z}}\epsilon_{\bar{z}}=\partial_{\bar{z}}\epsilon_{\bar{z}}-\Gamma^{\bar{z}}_{\ \bar{z}\bar{z}}\epsilon_{\bar{z}}=\partial_{\bar{z}}\epsilon_{\bar{z}}+\partial_{z}h\epsilon_{\bar{z}}\label{covariant derivative}\\
-    \nabla_z\epsilon_{\bar{z}}=\partial_{z}\epsilon_{\bar{z}}-\Gamma^{\bar{z}}_{\ z\bar{z}}\epsilon_{\bar{z}}=\partial_{z}\epsilon_{\bar{z}}-\partial_{z}h\epsilon_{\bar{z}}\label{covariant derivative2}
+    \nabla_{\bar{z}}\epsilon_{\bar{z}}=&\partial_{\bar{z}}\epsilon_{\bar{z}}-\Gamma^{\bar{z}}_{\ \bar{z}\bar{z}}\epsilon_{\bar{z}}=\partial_{\bar{z}}\epsilon_{\bar{z}}+(\partial_{z}h)\epsilon_{\bar{z}}\label{covariant derivative}\\
+    \nabla_z\epsilon_{\bar{z}}=&\partial_{z}\epsilon_{\bar{z}}-\Gamma^{\bar{z}}_{\ z\bar{z}}\epsilon_{\bar{z}}=\partial_{z}\epsilon_{\bar{z}}+O(h)\label{covariant derivative2}
 \end{align}
-\eqref{trace anomaly}\eqref{covariant derivative}\eqref{covariant derivative2}式を用いて、ワード高橋恒等式に代入すると
+\eqref{covariant derivative2}式は$h$の1次の量である$T^{z\bar z}$にかかるので、0次の項だけで十分である。
+\eqref{trace anomaly}\eqref{covariant derivative}\eqref{covariant derivative2}式を用いて、Ward-Takahashi恒等式に代入すると
 \begin{align}
-  \frac{1}{\pi} \int_{\Sigma} d^2\xi \bigg[ (\partial_{\bar{z}}\epsilon^z)\langle T(\xi)X \rangle &+ \{\epsilon^z\partial_z h - (\partial_z\epsilon^z)h\}(\xi)\langle T(\xi)X \rangle \\
+  \frac{1}{\pi} \int_{\Sigma} d^2\xi \bigg[ (\partial_{\bar{z}}\epsilon^z)\langle T(\xi)X \rangle &+ \{\epsilon^z\partial_z h - (\partial_z\epsilon^z)h\}(\xi)\langle T(\xi)X \rangle \notag\\
   &- \frac{c}{12}(\partial_z\epsilon^z)(\partial_z^2 h)(\xi)\langle X \rangle \bigg] + \langle \delta_\epsilon X \rangle + O(h^2) = 0
 \end{align}
+となる。
 \begin{note}
-    \begin{align}
-            \frac{1}{2\pi}\int d^2\xi \ \sqrt{g} \ \nabla_{\bar{z}} \epsilon_{\bar{z}} \ev{T^{\bar{z}\bar{z}}X}+\frac{1}{2\pi}\int d^2\xi \ \sqrt{g} \ \nabla_{z} \epsilon_{\bar{z}} \ev{T^{z\bar{z}}X}+\sum_i \ev{\delta_{\epsilon} \phi_i(x_i) X} = 0
-    \end{align}
-    に代入すればよい。
+    $\epsilon_z=0$なので、$h$の1次までで残るのは
+    \begin{align*}
+            \frac{1}{2\pi}\int d^2\xi \ \sqrt{g} \qty[\nabla_{\bar{z}} \epsilon_{\bar{z}} \ev{T^{\bar{z}\bar{z}}X}+2 \nabla_{z} \epsilon_{\bar{z}} \ev{T^{z\bar{z}}X}]+\ev{\delta_{\epsilon} X} = 0
+    \end{align*}
+    である($\sqrt g=1+O(h^2)$)。これに$T^{\bar z\bar z}=4T$、$\epsilon_{\bar z}=\frac12\epsilon^z$と上の式を代入すればよい。
 \end{note}
 \begin{align}
   \delta_\epsilon T &\equiv \epsilon^z \partial_z T + 2(\partial_z \epsilon^z)T + \frac{c}{12} \partial_z^3 \epsilon^z\label{energy momentum change}
-\intertext{という記号を導入すると，}
+\intertext{という記号を導入し、$h$を含む項を部分積分すると，}
   \frac{1}{\pi} \int_{\Sigma} d^2\xi \left[ (\partial_{\bar{z}}\epsilon^z)\langle T(\xi)X \rangle - h(\xi)\langle \delta_\epsilon T(\xi)X \rangle \right] &+ \langle \delta_\epsilon X \rangle + O(h^2) = 0\label{energy momentum tensor relative}
 \end{align}
-\eqref{energy momentum tensor relative}式をを$h(\zeta)$について汎函数微分を
-してから$h=0$とおき\eqref{h1order}式を用いると、求める恒等式として
+となる。
+\eqref{energy momentum tensor relative}式を$h(\zeta)$について汎函数微分
+してから$h=0$とおき、\eqref{h1order}式を用いると、求める恒等式として
 \begin{align}
     \frac{1}{\pi} \int_{\Sigma} d^2\xi (\partial_{\bar{z}}\epsilon^z)(\xi)\langle T(\xi)T(\zeta)X \rangle + \langle (\delta_\epsilon T)(\zeta)X \rangle + \langle T(\zeta)\delta_\epsilon X \rangle = 0
 \end{align}
-この式は共形ワード高橋恒等式の自然な拡張とみなすことができる。
-したがって、エネルギー運動量テンソルの無限小変換を表す恒等式として解釈することができる。
+を得る。
+この式は$X$の中に$T(\zeta)$が加わったときの共形Ward-Takahashi恒等式とみなすことができる。
+したがって、$\delta_\epsilon T$はエネルギー運動量テンソルの無限小共形変換を表すと解釈することができる。
 \eqref{energy momentum change}式の1項目と2項目は共形ウェイト2のプライマリ場
 の無限小共形変換に対する変換則と同じである。
-3項目は非斉次項であり$c$に比例して量子論的なアノマリー項である。
+3項目は非斉次項であり、$c$に比例する量子論的なアノマリー項である。
 \subsection{ビラソロ代数}
 \subsubsection{動径量子化}
 ミンコフスキー時空上の場の量子論において、時間と空間は計量の符号を通じて区別される。これに対し、2次元CFTではウィック回転によりユークリッド化された複素平面上で議論を展開することが多い。このとき、時間方向と空間方向は対等に扱われる。
@@ -1217,8 +1312,8 @@ $c$はトレースアノマリーの大きさを表す量である。
 \blankline
 
 閉弦の場合を考える。閉弦の場合、空間方向は周期的である。一方、時間方向は円筒の高さの方向であり、無限に伸びている。
-これらを$\xi=t+ix$という変形により、複素平面上に写す。
-ここで、$t$は時間方向、$x$は空間方向である。円筒の周囲を$l$とする。
+円筒上の点を複素座標$\xi=t+ix$で表す。
+ここで、$t$はユークリッド時間の方向、$x$は空間方向である。円筒の周囲を$l$とし、$x\sim x+l$と同一視する。
 これをさらに円筒から複素平面への写像$z=e^{2\pi\xi/l}$により、複素平面上に写す。
 これは図\ref{p1}の変換に対応している。
 \begin{figure}[t]
@@ -1284,15 +1379,16 @@ $c$はトレースアノマリーの大きさを表す量である。
  \caption{シリンダーから平面への写像（動径量子化）}
  \label{p1}
 \end{figure}
-この写像において、時間方向$t$は原点からの距離$r$に対応しており、空間方向$x$は角度$\theta$に対応する。
+この写像において、時間方向$t$は原点からの距離$r=e^{2\pi t/l}$に対応しており、空間方向$x$は角度$\theta=2\pi x/l$に対応する。
 無限の過去$t\rightarrow -\infty$は原点$r\rightarrow 0$に対応し、無限の未来$t\rightarrow \infty$は無限遠$r\rightarrow \infty$に対応する。
-このようにして、時間方向と空間方向を対等に扱うことが出来る。
-したがって、時間並進演算子$H$は動径方向のスケール変換の生成子に対応する。一方、空間並進演算子$P$は回転の生成子に対応する。
+したがって、円筒上の時間並進は平面上の動径方向のスケール変換(dilation)に、空間並進は回転に対応する。
+後で定義するビラソロ代数の生成子を用いると、平面上のdilationの生成子は$L_0 + \overline{L}_0$、回転の生成子は$i(L_0 - \overline{L}_0)$である。
+円筒上のハミルトニアン$H$と運動量$P$はこれらに比例し、
 \begin{align}
-    H=&L_0 + \overline{L}_0\\
-    P=&i(L_0 - \overline{L}_0
-    )
+    H\propto L_0 + \overline{L}_0,\qquad
+    P\propto L_0 - \overline{L}_0
 \end{align}
+となる(正確な関係式は自由ボソンの節で求める。$H$には中心電荷に比例する定数のずれが加わる)。
 \blankline
 場の量子論における時間順序積に対応するものとして動径順序積を以下に定義する。
 \begin{align}
@@ -1302,12 +1398,15 @@ $c$はトレースアノマリーの大きさを表す量である。
     \phi_2(z_2,\overline{z}_2)\phi_1(z_1,\overline{z}_1) & |z_1|<|z_2|
     \end{cases}
 \end{align}
-OPE(operator product expansion演算子積展開)も同様に動径順序積を用いて定義される。
+(フェルミオン的な場どうしの場合は、入れ替えるときに符号$-1$がつく。)
+経路積分で計算される相関関数は、演算子形式では動径順序積の真空期待値に対応する。
+OPE(operator product expansion, 演算子積展開)も同様に動径順序積の中の関係式として定義される。
 OPEと交換関係は次のような関係になっている。
 \begin{align}
-    \oint_{\omega}dz \ a(z)b(\omega)=\oint_{C_1} dz \ a(z)b(\omega)-\oint_{C_2} dz \ b(\omega)a(z)=[A,b(\omega)]\label{p2}
+    \oint_{w}dz \ a(z)b(w)=\oint_{C_1} dz \ a(z)b(w)-\oint_{C_2} dz \ b(w)a(z)=[A,b(w)]\label{p2}
 \end{align}
-$A$という演算子は$a(z)$を固定した時間で周回積分したものである。つまり
+左辺は動径順序積$\mathcal{R}(a(z)b(w))$を$w$の周りで積分したものであり、積分路を$|z|>|w|$の円$C_1$と$|z|<|w|$の円$C_2$の差に変形すると、それぞれで動径順序が異なるので中辺が得られる。
+$A$という演算子は$a(z)$を固定した時間($|z|=$一定)で周回積分したものである。つまり
 \begin{align}
     A=\oint_{C_1} dz \ a(z)
 \end{align}
@@ -1378,68 +1477,62 @@ $A$という演算子は$a(z)$を固定した時間で周回積分したもの�
  \caption{積分経路の変形}
  \label{p3}
 \end{figure}
-図\ref{p3}では$C_1$を$\omega$よりも大きい円、$C_2$を$\omega$よりも小さい円とした。演算子$B$もAと同様に定義すると、次の交換関係が成り立つことが分かる。
+図\ref{p3}では$C_1$を$w$よりも大きい円、$C_2$を$w$よりも小さい円とした。演算子$B=\oint_0 dw\, b(w)$もAと同様に定義すると、次の交換関係が成り立つことが分かる。
 \begin{align}
-    [A,B]=&\oint_{0}d\omega[A,b(\omega)]\\
-    =&\oint_{0}d\omega \oint_{\omega}dz \ a(z)b(\omega)
+    [A,B]=&\oint_{0}dw[A,b(w)]\\
+    =&\oint_{0}dw \oint_{w}dz \ a(z)b(w)
 \end{align}
 \subsubsection{状態と演算子の対応関係}
 動径量子化の枠組みにおいて重要な状態演算子対応 (state-operator correspondence) を考える。まず、いかなる場の挿入もなされていない状態を真空状態 $\ket{0}$ と定義する。
-このとき、過去の無限遠 ($\tau \to -\infty$) は複素平面上の原点 ($z=0$) に写像されるため、始状態 $\ket{\phi_{\text{in}}}$ は原点への演算子の挿入によって次のように記述される。
+このとき、無限の過去 ($t \to -\infty$) は複素平面上の原点 ($z=0$) に写像されるため、始状態 $\ket{\phi_{\text{in}}}$ は原点への演算子の挿入によって次のように記述される。
 \begin{align}
     \ket{\phi_{\text{in}}}=\lim_{z,\overline{z}\rightarrow 0}\phi(z,\overline{z})\ket{0}
 \end{align}
 同様に終状態$\bra{\phi_{\text{out}}}$も定義したい。
-円筒が存在していた空間はミンコフスキー空間であったので、エルミート共役が時空座標に影響を与えることはない。
-しかし、複素平面上ではエルミート共役によりユークリッド時間が反転する必要がある。それを確認する。
-時間$t$を虚軸に解析接続$it\rightarrow \tau$して得られる空間の時間並進を考える。\footnote{
-    このようにユークリッド時間をとったのは計量を正値計量にするためである。
-}演算子$A(\tau,x)$はハイゼンベルグ方程式より
+円筒上のミンコフスキー時空で考えている限り、エルミート共役が時空座標に影響を与えることはない。
+しかし、ユークリッド化した理論では、エルミート共役はユークリッド時間の反転を伴う必要がある。それを確認する。
+ミンコフスキー時間$t_M$を虚軸に解析接続し、ユークリッド時間$t=it_M$を用いる。\footnote{
+    このようにユークリッド時間をとったのは計量を正定値にするためである。
+}演算子$A(t,x)$はハイゼンベルグ方程式より
 \begin{align}
-A(\tau,x)=e^{H\tau}A(0,x)e^{-H\tau}    \label{heisen}
+A(t,x)=e^{Ht}A(0,x)e^{-Ht}    \label{heisen}
 \end{align}
-が成り立っている。
-この関係式のエルミート共役は
+を満たす(ミンコフスキー時間では$e^{iHt_M}Ae^{-iHt_M}$)。
+この関係式のエルミート共役は、$A(0,x)$がエルミートであるとすると
 \begin{align}
-    A(\tau ,x)^\dagger=e^{-H\tau}A(0,x)^\dagger e^{H\tau}
+    A(t ,x)^\dagger=e^{-Ht}A(0,x) e^{Ht}=A(-t,x)
 \end{align}
-となる。時間並進の後にエルミート共役をとったものは$\tau=0$における演算子を時間反転して推進したものになっていることに注意する。
-ハイゼンベルグ方程式を満たすため、ユークリッド空間における共役も\eqref{heisen}式を満たす必要がある。そのためには時間反転を含む必要がある。
-この複合変換をユークリッド空間におけるエルミート共役とし、この節では$^+$と書くことにする。
-つまり、次の関係式が成り立つ。
-\begin{align}
-    A(\tau,x)^+=e^{H\tau}A(0,x)^+e^{-H\tau}
-\end{align}
-以上より、ユークリッド空間におけるエルミート空間は時間の反転に注意して、  $z\rightarrow e^{\frac{2\pi}{l}(-t+ix)}=\frac{1}{z^*}$の変換に対応している。
-したがって、プライマリ場$\phi$に対してエルミート共役は次の関係を持っていることが分かる。\footnote{
-    この変換は共形変換ではないが、正則な変換$w=1/z$の変換を考え、その結果から変換$w=1/\bar{z}$をエルミート共役の定義としている。
+となる。つまり、ユークリッド時間ではエルミート共役をとると時間$t$が$-t$に反転する($e^{Ht}$はユニタリではないため)。
+そこで、ユークリッド理論におけるエルミート共役は、通常のエルミート共役に時間反転$t\to-t$を組み合わせたものとして定義すればよい。
+円筒の座標では$\xi=t+ix\to -t+ix=-\bar\xi$であり、平面の座標では
+$z=e^{2\pi\xi/l}\rightarrow e^{\frac{2\pi}{l}(-t+ix)}=\frac{1}{\bar z}$の変換に対応している。
+したがって、プライマリ場$\phi$に対してエルミート共役を次のように定義する。\footnote{
+    $z\to1/\bar z$は正則な変換ではないので、プライマリ場の変換則をそのまま使うことはできない。この式は、反転$w=1/z$に対するプライマリ場の変換則(因子$(dw/dz)^{-h}\propto z^{2h}$)を参考にし、$z$と$\bar z$の役割を入れ替えたものを定義として採用したものである。因子$\bar z^{-2h}z^{-2\bar h}$は、下で見るようにout状態との内積が有限になるように選ばれている。
 }
 \begin{align}
-    \phi^\dagger(z,\overline{z})&\equiv\phi'(z,\bar{z})\\
-    \phi(1/\overline{z},1/z)&=(\overline{z})^{2h}(z)^{2\bar{h}}\phi'(z,\overline{z})\\
      \phi^\dagger(z,\overline{z})&=(\overline{z})^{-2h}(z)^{-2\bar{h}} \phi(1/\overline{z},1/z)\label{hermite}
 \end{align}
-out状態のブラベクトルをこのエルミート共役を使って次のように定義する。
+ここで$\phi$は実の場($\phi^*=\phi$)とした。out状態のブラベクトルをこのエルミート共役を使って次のように定義する。
 \begin{align}
-    \bra{\phi_{\text{out}}}=\ket{\phi_{\text{in}}}^\dagger
+    \bra{\phi_{\text{out}}}=\qty(\ket{\phi_{\text{in}}})^\dagger=\lim_{z,\bar z\to0}\bra{0}\phi^\dagger(z,\bar z)
 \end{align}
-このとき、内積は次のように計算することが出来る。
+このとき、内積は次のように計算することが出来る。$\zeta=1/\bar z,\ \bar\zeta=1/z$とおくと
 \begin{align}
     \braket{\phi_{\text{out}}}{\phi_{\text{in}}}=&\lim_{z,\overline{z}\rightarrow 0}\bra{0}\phi^\dagger(z,\overline{z})\phi(0,0)\ket{0}\\
     =&\lim_{z,\overline{z}\rightarrow 0}\bra{0}(\overline{z})^{-2h}(z)^{-2\bar{h}} \phi(1/\overline{z},1/z)\phi(0,0)\ket{0}\\
-    =&\lim_{\xi,\overline{\xi}\rightarrow \infty}\bar{\xi}^{2h}\xi^{2\bar{h}}\bra{0}\phi(\bar{\xi},\xi)\phi(0,0)\ket{0}\label{out state inner product}
+    =&\lim_{\zeta,\overline{\zeta}\rightarrow \infty}\zeta^{2h}\bar\zeta^{2\bar{h}}\bra{0}\phi(\zeta,\bar\zeta)\phi(0,0)\ket{0}\label{out state inner product}
 \end{align}
-2点関数の式\eqref{2point primary}を用いると、これは$\xi$に依らない定数になることが分かる。
+となる。2点関数の式\eqref{2point primary}を用いると、$\ev{\phi(\zeta,\bar\zeta)\phi(0,0)}=C/(\zeta^{2h}\bar\zeta^{2\bar h})$なので、これは$\zeta$に依らない定数$C$になり、極限が有限に定まることが分かる。
 \blankline
 次に、場のモード展開を考える。ここでは場$\phi(z,\bar{z})$のべき展開をおこなう。
 \begin{align}
     \phi(z,\overline{z})=\sum_{m,n}\phi_{m,n}z^{-m-h}\overline{z}^{-n-\overline{h}}\label{phi expansion}
 \end{align}
-エルミート共役をとると次のようになる。
+エルミート共役をとると($z$の複素共役は$\bar z$なので)次のようになる。
 \begin{align}
     \phi^\dagger(z,\overline{z})=&\sum_{m,n}\phi_{m,n}^\dagger \bar{z}^{-m-h}z^{-n-\overline{h}}\label{phi dagger expansion}
 \end{align}
-ここで、\eqref{out state inner product}式より、次のように表示することもできる。
+一方、\eqref{hermite}式に\eqref{phi expansion}式を代入すると、次のように表示することもできる。
 \begin{align}
     \phi^\dagger(z,\overline{z})=&\overline{z}^{-2h}z^{-2\bar{h}}\sum_{m,n}\phi_{m,n}(1/\overline{z})^{-m-h}(1/z)^{-n-\overline{h}}\\
     =&\sum_{m,n}\phi_{m,n}\overline{z}^{m - h} z^{n - \overline{h}}\\
@@ -1451,20 +1544,20 @@ out状態のブラベクトルをこのエルミート共役を使って次の�
 \end{align}
 \subsubsection{共形変換の生成子とビラソロ代数}
 ヒルベルト空間における共形変換の生成子を考える。
-共形生成子のカレントは$T_{\mu\nu}\epsilon^{\nu}$という表式を持っていた。
-anti-holomorphic部分な部分を無視して、holomorphic部分のみを考える。
-このとき、共形変換に対する保存電荷は共形Ward-Takahashiの恒等式\eqref{conformal Ward takahashi}より次のように書ける。
+共形変換のカレントは$T_{\mu\nu}\epsilon^{\nu}$という表式を持っていた。
+anti-holomorphic部分を無視して、holomorphic部分のみを考える。
+動径量子化では「同時刻面」は原点を中心とする円なので、保存電荷はカレントを円周上で積分したものになる。共形Ward-Takahashiの恒等式\eqref{conformal Ward takahashi}を参考にして、共形変換に対する保存電荷を次のように定義する。
 \begin{align}
     Q_{\epsilon}=&\frac{1}{2\pi i}\oint dz \ \epsilon(z) T(z)
 \end{align}
 これが共形変換の生成子であることを確かめる。エネルギー運動量テンソルとプライマリ場の演算子積展開を用いると次のようになる。
 \begin{align}
-    [Q_{\epsilon},\phi(w,\overline{w})]=&\frac{1}{2\pi i}\oint_{w} dz \ \epsilon(z) \ev{T(z)\phi(w,\overline{w})}\notag\\
+    [Q_{\epsilon},\phi(w,\overline{w})]=&\frac{1}{2\pi i}\oint_{w} dz \ \epsilon(z) T(z)\phi(w,\overline{w})\notag\\
     =&\frac{1}{2\pi i}\oint_{w} dz \ \epsilon(z) \qty(\frac{h}{(z-w)^2}+\frac{1}{z-w}\partial_w)\phi(w,\overline{w})\notag\\
     =&\epsilon(w)\partial_w \phi(w,\overline{w})+h(\partial_w \epsilon(w))\phi(w,\overline{w})\notag\\
     =&-\delta_{\epsilon}\phi(w,\overline{w})\ \ (\because\ \eqref{primary variation})
 \end{align}
-したがって、$Q_{\epsilon}$は共形変換の生成子であることが分かる。
+1行目では\eqref{p2}式を用いた。したがって、$Q_{\epsilon}$は$\delta_\epsilon\phi=-[Q_\epsilon,\phi]$の意味で共形変換の生成子であることが分かる。
 \blankline
 次にエネルギー運動量テンソルのモード展開を考える。
 \begin{align}
@@ -1482,7 +1575,7 @@ anti-holomorphic部分な部分を無視して、holomorphic部分のみを考�
     \oint dz \ z^{n - m -1}\\
         =&L_n
 \end{align}
-したがって、$L_n$の表式の十分性が確かめられた。
+したがって、2つの表式が整合していることが確かめられた。
 \blankline
 同様に$\epsilon(z)$のモード展開を考える。
 \begin{align}
@@ -1493,8 +1586,8 @@ anti-holomorphic部分な部分を無視して、holomorphic部分のみを考�
     Q_{\epsilon}=&\frac{1}{2\pi i}\oint dz \ \qty(\sum_{n}\epsilon_n z^{n+1})\qty( \sum_{m}L_m z^{-m-2})\\
     =&\sum_{n}\epsilon_n L_n
 \end{align}
-2つ目の等号はコーシーの積分定理より$-1$乗の項のみが寄与する。
-したがって、$L_n$とanti-holomorphic部分の$\overline{L}_n$によりヒルベルト空間における共形変換の生成子を表すが出来る。
+2つ目の等号では留数定理より$z^{-1}$の項($m=n$)のみが寄与することを用いた。
+したがって、$L_n$とanti-holomorphic部分の$\overline{L}_n$によりヒルベルト空間における共形変換の生成子を表すことが出来る。$L_n$は$l_n=-z^{n+1}\partial$に対応する変換の生成子である。
 \blankline
 $L_n$と$L_m$の交換関係を求める
 。\footnote{
@@ -1505,9 +1598,12 @@ $L_n$と$L_m$の交換関係を求める
 \begin{align}
     [L_n,L_m]=&\frac{1}{(2\pi i)^2}\oint_{0}d\omega \ \omega^{m+1}\oint_{\omega} dz \ z^{n+1} T(z)T(\omega)\notag\\
     =&\frac{1}{(2\pi i)^2}\oint_{0}d\omega \ \omega^{m+1}\oint_{\omega} dz \ z^{n+1} \qty(\frac{c/2}{(z-\omega)^4}+\frac{2T(\omega)}{(z-\omega)^2}+\frac{\partial_{\omega}T(\omega)}{z-\omega}+reg.)\notag\\
-    =&\frac{1}{2\pi i}\oint_{0}d\omega \ \omega^{m+1}\qty(\frac{c}{12}(n+1)n(n-1)\omega^{n-2}+2(n+1)\omega^n T(\omega)+\omega^{n+1}\partial_{\omega}T(\omega))\notag\\
-    =&\frac{c}{12}n(n^2-1)\delta_{n+m,0} + (n - m) L_{n+m}\label{virasoro algebra}
+    =&\frac{1}{2\pi i}\oint_{0}d\omega \ \omega^{m+1}\Big(\frac{c}{12}(n+1)n(n-1)\omega^{n-2}\notag\\
+    &\hspace{6em}+2(n+1)\omega^n T(\omega)+\omega^{n+1}\partial_{\omega}T(\omega)\Big)\notag\\
+    =&(n - m) L_{n+m}+\frac{c}{12}n(n^2-1)\delta_{n+m,0} \label{virasoro algebra}
 \end{align}
+2行目から3行目では$z$についての留数を、例えば$\frac{1}{2\pi i}\oint_w dz\frac{z^{n+1}}{(z-w)^4}=\frac{1}{3!}\partial_w^3w^{n+1}=\frac{(n+1)n(n-1)}{6}w^{n-2}$のように計算した。
+3行目から4行目では、第3項を部分積分して$\oint dw\,w^{n+m+2}\partial_wT=-(n+m+2)\oint dw\,w^{n+m+1}T$とし、$2(n+1)-(n+m+2)=n-m$を用いた。
 これらの代数関係をビラソロ代数と呼ぶ。今後$L_n$のことをビラソロ代数の生成子と呼ぶ。
 同様にして、anti-holomorphic部分についても次のようなビラソロ代数が成り立つ。
 \begin{align}
@@ -1521,15 +1617,15 @@ $L_n$と$L_m$の交換関係を求める
 ビラソロ代数の表現としてバーマ加群を考える。
 まず、真空状態を
 考える。真空状態とは、何も演算子が挿入されていない状態である。
-真空状態に対して、エネルギー運動量を考えた時、すなわち$T(z)\ket{0},\overline{T}(\bar{z})\ket{0}$
-を考えた時、始状態で特異的な振る舞いを持たないことが要求される。つまり、$z,\bar{z}\rightarrow0$で特異性を持たないために
+真空状態にエネルギー運動量テンソルを作用させた状態、すなわち$T(z)\ket{0},\overline{T}(\bar{z})\ket{0}$
+を考えた時、原点(始状態)で特異的な振る舞いを持たないことが要求される。$T(z)\ket{0}=\sum_nL_nz^{-n-2}\ket{0}$が$z\rightarrow0$で特異性を持たないためには、$z$の負べきの係数が消えなければならないので、
 真空状態に対して次の条件が成り立つ。
 \begin{align}
     L_n\ket{0}=&0 \ (n\geq -1) \ \ (\because \eqref{T mode expansion})  \\
     \overline{L}_n\ket{0}=&0 \ (n\geq -1)
 \end{align}
 漸近状態はプライマリ場の挿入により得られる。
-原点におけるプライマリ場$\phi(0,0)$の挿入により得られる始状態$\ket{\phi}$は次のように定義される。
+原点におけるプライマリ場$\phi(0,0)$の挿入により得られる始状態$\ket{h,\bar h}$は次のように定義される。
 \begin{align}
     \ket{h,\bar{h}}\equiv\phi(0,0
     )\ket{0}
@@ -1543,13 +1639,14 @@ $L_n$と$L_m$の交換関係を求める
     したがって、原点におけるプライマリ場の挿入により得られる始状態に対して次の関係式が成り立つ。
 \begin{align}
     L_0\ket{h,\bar{h}}=&(L_0\phi(0,0)-\phi(0,0)L_0)\ket{0}\\
-    =&h\ket{h,\bar{h}} \ \ (\because\eqref{commutator of L and phi} \text{式の$n=0$の場合})
+    =&[L_0,\phi(0,0)]\ket{0}=h\ket{h,\bar{h}} \ \ (\because\eqref{commutator of L and phi} \text{式の$n=0,z=0$の場合})
 \end{align}
+ここで$L_0\ket{0}=0$を用いた。
 同様にantiholomorphic部分についても次の関係式が成り立つ。
 \begin{align}
     \overline{L}_0\ket{h,\bar{h}}=&\bar{h}\ket{h,\bar{h}}
 \end{align}
-また、$n>0$の場合についても同様にして次の関係式が成り立つ。
+また、$n>0$の場合については、\eqref{commutator of L and phi}式の右辺が$z\to0$で0になる($z^n,z^{n+1}\to0$)ので、同様にして次の関係式が成り立つ。
 \begin{align}
     L_n\ket{h,\bar{h}}=&0 \ (n>0)\\
     \overline{L}_n\ket{h,\bar{h}}=&0 \ (n>0)
@@ -1561,7 +1658,7 @@ $L_n$と$L_m$の交換関係を求める
 \end{align}
 ここで、\eqref{virasoro algebra}式より
 \begin{align}
-    [L_0,L_{-n}]=nL_{-n}
+    [L_0,L_{-n}]=(0-(-n))L_{-n}=nL_{-n}
 \end{align}
 が成り立つことを用いた。この式はビラソロ代数の生成子を連続的に作用させることにより、より大きい共形次元の状態を作り出せることを意味している。
 これを繰り返すことにより、無限に多くの状態を作り出せる。
@@ -1571,7 +1668,7 @@ $L_n$と$L_m$の交換関係を求める
 \begin{align}
     L_{\lambda}\ket{h}\equiv L_{-\lambda_1}L_{-\lambda_2}\cdots L_{-\lambda_k}\ket{h}\ \ \ (\lambda=(\lambda_1,\lambda_2,\cdots,\lambda_k),\ \lambda_1\geq \lambda_2\geq \cdots \geq \lambda_k>0)
 \end{align}
-このとき、増加した共形次元は$N=|\lambda|=\sum_i \lambda_i$である。これをdescendantのレベルと呼び、その状態をディセンダント状態(descendant state)と呼ぶ。
+このとき、増加した共形次元は$N=|\lambda|=\sum_i \lambda_i$であり、$L_0L_\lambda\ket{h}=(h+N)L_\lambda\ket{h}$となる。$N$をディセンダントのレベルと呼び、このような状態をディセンダント状態(descendant state)と呼ぶ。
 同様にして、anti-holomorphic部分についてもバーマ加群を定義できる。
 \begin{align}
     \overline{L}_{\overline{\lambda}}\ket{\bar{h}}\equiv \overline{L}_{-\overline{\lambda}_1}\overline{L}_{-\overline{\lambda}_2}\cdots \overline{L}_{-\overline{\lambda}_l}\ket{\bar{h}}\ \ \ \qty(\overline{\lambda}=(\overline{\lambda}_1,\overline{\lambda}_2,\cdots,\overline{\lambda}_l),\ \overline{\lambda}_1\geq \overline{\lambda}_2\geq \cdots \geq \overline{\lambda}_l>0)
@@ -1585,57 +1682,59 @@ $L_n$と$L_m$の交換関係を求める
 \begin{align}
     (L_n)^\dagger=&L_{-n}\label{L dagger}
 \end{align}
-これを確認するために、エネルギー運動量テンソルのエルミート共役を考える。
+これを確認するために、エネルギー運動量テンソルのエルミート共役を考える。モード展開\eqref{T mode expansion}式のエルミート共役をとると
 \begin{align}
-    T^\dagger(z,\overline{z})=&\sum_{n}L_n^\dagger \overline{z}^{-n-2}\notag
+    T^\dagger(z)=&\sum_{n}L_n^\dagger \overline{z}^{-n-2}\notag
 \end{align}
-一方、\eqref{hermite}式より\footnote{
-    エネルギー運動量テンソルとは共形次元が(2,0)の準プライマリ場であることに注意する。この共形次元を持つことはエネルギー運動量テンソル同士のOPEを計算すれば分かる。
+である。一方、\eqref{hermite}式($h=2,\bar h=0$)より\footnote{
+    エネルギー運動量テンソルは共形次元が$(2,0)$の準プライマリ場であることに注意する。この共形次元を持つことはエネルギー運動量テンソル同士のOPEを計算すれば分かる。\eqref{hermite}式の導出には反転$w=1/z$での変換則しか用いていないので、準プライマリ場にも適用できる。
 }
 \begin{align}
-    =&(\overline{z})^{-4}\sum_{n}L_{-n} (1/\overline{z})^{-n-2}\notag\\
-    =&(\overline{z})^{-4}\sum_{n}L_{-n} \overline{z}^{n+2}\notag\\
+    T^\dagger(z)=&(\overline{z})^{-4}T(1/\bar z)=(\overline{z})^{-4}\sum_{n}L_{n} (1/\overline{z})^{-n-2}\notag\\
+    =&\sum_{n}L_{n} \overline{z}^{n-2}\notag\\
     =&\sum_{n}L_{-n} \overline{z}^{-n-2}
 \end{align}
-従って\eqref{L dagger}式が成り立つことが分かる。
-\\これを用いて、双対ベクトルに対して次が成り立つことが分かる。
+となる。最後の等号では$n\to-n$と和の添字を付け替えた。2つの表式を比べると、
+\eqref{L dagger}式が成り立つことが分かる。
+\\これを用いると、$L_j\ket{h}=0\ (j>0)$のエルミート共役をとることにより、双対ベクトルに対して次が成り立つことが分かる。
 \begin{align}
-    \bra{h}L_j=0 \ (j>0)\\
+    \bra{h}L_{-j}=0 \ (j>0)
 \end{align}
-2つの状態$L_{\mu}\ket{h}$と$L_{\lambda}\ket{h}$の内積を考える。
+2つの状態$L_{\mu}\ket{h}$と$L_{\lambda}\ket{h}$の内積を考える。$(L_{-\mu_1}\cdots L_{-\mu_k})^\dagger=L_{\mu_k}\cdots L_{\mu_1}$より
 \begin{align}
-    \bra{h}L_{\mu}^\dagger L_{\lambda}\ket{h}=&\bra{h}L_{-\mu_k}\cdots L_{-\mu_2}L_{-\mu_1}L_{-\lambda_1}L_{-\lambda_2}\cdots L_{-\lambda_l}\ket{h}\\
-    =&\bra{h}L_{\mu_k}\cdots L_{\mu_2}L_{\mu_1}L_{-\lambda_1}L_{-\lambda_2}\cdots L_{-\lambda_l}\ket{h}
+    \bra{h}L_{\mu}^\dagger L_{\lambda}\ket{h}=&\bra{h}L_{\mu_k}\cdots L_{\mu_2}L_{\mu_1}L_{-\lambda_1}L_{-\lambda_2}\cdots L_{-\lambda_l}\ket{h}
 \end{align}
-このようにして、内積は最終的に$\bra{h}L_{-n}L_n\ket{h}$の形に帰着される。
-これはビラソロ代数の交換関係\eqref{virasoro algebra}式を用いることにより評価することが出来る。
+となる。ビラソロ代数の交換関係\eqref{virasoro algebra}式を用いて、$L_{\mu_i}\ (\mu_i>0)$を右へ交換していくと、$L_{\mu_i}$は右端で$\ket{h}$を消し、交換子から$L_0$や中心項が現れる。
+このようにして、内積は最終的に$h$と$c$の多項式と$\braket{h}$の積に帰着される。
+特に、レベルが異なる状態どうしの内積は0になる。
 \blankline
 
 ユニタリな表現を考えるとき、内積が正定値であることが要求される。
 この条件を満たすためには、共形次元$h,\bar{h}$と中心電荷$c$に制限が課される。
-$L_{-1}\ket{\psi}$のノルムを計算する。
+プライマリ状態$\ket{h}$に対して、$L_{-1}\ket{h}$のノルムを計算する。
 \begin{align}
-    |L_{-1}\ket{\psi}|^2=\bra{\psi}L_1 L_{-1}\ket{\psi}=&\bra{\psi}[L_1,L_{-1}]\ket{\psi}\notag\\
-    =&2h \braket{\psi}
+    |L_{-1}\ket{h}|^2=\bra{h}L_1 L_{-1}\ket{h}=&\bra{h}[L_1,L_{-1}]\ket{h}=\bra{h}2L_0\ket{h}\notag\\
+    =&2h \braket{h}
 \end{align}
-これが0以上であるためには$h\geq 0$である必要がある。
+これが0以上であるためには$h\geq 0$である必要がある。また$h=0$のときは$L_{-1}\ket{h}$はノルム0の状態であり、ユニタリな理論では$L_{-1}\ket{h}=0$、つまり対応する場は定数(恒等演算子)である。
 \blankline
-次に$L_{-n}\ket{0}$のノルムを計算する。
+次に$L_{-n}\ket{0}\ (n\geq2)$のノルムを計算する。
 \begin{align}
-    |L_{-n}\ket{0}|^2=\bra{0}L_n L_{-n}\ket{0}=&\bra{0}[L_n,L_{-n}]\ket{0}\notag\\
+    |L_{-n}\ket{0}|^2=\bra{0}L_n L_{-n}\ket{0}=&\bra{0}[L_n,L_{-n}]\ket{0}=\bra{0}\qty(2nL_0+\frac{c}{12}n(n^2-1))\ket{0}\notag\\
     =&\frac{c}{12}n(n^2-1) \braket{0}
 \end{align}
-ここで、$c=0$とすると、全てのビラソロ代数の生成子が真空を消滅させてしい、励起状態が存在しない自明な理論になる。
-したがって、非自明なCFTにおいては中心電荷は$c>0$である必要がある。
+これが0以上であるためには$c\geq0$である必要がある。
+さらに$c=0$とすると、$L_{-2}\ket{0}=T(0)\ket{0}$がノルム0となり、ユニタリな理論では$T(z)=0$となってしまう。これはエネルギー運動量テンソルが存在しない自明な理論である。
+したがって、非自明なユニタリCFTにおいては中心電荷は$c>0$である必要がある。
 \subsubsection{ディセンダント場}
 プライマリ状態はプライマリ場を挿入して得られたものであった。
 一方、ディセンダント状態に関しても同様にして対応する場がどのような表式になっているのかを確認する。
 例として、$L_{-n}\ket{h}(n>0)$に対応する場を考える。
 このディセンダント状態はビラソロ代数の生成子の定義より次のように書き換えることが出来る。
 \begin{align}
-    L_{-n}\ket{h}=&\lim_{w \rightarrow 0}\frac{1}{2\pi i}\oint dz \ z^{-n+1} T(z)\phi(w)\ket{0}\\
-    =&\lim_{w\rightarrow 0}\frac{1}{2\pi i}\oint dz \ z^{-n+1} T(z)\phi(w)\ket{0}
+    L_{-n}\ket{h}=&\lim_{w \rightarrow 0}\frac{1}{2\pi i}\oint dz \ z^{-n+1} T(z)\phi(w)\ket{0}
 \end{align}
+ここで積分路は$w$と原点を囲む円である($L_{-n}\ket{0}=0\ (n\le1)$なので、$n\ge2$の場合も真空からの寄与は$\phi$との特異性を通してのみ現れる)。
 今までは、OPEとして、二つの座標が近づく極限において発散する部分のみを取り出して考えていた。
 しかし、この場合は被積分項$z^{-n+1}$もあるので、有限部分も残す必要があり、OPEを次のように展開する。
 \begin{align}
@@ -1643,14 +1742,15 @@ $L_{-1}\ket{\psi}$のノルムを計算する。
 \end{align}
 このとき、ディセンダント状態は次のように書くことが出来る。
 \begin{align}
-    L_{-n}\ket{h}=&\lim_{w\rightarrow 0}\frac{1}{2\pi i}\oint dz \ z^{-n+1}\qty(\frac{\phi^{(0)}(w)}{(z-w)^2}+\frac{\phi^{(-1)}(w)}{z-w}+\phi^{(-2)}(w)(z-w)^0+\cdots)\ket{0}\notag\\
+    L_{-n}\ket{h}=&\lim_{w\rightarrow 0}\frac{1}{2\pi i}\oint dz \ z^{-n+1}\qty(\frac{\phi^{(0)}(w)}{(z-w)^2}+\frac{\phi^{(-1)}(w)}{z-w}+\phi^{(-2)}(w)+\cdots)\ket{0}\notag\\
     =&\lim_{w\rightarrow 0}\frac{1}{2\pi i}\oint dz \ z^{-n+1}\qty(\sum_{k=0}^{\infty}\phi^{(-k)}(w)(z-w)^{
     k-2})\ket{0}\notag\\
     =&\lim_{w\rightarrow 0}\sum_{k=0}^{\infty}\qty(\frac{1}{2\pi i}\oint dz \ z^{-n+1}(z-w)^{k-2})\phi^{(-k)}(w)\ket{0}\notag\\
-    =&\lim_{w\rightarrow 0}\sum_{k=0}^{\infty}\qty(\frac{1}{2\pi i}\oint dz \ (z-w+w)^{-n+1}(z-w)^{k-2})\phi^{(-k)}(w)\ket{0}\notag\\
+    =&\lim_{w\rightarrow 0}\sum_{k=0}^{\infty}\qty(\frac{1}{2\pi i}\oint dz \ (z-w+w)^{-n+1}(z-w)^{k-2})\notag\\
+    &\hspace{8em}\times\phi^{(-k)}(w)\ket{0}\notag\\
       =&\lim_{w\rightarrow 0}\phi^{(-n )}(w)\ket{0}
 \end{align}
-$w\rightarrow 0$より$w$のべき乗は残らないことに注意する。
+最後の等号では、$(z-w+w)^{-n+1}$を$w$について展開すると$w\rightarrow 0$で$w$のべき乗を含む項は消え、$(z-w)^{-n+k-1}$の積分が$k=n$のときだけ1を与えることを用いた。
 したがって、ディセンダント状態$L_{-n}\ket{h}$はディセンダント場
 \begin{align}
     \phi^{(-n)}(w)=\frac{1}{2\pi i}\oint dz \ (z-w)^{-n+1}T(z)\phi(w)\label{descendant field}
@@ -1661,7 +1761,7 @@ $\phi$がプライマリ場であることに注意すると\eqref{OPE of T and 
     \phi^{(0)}(w)=&h\phi(w)\\
     \phi^{(-1)}(w)=&\partial_w \phi(w)
 \end{align}
-重要な例として$\phi$が恒等場$\bm{1}$で考える。\eqref{descendant field}式を用いて
+重要な例として$\phi$が恒等場$\bm{1}$の場合を考える。\eqref{descendant field}式を用いて
 \begin{align}
     \bm{1}^{(-2)}(w)=\frac{1}{2\pi i}\oint dz \ T(z)\frac{1}{z-w}=\ T(w)
 \end{align}
@@ -1693,14 +1793,12 @@ $z_j$をとり囲んだ積分路の和にする。
     &\ev{\phi^{(-k)}(w)\phi_1(z_1,\overline{z}_1)\cdots \phi_n(z_n,\overline{z}_n)}\notag\\
     &=-\sum_{j=1}^{n}\frac{1}{2\pi i}\oint_{z_j} dz \ (z-w)^{-k+1}\ev{T(z)\phi(w)\phi_1(z_1,\overline{z}_1)\cdots \phi_n(z_n,\overline{z}_n)}
 \end{align}
-ここで$T(z)$と$\phi_j(z_j)$とのOPEを用いて次のように書き換える。
+ここで$T(z)$と$\phi_j(z_j)$とのOPEを用い、留数を計算すると次のようになる。$(z-w)^{-k+1}$は$z=z_j$の近くで正則なので、$\frac{1}{(z-z_j)^2}$の項からはその1階微分が、$\frac{1}{z-z_j}$の項からはその値が出てくる。
 \begin{align}
     &\ev{\phi^{(-k)}(w)\phi_1(z_1,\overline{z}_1)\cdots \phi_n(z_n,\overline{z}_n)}\notag\\
     &=-\sum_{j=1}^{n}\frac{1}{2\pi i}\oint_{z_j} dz \ (z-z_j+z_j-w)^{-k+1}\qty(\frac{h_j}{(z-z_j)^2}+\frac{1}{z-z_j}\partial_{z_j})\nonumber\\
     &\times \ev{\phi(w)\phi_1(z_1,\overline{z}_1)\cdots \phi_n(z_n,\overline{z}_n)}\notag\\
-    &=\sum_{j=1}^n\frac{1}{2\pi i} \oint_{z_j} dz \ \qty(\frac{(k-1)h_j}{(z-z_j)(z_j-w)^k}-\frac{1}{(z-w)^{k-1}(z_i-z_j)}\partial_{z_j})\nonumber\\
-    &\times \ev{\phi(w)\phi_1(z_1,\overline{z}_1)\cdots \phi_n(z_n,\overline{z}_n)}\nonumber \\
-    &\hspace{10mm} \qty(\because\text{二項定理} \binom{-k+1}{m}=(-1)^m\binom{k-1+m}{m})\notag\\
+    &=-\sum_{j=1}^n\qty[h_j\partial_z(z-w)^{-k+1}\Big|_{z=z_j}+(z_j-w)^{-k+1}\partial_{z_j}]\ev{\phi(w)\phi_1(z_1,\overline{z}_1)\cdots \phi_n(z_n,\overline{z}_n)}\notag\\
     &=\sum_{j=1}^{n}\qty(\frac{(k-1)h_j}{(z_j - w)^k} - \frac{1}{(z_j - w)^{k-1}}\partial_{z_j})\notag\\
     &\qquad\times\ev{\phi(w)\phi_1(z_1,\overline{z}_1)\cdots \phi_n(z_n,\overline{z}_n)}\label{descendant eq}
 \end{align}
@@ -1733,8 +1831,8 @@ $J(x)$は外部ソースである。この生成汎関数を用いると、2点�
 \begin{align}
     S[\phi]=&\int d^dx d^dy \ \qty(\frac{1}{2}\phi(x)A(x,y)\phi(y) )\label{free action}
 \end{align}
-$A$は$x,y$の関数である。
-このときの経路積分\eqref{generating}式のの中の指数関数の中身は次のように書ける。
+$A$は$x,y$の関数であり、$A(x,y)=A(y,x)$と対称にとれる。
+このときの経路積分\eqref{generating}式の中の指数関数の中身は次のように書ける。
 \begin{align}
     -S[\phi]+\int d^dx \ J(x)\phi(x)=&\frac{-1}{2}\int d^dx d^dy \ \phi(x)A(x,y)\phi(y) + \int d^dx \ J(x)\phi(x)
 \end{align}
@@ -1757,7 +1855,7 @@ $\phi\rightarrow\phi+\phi_0$という変数変換を考える。このとき、�
     &+\frac{1}{2}\int d^dx d^dy \ J(x)A^{-1}(x,y)J(y)
 \end{align}
 と書ける。
-\eqref{2point}式により、次のように2点関数が書ける。
+したがって$Z[J]=Z[0]\exp\qty[\frac12\int d^dxd^dy\,J(x)A^{-1}(x,y)J(y)]$であり、これを$J$で2回汎関数微分して$J=0$とおくと、次のように2点関数が書ける。
 \begin{align}
     \ev{\mathcal{T}(\phi(x_1)\phi(x_2))}=&A^{-1}(x_1,x_2)
 \end{align}
@@ -1775,16 +1873,16 @@ $\phi\rightarrow\phi+\phi_0$という変数変換を考える。このとき、�
 このとき、2点関数を$K(x,y)$とすると
 次の式が成り立つ。
 \begin{align}
-    \int d^2z \ A(x,z)K(z,y)=&\delta(x-y)\\
+    \int d^2z \ A(x,z)K(z,y)=&\delta^{(2)}(x-y)\\
     -\frac{1}{4\pi}\int d^2z \ \square\delta^{(2)}(x-z) K(z,y)=&\delta^{(2)}(x-y)\\
--\frac{1}{4\pi}\partial^2 K(x,y)=&\delta^{(2)}(x-y)
+-\frac{1}{4\pi}\square_x K(x,y)=&\delta^{(2)}(x-y)
 \end{align}
 つまり、2点関数はこの方程式のグリーン関数であることが分かる。
 \blankline
 点$y$を中心とする半径$R$の円の領域で積分すると
 次のように変形される。
 \begin{align}
-     -\frac{1}{4\pi}\int_D d^2x \ \partial^2 K(x,y)=&\int_D d^2x \ \delta(x-y)\\
+     -\frac{1}{4\pi}\int_D d^2x \ \square K(x,y)=&\int_D d^2x \ \delta^{(2)}(x-y)=1
 \end{align}
 $K(x,y)\equiv K(\rho),\rho=|x-y|$としてガウスの発散定理を用いると次のようになる。
 \begin{align}
@@ -1826,7 +1924,7 @@ $::$で挟まれた部分は正規順序をとっていることを示してい�
 \begin{align}
     \mathcal{T}(\phi(x_1)\phi(x_2))=&:\phi(x_1)\phi(x_2):+[\phi(x_1)^- ,\phi(x_2)^+]
 \end{align}
-この真空期待値をとると、正規順序の部分は0になることから、交換子の部分を次のように変形できることが分かる。
+交換子$[\phi^-(x_1),\phi^+(x_2)]$はc数である。この式の真空期待値をとると、正規順序の部分は0になることから、交換子の部分は2点関数に等しいことが分かる。よって
 \begin{align}
    \mathcal{T}(\phi(x_1)\phi(x_2))=&:\phi(x_1)\phi(x_2):+\ev{\phi(x_1)\phi(x_2)}
 \end{align}
@@ -1834,17 +1932,14 @@ $::$で挟まれた部分は正規順序をとっていることを示してい�
 \begin{align}
     \ev{\phi(x_1)\phi(x_2)}\equiv \contraction{}{\phi}{(x_1)}{\phi}\phi(x_1)\phi(x_2)
 \end{align}
-Wickの定理は異なる点の時間順序積に対して、
-正規順序にすべての可能な簡約を足し合わせたものとして表せることを述べている。
-例えば、4点関数の場合、Wickの定理を用いて
+Wickの定理は、自由場の異なる点での時間順序積が、
+正規順序積に、すべての可能な縮約をとったものを足し合わせたもので表せることを述べている。
+例えば、4点の場合、$\phi_i=\phi(x_i)$と略記し、縮約$\contraction{}{\phi}{{}_i}{\phi}\phi_i\phi_j=\ev{\phi_i\phi_j}$を書き下すと、Wickの定理より
 \begin{align}
-    \mathcal{T}\phi(x_1)\phi(x_2)\phi(x_3)\phi(x_4)=&:\phi(x_1)\phi(x_2)\phi(x_3)\phi(x_4):\notag\\
-    &+:\contraction{}{\phi}{(x_1)}{\phi}\phi(x_1)\phi(x_2):\phi(x_3)\phi(x_4):+\contraction{}{\phi}{(x_1)\phi(x_2)\phi(x_3)}{\phi}\phi(x_1)\phi(x_2)\phi(x_3)\phi(x_4):\notag\\
-    &+:\contraction{\phi(x_1)}{\phi}{(x_2)}{\phi}\phi(x_1)\phi(x_2)\phi(x_3)\phi(x_4):+:\contraction{\phi(x_1)}{\phi}{(x_2)\phi(x_3)}{\phi}\phi(x_1)\phi(x_2)\phi(x_3)\phi(x_4):\notag\\
-    &+:\contraction{\phi(x_1)\phi(x_2)}{\phi}{(x_3)}{\phi}\phi(x_1)\phi(x_2)\phi(x_3)\phi(x_4):\notag\\
-    & +:\contraction{}{\phi}{(x_1)\phi(x_2)}{\phi}\contraction[2ex]{\phi(x_1)}{\phi}{(x_2)\phi(x_3)}{\phi}\phi(x_1)\phi(x_2)\phi(x_3)\phi(x_4):\notag\\
-    &+:\contraction{}{\phi}{(x_1)}{\phi}\contraction[2ex]{\phi(x_1)\phi(x_2)}{\phi}{(x_3)}{\phi}\phi(x_1)\phi(x_2)\phi(x_3)\phi(x_4):\notag\\
-    &+:\contraction{}{\phi}{(x_1)\phi(x_2)\phi(x_3)}{\phi}\contraction[2ex]{\phi(x_1)}{\phi}{(x_2)}{\phi}\phi(x_1)\phi(x_2)\phi(x_3)\phi(x_4):
+    \mathcal{T}\phi_1\phi_2\phi_3\phi_4=&:\phi_1\phi_2\phi_3\phi_4:\notag\\
+    &+\ev{\phi_1\phi_2}:\phi_3\phi_4:+\ev{\phi_1\phi_3}:\phi_2\phi_4:+\ev{\phi_1\phi_4}:\phi_2\phi_3:\notag\\
+    &+\ev{\phi_2\phi_3}:\phi_1\phi_4:+\ev{\phi_2\phi_4}:\phi_1\phi_3:+\ev{\phi_3\phi_4}:\phi_1\phi_2:\notag\\
+    &+\ev{\phi_1\phi_2}\ev{\phi_3\phi_4}+\ev{\phi_1\phi_3}\ev{\phi_2\phi_4}+\ev{\phi_1\phi_4}\ev{\phi_2\phi_3}
 \end{align}
 と表される。
 \subsection{自由ボソンにおける演算子積展開}
@@ -1860,26 +1955,27 @@ $\partial_z=\frac{1}{2}(\partial_1 - i \partial_2)$, $\partial_{\overline{z}}=\f
     \partial_z \partial_{\overline{z}}\phi(z,\overline{z})=0
 \end{align}
 これが意味することは、$\partial_z \phi(z,\overline{z})$は$\overline{z}$に依存しない関数であり、$\partial_{\overline{z}} \phi(z,\overline{z})$は$z$に依存しない関数であるということである。
-次にエネルギー運動量テンソルを考える。\eqref{energy momentum tensor}式より次のように与えられる。
+次にエネルギー運動量テンソルを考える。ここではユークリッド計量$\eta_{\mu\nu}=\delta_{\mu\nu}$で座標を$(x^0,x^1)$、$z=x^0+ix^1$とする。\eqref{energy momentum tensor}式より次のように与えられる。
 \begin{align}
     T_{\mu\nu}=&-\eta_{\mu\nu}\qty(\frac{1}{8\pi}\partial_{\alpha}\phi \partial^{\alpha}\phi) + \frac{1}{4\pi}\partial_{\mu}\phi \partial_{\nu}\phi\\
     =&\frac{1}{4\pi}\qty(\partial_{\mu}\phi \partial_{\nu}\phi - \frac{1}{2}\eta_{\mu\nu}\partial_{\alpha}\phi \partial^{\alpha}\phi)
 \end{align}
-これは対称でトレースレスなテンソルになっている。複素座標で書き換えると$-\frac{1}{2\pi}T=T_{zz}, T_{zz}=\frac{1}{4}(T_{00}-2iT_{01}-T_{11})$
+これは対称でトレースレスなテンソルになっている。複素座標で書き換えると、$T=-2\pi T_{zz}$と$T_{zz}=\frac{1}{4}(T_{00}-2iT_{01}-T_{11})$
 という関係を用いて次のようになる。\footnote{
-    エネルギー運動量テンソルがトレースレスより、$T_{00}+T_{11}=0$に注意する。
+    エネルギー運動量テンソルがトレースレスより、$T_{00}+T_{11}=0$に注意する。また$T_{00}-iT_{01}=\frac{1}{8\pi}\qty((\partial_0\phi)^2-(\partial_1\phi)^2-2i\partial_0\phi\partial_1\phi)=\frac{1}{8\pi}(\partial_0\phi-i\partial_1\phi)^2$、$\partial_z\phi=\frac12(\partial_0-i\partial_1)\phi$である。
 }
 \begin{align}
-    T(z)=&-2\pi T_{zz}=-2\pi(2T_{00}-2iT_{01})\\
-    =&\frac{1}{8}(\partial_0\phi-i\partial_1\phi)^2=-\frac{1}{2}\qty(\partial_z \phi(z)\partial_z \phi(z))\\
-=&- \frac{1}{2}:\partial_z \phi(z)\partial_z \phi(z):\label{boson energy momentum tensor}
+    T(z)=&-2\pi T_{zz}=-2\pi\cdot\frac{1}{4}(2T_{00}-2iT_{01})=-\pi(T_{00}-iT_{01})\\
+    =&-\frac{1}{8}(\partial_0\phi-i\partial_1\phi)^2=-\frac{1}{2}\partial_z \phi(z)\partial_z \phi(z)\\
+\to&- \frac{1}{2}:\partial_z \phi(z)\partial_z \phi(z):\label{boson energy momentum tensor}
 \end{align}
-2つ目の等号はエネルギー運動量テンソルの真空期待値を0にするために正規順序をとっていることに注意する。反正則部分についても同様にして次のように書ける。
-これにしたがって、2点関数は複素座標を用いて次のように表される。
+最後の行では、量子論において(発散する)エネルギー運動量テンソルの真空期待値を0にするために正規順序をとっている。反正則部分についても同様にして$\overline{T}(\bar z)=-\frac12:\partial_{\bar z}\phi\partial_{\bar z}\phi:$と書ける。
+\blankline
+前節で求めた2点関数は、複素座標を用いて次のように表される。
 \begin{align}
-    \ev{\phi(z,\overline{z})\phi(w,\overline{w})}=&- \ln |z-w|^2= - \ln (z-w) - \ln (\overline{z}-\overline{w})+\text{const}
+    \ev{\phi(z,\overline{z})\phi(w,\overline{w})}=&- \ln |z-w|^2+\text{const}= - \ln (z-w) - \ln (\overline{z}-\overline{w})+\text{const}
 \end{align}
-この表式から分かる通り、自由ボソン場$\phi$はプライマリ場ではない。
+この表式から分かる通り、自由ボソン場$\phi$は(2点関数がべきの形をしていないので)プライマリ場ではない。
 しかし、$\partial \phi$はプライマリ場である。これを確認する。
 正則な部分に特に注目して、議論を進める。$\partial_z, \partial_w$の微分をとると次のようになる。
 \begin{align}
@@ -1891,48 +1987,51 @@ $\partial_z=\frac{1}{2}(\partial_1 - i \partial_2)$, $\partial_{\overline{z}}=\f
 \end{align}
 ここで、$\sim$は等式ではなく、特異性のみを示していることに注意する。
 \blankline
-$T(z)$と$\partial \phi$のOPEを計算する。
+$T(z)$と$\partial \phi$のOPEを計算する。$T(z)$の中の2つの$\partial\phi(z)$のどちらか一方を$\partial\phi(w)$と縮約する(正規順序の中どうしの縮約はとらない)。2通りの縮約は等しいので
 \begin{align}
-    T(z)\partial_w \phi(w)=&-\frac{1}{2}:\partial_z \phi(z)\partial_z \phi(z):\partial_w \phi(w)\\
-    \sim& -\frac{1}{2}\qty(\contraction{\partial_z\phi(z)}{\partial_z}{\phi(z)}{\partial_z}\partial_z \phi(z)\partial_z \phi(z)\partial_w \phi(w) + \contraction{}{\partial_z}{\phi(z)\partial_z \phi(z)}{\partial_w}\partial_z \phi(z)\partial_z \phi(z)\partial_w \phi(w))\\
-    \sim& \frac{1}{(z-w)^2}\partial_z \phi(z) 
+    T(z)\partial_w \phi(w)=&-\frac{1}{2}:\partial_z \phi(z)\partial_z \phi(z):\partial_w \phi(w)\notag\\
+    \sim& -\frac{1}{2}\cdot2\,\ev{\partial_z\phi(z)\partial_w\phi(w)}\,\partial_z \phi(z) \notag\\
+    =& \frac{1}{(z-w)^2}\partial_z \phi(z) 
 \end{align}
-$\partial \phi(z)$を$w$の周りで展開すると、次のようになる。
+$\partial \phi(z)=\partial\phi(w)+(z-w)\partial^2\phi(w)+\cdots$と$w$の周りで展開すると、次のようになる。
 \begin{align}
-   T(z)\partial_w \phi(w)\sim& \frac{1}{(z-w)^2}\partial_w \phi(w) + \frac{1}{(z-w)}\partial_w^2 \phi(w) \\
+   T(z)\partial_w \phi(w)\sim& \frac{1}{(z-w)^2}\partial_w \phi(w) + \frac{1}{(z-w)}\partial_w^2 \phi(w) 
 \end{align}
-これを\eqref{OPE of T and phi }式と見比べることにより$\partial \phi(z)$は共形次元が1のプライマリ場であることが分かる。
-Wickの定理により、エネルギー運動量テンソル同士のOPEも計算できる。
+これを\eqref{OPE of T and phi }式と見比べることにより$\partial \phi$は共形次元が$h=1$のプライマリ場であることが分かる。
+\blankline
+Wickの定理により、エネルギー運動量テンソル同士のOPEも計算できる。2組とも縮約する方法は2通り、1組だけ縮約する方法は4通りあるので
 \begin{align}
-    T(z)T(w)=&\frac{1}{4}:\partial_z \phi(z)\partial_z \phi(z): :\partial_w \phi(w)\partial_w \phi(w):\\
-    \sim& \frac{1}{4}\qty(2\contraction{}{\partial_z}{\phi(z)\partial_z\phi(z)}{\partial_w}\contraction[2ex]{\partial_z\phi(z)}{\partial_z}{\phi(z)\partial_w\phi(w)}{\partial_w}\partial_z \phi(z)\partial_z \phi(z)\partial_w \phi(w)\partial_w \phi(w) + 4\contraction{}{\partial_z}{\phi(z)\partial_z \phi(z)}{\partial_w}\partial_z \phi(z)\partial_z \phi(z)\partial_w \phi(w)\partial_w \phi(w))\\
+    T(z)T(w)=&\frac{1}{4}:\partial_z \phi(z)\partial_z \phi(z): :\partial_w \phi(w)\partial_w \phi(w):\notag\\
+    \sim& \frac{1}{4}\qty(2\ev{\partial_z\phi(z)\partial_w\phi(w)}^2 + 4\ev{\partial_z\phi(z)\partial_w\phi(w)}:\partial_z \phi(z)\partial_w \phi(w):)\notag\\
+    =& \frac{1}{2}\frac{1}{(z-w)^4} - \frac{1}{(z-w)^2}:\partial_z \phi(z)\partial_w \phi(w):\notag\\
     \sim& \frac{1}{2}\frac{1}{(z-w)^4} + \frac{2}{(z-w)^2}T(w) + \frac{1}{(z-w)}\partial_w T(w)
 \end{align}
+最後の行では$\partial\phi(z)$を$w$の周りで展開し、$T(w)=-\frac12:\partial\phi\partial\phi:(w)$、$\partial_wT(w)=-:\partial^2\phi\,\partial\phi:(w)$を用いた。
 一般の二次元共形場理論において、エネルギー運動量テンソル同士のOPEは次のように与えられる。
 \begin{align}
     T(z)T(w)\sim& \frac{c/2}{(z-w)^4} + \frac{2}{(z-w)^2}T(w) + \frac{1}{(z-w)}\partial_w T(w)\label{OPE of T and T}
 \end{align}
-ここで、$c$は中心電荷と呼ばれており、理論の自由度を表している。
-N個の自由ボソン場の系では、中心電荷は$c=N$となり、N個のフェルミオン場の系では$c=N/2$となる。これは次の節で詳しく説明する。
-一般の理論ではエネルギー運動量テンソルは準プライマリ場であるが、プライマリ場ではない重要な例となっている。\footnote{
-    エネルギー運動量テンソルが共形次元(2,0)の場であるため、$(z-w)^2,(z-w)$の項の係数はエネルギー運動量テンソルと準プライマリ場のOPEより決定することが出来る。更にこのOPEに
+ここで、$c$は中心電荷と呼ばれており、大まかには理論の自由度の数を表している。
+上の計算から1個の自由ボソンでは$c=1$であり、$N$個の自由ボソン場の系では$c=N$となる。また$N$個の(マヨラナ)自由フェルミオン場の系では$c=N/2$となる。これは後の節で詳しく説明する。
+エネルギー運動量テンソルは一般の理論で準プライマリ場であるが、$c\neq0$のときプライマリ場ではない。これは準プライマリ場であってもプライマリ場ではない重要な例となっている。\footnote{
+    エネルギー運動量テンソルが共形次元(2,0)の場であるため、$(z-w)^{-2},(z-w)^{-1}$の項の係数はエネルギー運動量テンソルと準プライマリ場のOPEより決定することが出来る。更にこのOPEに
         $\frac{\mathcal{A}_n(w)}{(z-w)^n} \ \ \ (n\geq 3)$
-    の項を加えることが出来る。この形の共形次元は、エネルギー運動量テンソルが(2,0)であることより、(4,0)でなければならない。したがって、$\mathcal{A}_n(w)$は共形次元が$(4-n,0)$でなければならない。この論文では詳細を示さないが、ユニタリな理論では共形ウェイトが非負でなければならない。したがって、$n=3,4$のみが適する。
+    の項を加えることが出来る。この形の共形次元は、エネルギー運動量テンソルが(2,0)であることより、(4,0)でなければならない。したがって、$\mathcal{A}_n(w)$は共形次元が$(4-n,0)$でなければならない。このノートでは詳細を示さないが、ユニタリな理論では共形ウェイトが非負でなければならない。したがって、$n=3,4$のみが適する。
 ここで、$T(z)$がボーズ統計性を持つため、
 $    T(z)T(w)    =T(w)T(z)$
-を満たす。これを用いると、$\mathcal{A}_4(w)$は定数であり、$\mathcal{A}_3(w)$は0であることが分かる。
+を満たす。これを用いると、$\mathcal{A}_3(w)$は0であることが分かる。また、$\mathcal{A}_4(w)$は共形次元$(0,0)$の場であり、ユニタリな理論では定数(恒等演算子の定数倍)である。
     したがって、エネルギー運動量テンソル同士のOPEは\eqref{OPE of T and T}式の形になることが分かる。
 }
 \blankline
 
 エネルギー運動量テンソルがプライマリ場でないことを確かめる。
-共形Ward-Takahashiの恒等式\eqref{conformal Ward takahashi}式を用いると次のようになる。
+\eqref{conformal Ward takahashi}式(共形Ward-Takahashiの恒等式)を用いると、次のようになる。
 \begin{align}
-    \delta_{\epsilon,\overline{\epsilon}} T(w)=&\frac{1}{2\pi i}\oint_{w} dz \ \epsilon(z) T(z)T(w)\\
-    =&\frac{1}{2\pi i}\oint_{w} dz \ \epsilon(z)\qty(\frac{c/2}{(z-w)^4} + \frac{2}{(z-w)^2}T(w) + \frac{1}{(z-w)}\partial_w T(w))\\
-    =&\frac{c}{12}\partial_w^3 \epsilon(w) + 2 \partial_w \epsilon(w) T(w) + \epsilon(w)\partial_w T(w)\label{infty energy momentum}
+    \delta_{\epsilon} T(w)=&-\frac{1}{2\pi i}\oint_{w} dz \ \epsilon(z) T(z)T(w)\\
+    =&-\frac{1}{2\pi i}\oint_{w} dz \ \epsilon(z)\qty(\frac{c/2}{(z-w)^4} + \frac{2}{(z-w)^2}T(w) + \frac{1}{(z-w)}\partial_w T(w))\\
+    =&-\qty(\frac{c}{12}\partial_w^3 \epsilon(w) + 2 \partial_w \epsilon(w) T(w) + \epsilon(w)\partial_w T(w))\label{infty energy momentum}
 \end{align}
-\eqref{primary variation}式と比べると、3次の微分項が余分に存在していることが分かる。
+\eqref{primary variation}式($h=2$)と比べると、$\epsilon$の3階微分の項が余分に存在していることが分かる。
 したがって、エネルギー運動量テンソルはプライマリ場ではない。大域的な共形変換に対しては、$\epsilon$が高々2次の多項式であるため、この余分な項は消える。
 \blankline
 有限変換$z\rightarrow w(z)$に対するエネルギー運動量テンソルの変換則は
@@ -1949,14 +2048,18 @@ $    T(z)T(w)    =T(w)T(z)$
 \begin{align}
     \frac{dw}{dz}=&1+\partial_z \epsilon(z)\\
     \qty(\frac{dw}{dz})^{-2}=&1 - 2\partial_z \epsilon(z)\\
-    S(w,z)=& \partial_z^3 \epsilon(z)-\frac{3}{2}(\partial_z^2 \epsilon(z))^2
+    S(w,z)=& \partial_z^3 \epsilon(z)+\mathcal{O}(\epsilon^2)
 \end{align}
 これを\eqref{energy momentum trans}式に代入すると次のようになる。
 \begin{align}
-    \widetilde{T}(w)=&\qty(1 - 2\partial_z \epsilon(z))\qty[T(z) - \frac{c}{12}\qty(\partial_z^3 \epsilon(z)-\frac{3}{2}(\partial_z^2 \epsilon(z))^2)]\\
+    \widetilde{T}(w)=&\qty(1 - 2\partial_z \epsilon(z))\qty[T(z) - \frac{c}{12}\partial_z^3 \epsilon(z)]\\
     =&T(z) - 2\partial_z \epsilon(z) T(z) - \frac{c}{12}\partial_z^3 \epsilon(z) + \mathcal{O}(\epsilon^2)
 \end{align}
-したがって、\eqref{infty energy momentum}の表式と合うことが分かる。
+同じ点$z$での変分をとると、$\widetilde{T}(z)=\widetilde{T}(w)-\epsilon(z)\partial_z\widetilde T(z)+\mathcal{O}(\epsilon^2)$より
+\begin{align}
+    \delta_\epsilon T(z)=\widetilde{T}(z)-T(z)=-\qty(\epsilon\partial_zT+2\partial_z\epsilon\, T+\frac{c}{12}\partial_z^3\epsilon)
+\end{align}
+となる。したがって、\eqref{infty energy momentum}の表式と合うことが分かる。
 \blankline
 
 次に群構造が成り立つことを確かめる。
@@ -2004,106 +2107,99 @@ $\varphi$が円筒上で定義されているという事は次の周期的境�
 \end{align}
 この2つの条件を満たす一般解として、次のようなモード展開が与えられる。
 \begin{align}
-    \varphi_{\text{cyc}}=&=\varphi_0+\frac{4\pi}{l}\pi_0 t+i\sum_{n\neq 0}\frac{1}{n}\qty(a_n e^{-i\frac{2\pi}{l}n(t-x)} + \overline{a}_n e^{-i\frac{2\pi}{l}n(t+x)})
+    \varphi_{\text{cyl}}=&\varphi_0+\frac{4\pi}{l}\pi_0 t+i\sum_{n\neq 0}\frac{1}{n}\qty(a_n e^{-i\frac{2\pi}{l}n(t-x)} + \overline{a}_n e^{-i\frac{2\pi}{l}n(t+x)})
 \end{align}
 周期性があるのは形から明らかである。運動方程式を満たすのか確認する。
 \begin{align}
-    [\partial_t^2 - \partial_x^2]\varphi_{\text{cyc}}=&i\sum_{n\neq 0}\frac{1}{n}\qty(a_n \qty(-i\frac{2\pi}{l}n)^2 e^{-i\frac{2\pi}{l}n(t-x)} + \overline{a}_n \qty(-i\frac{2\pi}{l}n)^2 e^{-i\frac{2\pi}{l}n(t+x)} )\nonumber\\
+    [\partial_t^2 - \partial_x^2]\varphi_{\text{cyl}}=&i\sum_{n\neq 0}\frac{1}{n}\qty(a_n \qty(-i\frac{2\pi}{l}n)^2 e^{-i\frac{2\pi}{l}n(t-x)} + \overline{a}_n \qty(-i\frac{2\pi}{l}n)^2 e^{-i\frac{2\pi}{l}n(t+x)} )\nonumber\\
     &-i\sum_{n\neq 0}\frac{1}{n}\qty(a_n \qty(i\frac{2\pi}{l}n)^2 e^{-i\frac{2\pi}{l}n(t-x)} + \overline{a}_n \qty(i\frac{2\pi}{l}n)^2 e^{-i\frac{2\pi}{l}n(t+x)} )\nonumber\\
     =&0
 \end{align}
 共役な運動量は次の表式になっている。
 \begin{align}
-    \Pi_{\text{cyc}}(x,t)=&\frac{\delta S}{\delta (\partial_t \varphi_{\text{cyc}})}=\frac{1}{4\pi}\partial_t \varphi_{\text{cyc}}
+    \Pi_{\text{cyl}}(x,t)=&\frac{\delta S}{\delta (\partial_t \varphi_{\text{cyl}})}=\frac{1}{4\pi}\partial_t \varphi_{\text{cyl}}
 \end{align}
 場の量子論ではこれらの場と場に共役な運動量に対して次の同時刻交換関係を課す。
 \begin{align}
-    [\varphi_{\text{cyc}}(x,t),\Pi_{\text{cyc}}(y,t)]=&i\delta(x-y)\label{commutation relation} \\
-    [\varphi_{\text{cyc}}(x,t),\varphi_{\text{cyc}}(y,t)]=&0\label{commutation relation 2}\\
-    [\Pi_{\text{cyc}}(x,t),\Pi_{\text{cyc}}(y,t)]=&0\label{commutation relation 3}
+    [\varphi_{\text{cyl}}(x,t),\Pi_{\text{cyl}}(y,t)]=&i\delta(x-y)\label{commutation relation} \\
+    [\varphi_{\text{cyl}}(x,t),\varphi_{\text{cyl}}(y,t)]=&0\label{commutation relation 2}\\
+    [\Pi_{\text{cyl}}(x,t),\Pi_{\text{cyl}}(y,t)]=&0\label{commutation relation 3}
 \end{align}
-特に\eqref{commutation relation}式に場のモード展開を代入すると次のようになる。
+これらの交換関係は、モードに対する次の交換関係と同値である。
 \begin{align}
-    &\Bigg[\varphi_0+\frac{4\pi}{l}\pi_0 t+i\sum_{n\neq 0}\frac{1}{n}\qty(a_n e^{-i\frac{2\pi}{l}n(t-x)} + \overline{a}_n e^{-i\frac{2\pi}{l}n(t+x)})\\
-    &\ \ \ \ \ \ , \frac{1}{4\pi}\qty(\frac{4\pi}{l}\pi_0 + \sum_{m\neq 0}\qty(\frac{2\pi}{l}a_m e^{-i\frac{2\pi}{l}m(t-y)}  +\frac{2\pi }{l}\overline{a}_m e^{-i\frac{2\pi}{l}m(t+y)}))\Bigg]\nonumber
-    =i\delta(x-y)
-\end{align}
-この式を逆フーリエ変換して、各モードの交換関係を求めると次のようになる。
-つまり、$x$で積分すればよい。
-\begin{align}
-    &\int_0^l dx \ e^{i\frac{2\pi}{l}p x}\Bigg[\varphi_0+\frac{4\pi}{l}\pi_0 t+i\sum_{n\neq 0}\frac{1}{n}\qty(a_n e^{-i\frac{2\pi}{l}n(t-x)} + \overline{a}_n e^{-i\frac{2\pi}{l}n(t+x)})\\
-    &\ \ \ \ \ \ , \frac{1}{4\pi}\qty(\frac{4\pi}{l}\pi_0 + \sum_{m\neq 0}\qty(\frac{2\pi}{l}a_m e^{-i\frac{2\pi}{l}m(t-y)}  +\frac{2\pi }{l}\overline{a}_m e^{-i\frac{2\pi}{l}m(t+y)}))\Bigg]\nonumber\\
-    &=i\int_0^l dx \ e^{i\frac{2\pi}{l}p x}\delta(x-y)\nonumber
-\end{align}
-$p=0$のとき、指数の部分が消えるので、次のようになる。
-\begin{align}
-    [\varphi_0 , \pi_0]=&i
-\end{align}
-次に振動項を見るために、$p\neq 0$のときを考える。
-\begin{align}
-    &\int_0^l dx \ e^{i\frac{2\pi}{l}p x}\Bigg[i\sum_{n\neq 0}\frac{1}{n}\qty(a_n e^{-i\frac{2\pi}{l}n(t-x)} + \overline{a}_n e^{-i\frac{2\pi}{l}n(t+x)}) ,\nonumber\\
-    &\hspace{8em} \frac{1}{4\pi}\sum_{m\neq 0}\qty(\frac{2\pi}{l}a_m e^{-i\frac{2\pi}{l}m(t-y)}  +\frac{2\pi }{l}\overline{a}_m e^{-i\frac{2\pi}{l}m(t+y)})\Bigg]\nonumber\\
-    =&i\int_0^l dx \ e^{i\frac{2\pi}{l}p x}\delta(x-y)\\
-    &\int_0^l dx \ e^{i\frac{2\pi}{l}p x}\Bigg[i\sum_{n\neq 0}\frac{1}{n} a_n e^{-i\frac{2\pi}{l}n(t-x)} ,\frac{2\pi}{l} \frac{1}{4\pi}\sum_{m\neq 0} a_m e^{-i\frac{2\pi}{l}m(t-y)}\Bigg]\nonumber\\
-    &+\int_0^l dx \ e^{i\frac{2\pi}{l}p x}\Bigg[i\sum_{n\neq 0}\frac{1}{n} \overline{a}_n e^{-i\frac{2\pi}{l}n(t+x)} , \frac{2\pi}{l}\frac{1}{4\pi}\sum_{m\neq 0} \overline{a}_m e^{-i\frac{2\pi}{l}m(t+y)}\Bigg]\nonumber\\
-    =&i e^{i\frac{2\pi}{l}p y}
-\end{align}
-$a$について$[a_n,\bar{a}_m]=0$とした。
-更に、$n,m$についての和を外に出すと次のようになる。
-\begin{align}
-    &i\sum_{n\neq 0}\sum_{m\neq 0}\frac{2\pi}{l}\frac{1}{4\pi n}\int_0^l dx \ e^{i\frac{2\pi}{l}p x}\qty(e^{-i\frac{2\pi}{l}(n x + m y)}[ a_n , a_m] + e^{-i\frac{2\pi}{l}(-n x + m y)}[ \overline{a}_n , \overline{a}_m])\\
-    =&i e^{i\frac{2\pi}{l}p y}
-\end{align}
-積分の中で１項目が有効であるのは$n=p$のときである。このとき、右辺と等しくなるためには$m=-p$となる
-必要がある。一方、2項目が有効となるのは$n=-p$の時である。このとき、右辺と等しくなるためには$m=p$となる必要がある。同様に\eqref{commutation relation 2}\eqref{commutation relation 3}も考えて次のようになる。
-\begin{align}
+[\varphi_0,\pi_0]=&i\\
 [a_n , a_m]=& n \delta_{n+m,0}\\
 [\overline{a}_n , \overline{a}_m]=& n \delta_{n+m,0}
 \\
 [a_n , \overline{a}_m]=& 0
 \end{align}
-自由ボソンに対するハミルトニアンは次のようになる。
+(ゼロモード$\varphi_0,\pi_0$と振動子$a_n,\bar a_n$は互いに交換する。)
+\begin{note}
+    逆にこのモードの交換関係から\eqref{commutation relation}式が再現されることを確かめる。$\Pi_{\text{cyl}}=\frac{1}{4\pi}\partial_t\varphi_{\text{cyl}}$に展開を代入すると
+    \begin{align*}
+        \Pi_{\text{cyl}}(y,t)=\frac{\pi_0}{l}+\frac{1}{2l}\sum_{m\neq0}\qty(a_me^{-i\frac{2\pi}{l}m(t-y)}+\bar a_me^{-i\frac{2\pi}{l}m(t+y)})
+    \end{align*}
+    である。よって
+    \begin{align*}
+        [\varphi_{\text{cyl}}(x,t),\Pi_{\text{cyl}}(y,t)]
+        =&\frac{1}{l}[\varphi_0,\pi_0]+\frac{i}{2l}\sum_{n,m\neq0}\frac{1}{n}e^{-i\frac{2\pi}{l}(n+m)t}\\
+        &\times\qty([a_n,a_m]e^{i\frac{2\pi}{l}(nx+my)}+[\bar a_n,\bar a_m]e^{-i\frac{2\pi}{l}(nx+my)})\\
+        =&\frac{i}{l}+\frac{i}{2l}\sum_{n\neq0}\qty(e^{i\frac{2\pi}{l}n(x-y)}+e^{-i\frac{2\pi}{l}n(x-y)})\\
+        =&\frac{i}{l}\sum_{n\in\mathbb{Z}}e^{i\frac{2\pi}{l}n(x-y)}=i\delta(x-y)
+    \end{align*}
+    となる。2行目では$m=-n$の項だけが残り、時間依存性が消えることを用いた。最後の等号は周期$l$のデルタ関数の完全性関係である。
+    逆向きの導出は、両辺に$e^{-i\frac{2\pi}{l}px}$をかけて$x$で積分しフーリエ成分を比較すればよい。
+\end{note}
+自由ボソンに対するハミルトニアンを求める。ラグランジアンは
+\begin{align*}
+    L=\frac{1}{8\pi}\int_0^ldx\qty((\partial_t\varphi)^2-(\partial_x\varphi)^2)
+\end{align*}
+なので
 \begin{align}
-    H=\int d^dx (\Pi \partial_t \varphi) - L=&\frac{1}{8\pi}\int_0^l dx \ \qty((\partial_t \varphi_{\text{cyc}})^2 + (\partial_x \varphi_{\text{cyc}})^2) \\
-    =&\frac{1}{8\pi}\int_0^l dx[:(\partial_t \varphi_{\text{cyc}})^2: + :(\partial_x \varphi_{\text{cyc}})^2: ]
+    H=\int_0^l dx\, \Pi_{\text{cyl}} \partial_t \varphi_{\text{cyl}} - L=&\frac{1}{8\pi}\int_0^l dx \ \qty((\partial_t \varphi_{\text{cyl}})^2 + (\partial_x \varphi_{\text{cyl}})^2) 
 \end{align}
-最後の行はハミルトニアンの真空期待値を0として、正規順序をとっている。
-モード展開を代入して計算すると次のようになる。
+である。モード展開を代入して計算する。
+\begin{align*}
+    \partial_t\varphi_{\text{cyl}}&=\frac{4\pi}{l}\pi_0+\frac{2\pi}{l}\sum_{n\neq0}\qty(a_ne^{-i\frac{2\pi}{l}n(t-x)}+\bar a_ne^{-i\frac{2\pi}{l}n(t+x)}),\\
+    \partial_x\varphi_{\text{cyl}}&=-\frac{2\pi}{l}\sum_{n\neq0}\qty(a_ne^{-i\frac{2\pi}{l}n(t-x)}-\bar a_ne^{-i\frac{2\pi}{l}n(t+x)})
+\end{align*}
+であり、$x$積分で$a$と$\bar a$の交差項は打ち消し合うので
 \begin{align}
-    H=&\frac{2\pi}{l}\qty(\pi_0^2 + \frac{1}{4}\sum_{n>0} (a_{-n} a_n + a_n a_{-n} + \overline{a}_{-n} \overline{a}_n + \overline{a}_n \overline{a}_{-n}))\\
-    =&\frac{2\pi}{l}\qty(\pi_0^2 + \frac{1}{2}\sum_{n>0} (:a_{-n} a_n: + :\overline{a}_{-n} \overline{a}_n:))\label{hamiltonian}
+    H=&\frac{2\pi}{l}\qty(\pi_0^2 + \frac{1}{2}\sum_{n\neq0} (a_{n} a_{-n} + \overline{a}_{n} \overline{a}_{-n}))\notag\\
+    =&\frac{2\pi}{l}\qty(\pi_0^2 + \frac{1}{2}\sum_{n>0} (a_{-n} a_n + a_n a_{-n} + \overline{a}_{-n} \overline{a}_n + \overline{a}_n \overline{a}_{-n}))\notag\\
+    =&\frac{2\pi}{l}\qty(\pi_0^2 + \sum_{n>0} (a_{-n} a_n + \overline{a}_{-n} \overline{a}_n))+(\text{定数})\label{hamiltonian}
 \end{align}
-エネルギー固有値が有限となるよう、無限の定数項を無視し正規順序をとっている。正規順序の中身が$a_{-n}a_m$の順になっているが、$a_{-n}(n>0)$が生成演算子として、機能することを確認する。
+となる。最後の行では交換関係$a_na_{-n}=a_{-n}a_n+n$を用いた。定数$\frac{2\pi}{l}\sum_{n>0}n$は発散するが、エネルギー固有値が有限となるよう、ここでは無限の定数項を無視する(正規順序をとる)。この定数を正しく扱うと有限の真空エネルギーが残ることは後で見る。正規順序の中身が$a_{-n}a_n$の順になっているが、$a_{-n}(n>0)$が生成演算子として機能することを確認する。
 $a_{-n}$が生成演算子であることは、交換関係から次のように確認できる。
 \begin{align}
-    [H,a_{-n}]=&\frac{2\pi}{l}\qty([ \sum_{m>0} :a_{-m} a_m: , a_{-n}])\\
+    [H,a_{-n}]=&\frac{2\pi}{l}\qty[ \sum_{m>0} a_{-m} a_m , a_{-n}]=\frac{2\pi}{l}a_{-n}[a_n,a_{-n}]\\
     =&\frac{2\pi}{l}na_{-n}
 \end{align}
-これは$a_{-n}$が生成演算子であることを表しており、例えばエネルギー固有値$E$のエネルギー固有状態$\ket{E}$に対して、$\hat{H}\hat{a}_{-n}\ket{E}$という状態を考えてみると
-、$(E+2n\pi/l)a_{-n}\ket{E}$となっていることが分かる。
+これは$a_{-n}$が生成演算子であることを表しており、例えばエネルギー固有値$E$のエネルギー固有状態$\ket{E}$に対して、$a_{-n}\ket{E}$という状態を考えてみると
+、$Ha_{-n}\ket{E}=(E+2\pi n/l)a_{-n}\ket{E}$となっていることが分かる。
 同様にして、$a_n (n>0)$は消滅演算子として機能する。
 \subsubsection{円筒と平面の関係}
 これまではミンコフスキー空間上の円筒について議論してきたが、これ以降複素平面を用いるため、ユークリッド空間に移って議論する。
 そのために$t$を虚時間$\tau$に変換する。
 \begin{align}
-    it\rightarrow& \tau
+    it\rightarrow& \tau\qquad(t=-i\tau)
 \end{align}
 次に$w=\tau-ix,\overline{w}=\tau+ix$と定義する。
 $w$は複素変数であり、$\overline{w}$はその共役複素数である。
-ここで、ボソン場のモード展開を再度書き下す。
+$e^{-i\frac{2\pi}{l}n(t-x)}=e^{-\frac{2\pi}{l}n(\tau-ix)}$、$\frac{4\pi}{l}\pi_0t=-i\frac{2\pi}{l}\pi_0(w+\bar w)$に注意して、ボソン場のモード展開を再度書き下す。
 \begin{align}
     \varphi_{\text{cyl}}(w,\overline{w})=&\varphi_0 - i\frac{2\pi}{l}\pi_0 (w+\overline{w}) + i\sum_{n\neq 0}\frac{1}{n}\qty(a_n e^{-\frac{2\pi}{l}n w} + \overline{a}_n e^{-\frac{2\pi}{l}n \overline{w}})
 \end{align}
-$w\sim w+l $という同一視をしている。
+空間方向の周期性$x\sim x+l$は、$w\sim w-il$という同一視に対応している。
 次に、円筒から平面への
 \begin{align}
     z=e^{\frac{2\pi}{l}w},\overline{z}=e^{\frac{2\pi}{l}\overline{w}}
 \end{align}
-という写像を考える。この写像により、$w\sim w+l$という同一視は$z\sim e^{2\pi}z$という同一視に変換される。
-この同一視を取り除くために、$z$平面上で$0<|z|<\infty$の領域を考える。
-平面上の自由ボソン場は単に$w\rightarrow z$への置き換えで次のように与えられる。
+という写像を考える。この写像により、$w\sim w-il$という同一視は$z\sim e^{-2\pi i}z=z$となり、平面上では自動的に満たされる。
+円筒全体($-\infty<\tau<\infty$)は、$z$平面上で原点を除いた$0<|z|<\infty$の領域に写る。
+平面上の自由ボソン場は、$w=\frac{l}{2\pi}\ln z$を代入して次のように与えられる($\varphi$はスカラー場なので変換因子はつかない)。
 \begin{align}
-    \varphi_{\text{plane}}(z,\overline{z})\int&\varphi_0 - i\frac{2\pi}{l}\pi_0 \frac{l}{2\pi}(\ln z + \ln \overline{z}) + i\sum_{n\neq 0}\frac{1}{n}\qty(a_n z^n + \overline{a}_n \overline{z}^n)\\
+    \varphi_{\text{plane}}(z,\overline{z})=&\varphi_0 - i\frac{2\pi}{l}\pi_0 \frac{l}{2\pi}(\ln z + \ln \overline{z}) + i\sum_{n\neq 0}\frac{1}{n}\qty(a_n z^{-n} + \overline{a}_n \overline{z}^{-n})\\
     =&\varphi_0 - i \pi_0 \ln |z|^2 + i\sum_{n\neq 0}\frac{1}{n}\qty(a_n z^{-n} + \overline{a}_n \overline{z}^{-n})
 \end{align}
 正則な部分にのみ注目し、$\partial \varphi$というものに注目する。
@@ -2113,15 +2209,15 @@ $w\sim w+l $という同一視をしている。
     z^{-n-1}
 \end{align}
 ここで$a_0\equiv \overline{a}_0\equiv \pi_0$とした。
-ここで、\eqref{phi expansion}式と比較すると、$\partial \varphi$は$h=1$のプライマリ場であることが分かる。\footnote{
-    これを結論づけるためには$\phi_{m,n}^\dagger=\phi_{-m,-n}$が成り立っていたのと同様に$a_n^\dagger=a_{-n}$が成り立ってていて欲しい。
-        実際に、$\varphi^\dagger$が$\varphi(z,\overline{z})$と等しいためには、$a_n^\dagger=a_{-n},\overline{a}_n^\dagger=\overline{a}_{-n}$が成り立つ必要がある。
+\eqref{phi expansion}式と比較すると、これは$h=1$の場のモード展開の形になっており、$\partial \varphi$が$h=1$のプライマリ場であることと整合している。\footnote{
+    \eqref{phi expansion}式の後で示した$\phi_{m,n}^\dagger=\phi_{-m,-n}$と同様に、$a_n^\dagger=a_{-n}$が成り立っていることも確認できる。
+        実際に、$\varphi$がエルミート(実の場)であるためには、$a_n^\dagger=a_{-n},\overline{a}_n^\dagger=\overline{a}_{-n}$が成り立つ必要がある。
 }
-モード展開を用いて、2点関数を計算する。$a_n(n\geq0)$が真空状態に作用すると0になることに注意する。%%なぜ0の時は入れないのか分からない。
+モード展開を用いて、2点関数を計算する。真空は$a_n\ket{0}=\bar a_n\ket{0}=0\ (n\geq0)$を満たすとする。$n=0$の$a_0=\pi_0$も含めているのは、真空が運動量0の状態だからである。$\pi_0$はエルミートなので$\bra{0}\pi_0=0$でもあり、ゼロモード$\varphi_0,\pi_0$を含む項は期待値に寄与しない。また$\bra{0}a_{n}=0\ (n<0)$である。$|z|>|w|$とすると
 \begin{align}
     \ev{\varphi(z)\partial_w\varphi(w)}=& \sum_{n,m\neq 0}\frac{1}{n}\ev{a_n a_m} z^{-n} w^{-m-1}
     \end{align}
-生成消滅演算子の交換関係を用いて、次のようになる。
+となり、$n>0,\ m<0$の項だけが残る。生成消滅演算子の交換関係を用いて、次のようになる。
 \begin{align}
     \ev{\varphi(z)\partial_w\varphi(w)}=& \sum_{n,m>0}\frac{1}{n} \ev{a_{n}a_{-m}} z^{-n} w^{m-1}\notag\\
     =&\sum_{n>0}\frac{1}{n} n z^{-n} w^{n-1}\notag\\
@@ -2129,83 +2225,90 @@ $w\sim w+l $という同一視をしている。
     =& \frac{1}{w}\frac{w/z}{1 - w/z}\notag\\
     =& \frac{1}{z-w}
 \end{align}
-これを微分すると次のようになる。
+これは$\ev{\varphi(z)\varphi(w)}=-\ln(z-w)+\cdots$を$w$で微分したものと一致する。これをさらに$z$で微分すると次のようになる。
 \begin{align}
     \ev{\partial_z \varphi(z)\partial_w\varphi(w)}=& -\frac{1}{(z-w)^2}
 \end{align}
-エネルギー運動量テンソルは\eqref{energy momentum tensor}式より次のようになる。
+エネルギー運動量テンソルは\eqref{boson energy momentum tensor}式より、$\partial\varphi=-i\sum_ma_mz^{-m-1}$を代入して次のようになる。
 \begin{align}
     T(z)=&- \frac{1}{2}:\partial_z \varphi(z)\partial_z \varphi(z):\notag\\
-    =& -\frac{1}{2}\sum_{m,n}:a_m a_n: z^{-m-n-2}
+    =& \frac{1}{2}\sum_{m,n}:a_m a_n: z^{-m-n-2}
 \end{align}
-これはビラソロ代数の生成子が$T(z)=\sum z^{-n-2}L_n$という関係式から、次の表式で与えらえれることを意味している。\footnote{
-    holomorphicのエネルギー運動量テンソルは生成演算子での表式における$m+n$を$k$と置くと、$-\frac{1}{2}\sum_{k}\sum_{m}:a_m a_{k-m}: z^{-k-2}=\sum_{n} z^{-n-2}L_n$から$L_n= -\frac{1}{2}\sum_{m}:a_{n-m} a_m:$と導出できる。
+これはビラソロ代数の生成子が、$T(z)=\sum z^{-n-2}L_n$という関係式から、次の表式で与えられることを意味している。\footnote{
+    エネルギー運動量テンソルの表式における$m+n$を$k$と置くと、$\frac{1}{2}\sum_{k}\sum_{m}:a_m a_{k-m}: z^{-k-2}=\sum_{n} z^{-n-2}L_n$から$L_n= \frac{1}{2}\sum_{m}:a_{n-m} a_m:$と導出できる。
 }
 \begin{align}
-L_n=& -\frac{1}{2}\sum_{m}:a_{n-m} a_m:\\
+L_n=& \frac{1}{2}\sum_{m}:a_{n-m} a_m:\\
 L_0=& \sum_{m>0} a_{-m} a_m + \frac{1}{2} a_0^2
 \end{align}
-したがって、ハミルトニアン\eqref{hamiltonian}式はビラソロ代数の生成子を用いて次のように表すことが出来る。
+したがって、ハミルトニアン\eqref{hamiltonian}式は(定数項を除いて)ビラソロ代数の生成子を用いて次のように表すことが出来る($a_0=\bar a_0=\pi_0$より$\frac12a_0^2+\frac12\bar a_0^2=\pi_0^2$)。
 \begin{align}
     H=&\frac{2\pi}{l}(L_0 + \overline{L}_0)
 \end{align}
 この式から分かることは、円周$l$の円筒上に自由ボソンを配置したときのエネルギー固有値はビラソロ代数の生成子$L_0,\overline{L}_0$の固有値によって決定され、
 $\frac{2\pi}{l}$に比例しているということである。つまり、円筒上の自由ボソンを調べるにあたって、複素平面に移りビラソロ代数の生成子を用いて円筒上のことについて議論することが出来ると分かる。
-これが共形場理論における円筒-平面対応である。
+これが共形場理論における円筒-平面対応である。ただし、上の式は無限大の定数を落として得たものであり、その定数を正しく扱うと次に見るように有限のずれが現れる。
 \blankline
 
-定義より、エネルギー運動量テンソルの真空期待値は$\ev{T(z)}=0$である。
-ここまでくると正規順序の定義が希薄になっているが
+平面上では、正規順序の定義より、エネルギー運動量テンソルの真空期待値は$\ev{T(z)}=0$である。
+ここまでは正規順序をモードの並べ替えとして定義してきたが
 、これからは演算子積展開から特異項を除くことにより正規順序を定義する。
-実際、エネルギー運動量テンソルの真空期待値は次のように表すことが出来る。
+実際、エネルギー運動量テンソルとその真空期待値は次のように表すことが出来る。
 \begin{align}
     T(z)=&\lim_{\epsilon \to 0}\qty[-\frac{1}{2}\qty(\partial_z \varphi(z)\partial_z \varphi(z+\epsilon) + \frac{1}{\epsilon^2})]\\
-\therefore \ev{T(z)}=&\lim_{\epsilon \to 0}\qty[-\frac{1}{2}\qty(\ev{\partial_z \varphi(z)\partial_z \varphi(z+\epsilon)} + \frac{1}{\epsilon^2})]
+\therefore \ev{T(z)}=&\lim_{\epsilon \to 0}\qty[-\frac{1}{2}\qty(\ev{\partial_z \varphi(z)\partial_z \varphi(z+\epsilon)} + \frac{1}{\epsilon^2})]=0
 \end{align}
-この様に平面上でエネルギー運動量テンソルが0になるように理論を組み立てた時、有限の長さ$l$を持つ円周上ではどのように定義されるのかを見ていく。
-逆の変数変換$z\rightarrow w=\frac{l}{2\pi}\ln z$を使って\eqref{energy momentum trans}式に従って
-エネルギー運動量テンソルの変換を考える。
+この様に平面上でエネルギー運動量テンソルの期待値が0になるように理論を組み立てた時、有限の周長$l$を持つ円筒上ではどうなるのかを見ていく。
+変数変換$z\rightarrow w=\frac{l}{2\pi}\ln z$を使って\eqref{energy momentum trans}式に従って
+エネルギー運動量テンソルの変換を考える。シュワルツ微分は
 \begin{align}
-    T_{\text{cyl}}(w)=&\qty(\frac{dz}{dw})^{2}\qty[T_{\text{plane}}(z) + \frac{1}{12}S(z,w)]\\
-    =&\qty(\frac{2\pi}{l}z)^{2}\qty[T_{\text{plane}}(z)  + \frac{1}{12}\qty(-\frac{1}{2}\frac{1}{z^2})]\\
+    \dv{w}{z}=\frac{l}{2\pi z},\quad \dv[2]{w}{z}=-\frac{l}{2\pi z^2},\quad \dv[3]{w}{z}=\frac{l}{\pi z^3}
+    \quad\Rightarrow\quad S(w,z)=\frac{2}{z^2}-\frac{3}{2}\cdot\frac{1}{z^2}=\frac{1}{2z^2}
 \end{align}
-ここで1個の自由ボソンの中心電荷が$c=1$であることを用いた。
+となるので
+\begin{align}
+    T_{\text{cyl}}(w)=&\qty(\frac{dw}{dz})^{-2}\qty[T_{\text{plane}}(z) - \frac{c}{12}S(w,z)]\\
+    =&\qty(\frac{2\pi}{l}z)^{2}\qty[T_{\text{plane}}(z)  - \frac{c}{24}\frac{1}{z^2}]
+\end{align}
+である。1個の自由ボソンの中心電荷は$c=1$である。
 これに対して真空期待値をとると次のようになる。
 \begin{align}
     \ev{T_{\text{cyl}}(w)}=&\qty(\frac{2\pi}{l}z)^{2}\qty[\ev{T_{\text{plane}}(z)}  - \frac{1}{24}\frac{1}{z^2}]\\
     =& - \frac{\pi^2}{6 l^2}
 \end{align}
-これは円筒上におけるビラソロ代数の生成子が次の表式をとることを示唆している。
+円筒上では平面上の正規順序に対して真空期待値がずれる。これは円筒上におけるビラソロ代数の生成子が次の表式をとることを示唆している。
 \begin{align}
     L_{0,\text{cyl}}=& \frac{1}{2}a_0^2 + \sum_{n>0} a_{-n} a_n - \frac{1}{24}
 \end{align}
-この表式もOPEから真空期待値を引いて、正規順序をとることにより導出する。
-    ビラソロ代数の生成子は円筒上で
+実際、円筒上の$L_0$を円筒の座標で
     \begin{align}
-        L_{0,\text{cyl}}=& \oint \frac{dw}{2\pi i} \qty(\frac{dz}{dw})^{-1} z T_{\text{cyl}}(w)\notag\\
-        =& \oint \frac{dw}{2\pi i} \qty(\frac{l}{2\pi}\frac{1}{z}) z \qty(\frac{2\pi}{l}z)^{2}\qty[T_{\text{plane}}(z) + \frac{1}{12}S(z,w)]\notag\\
-        =& \oint \frac{dz}{2\pi i} z T_{\text{plane}}(z) + \oint \frac{dz}{2\pi i} z \frac{1}{12}\qty(-\frac{1}{2}\frac{1}{z^2})\notag\\
-        =& L_{0,\text{plane}} - \frac{1}{24}
+        L_{0,\text{cyl}}=& \frac{l}{2\pi}\oint \frac{dw}{2\pi i} T_{\text{cyl}}(w)=\oint \frac{dw}{2\pi i} \qty(\frac{dz}{dw})^{-1} z T_{\text{cyl}}(w)\notag
+    \end{align}
+    と定義すると($w$の積分は円筒を1周する)、$dw=\frac{l}{2\pi}\frac{dz}{z}$より
+    \begin{align}
+        L_{0,\text{cyl}}=& \oint \frac{dz}{2\pi i}\qty(\frac{l}{2\pi})^2\frac{1}{z}\qty(\frac{2\pi}{l}z)^{2}\qty[T_{\text{plane}}(z) - \frac{c}{24}\frac{1}{z^2}]\notag\\
+        =& \oint \frac{dz}{2\pi i} z T_{\text{plane}}(z) - \frac{c}{24}\oint \frac{dz}{2\pi i} \frac{1}{z}\notag\\
+        =& L_{0,\text{plane}} - \frac{c}{24}
         \end{align}
-        という表式をとる。
+        となり、$c=1$とすれば上の表式と一致する。
 これによりハミルトニアンは次のように表される。
 \begin{align}
     H=&\frac{2\pi}{l}(L_{0,\text{cyl}} + \overline{L}_{0,\text{cyl}})\\
     =&\frac{2\pi}{l}\qty(L_{0,\text{plane}}+ \overline{L}_{0,\text{plane}} - \frac{1}{12})
 \end{align}
-このように、有限の長さ$l$を持つ円周上に自由ボソンを配置したとき、ハミルトニアンには真空エネルギーとして
-$-\frac{2\pi}{l}\frac{1}{12}$だけずれることが分かる。これを有限サイズ効果と呼び、より一般には中心電荷$c$を持つ共形場理論に対しては
+このように、有限の周長$l$を持つ円筒上に自由ボソンを配置したとき、ハミルトニアンには真空エネルギーとして
+$-\frac{2\pi}{l}\frac{1}{12}=-\frac{\pi}{6l}$のずれ(カシミールエネルギー)が生じることが分かる。これを有限サイズ効果と呼ぶ。より一般に中心電荷$c$を持つ共形場理論に対しては
 \begin{align}
     H=&\frac{2\pi}{l}\qty(L_{0,\text{plane}}+ \overline{L}_{0,\text{plane}} - \frac{c}{12})
 \end{align}
-だけずれることが分かる。
+となることが分かる。
 \subsection{自由フェルミオン}
 \subsubsection{自由フェルミオンのOPE}
-フェルミオン場$\Psi$に対して、次の作用積分を考える。
+2成分のマヨラナ(実)フェルミオン場$\Psi$に対して、次の作用積分を考える(実の場なので$\Psi^\dagger=\Psi^T$)。
 \begin{align}
     S=&\frac{1}{4\pi}\int d^2x \ \Psi^\dagger \gamma^0 \gamma^{\mu} \partial_{\mu} \Psi
 \end{align}
-ここで$\gamma^\mu$とはクリフォード代数と呼ばれる行列であり、次の反交換関係を満たしている。
+ここで$\gamma^\mu$はクリフォード代数を満たす行列であり、次の反交換関係を満たしている(ユークリッド空間なので$\eta^{\mu\nu}=\delta^{\mu\nu}$)。
 \begin{align}
     \{\gamma^\mu , \gamma^\nu\}=& 2 \eta^{\mu\nu}
 \end{align}
@@ -2245,6 +2348,7 @@ $-\frac{2\pi}{l}\frac{1}{12}$だけずれることが分かる。これを有限
     =&\frac{1}{4\pi}\int d^2x \ \psi\partial_0 \psi + \bar{\psi}\partial_0 \bar{\psi} + i\psi \partial_1 \psi - i\bar{\psi}\partial_1 \bar{\psi}\\
     =&\frac{1}{2\pi}\int d^2x \ (\psi\bar{\partial} \psi + \bar{\psi}\partial\bar{\psi})
 \end{align}
+ここで$z=x^0+ix^1$とし、$\partial_0+i\partial_1=2\bar\partial,\ \partial_0-i\partial_1=2\partial$を用いた。
 運動方程式から$\partial \bar{\psi}=0,\bar{\partial}\psi=0$が得られる。
 したがって、$\psi(z)$は正則、$\bar{\psi}(\bar{z})$は反正則な場であることが分かる。
 \blankline
@@ -2252,7 +2356,7 @@ $-\frac{2\pi}{l}\frac{1}{12}$だけずれることが分かる。これを有限
 2点関数を計算する。
 フェルミオン場の2点関数を次のように置く。
 \begin{align}
-    K_{i j}=\ev{\Psi_i(x)\Psi_j(x)}
+    K_{i j}(x,y)=\ev{\Psi_i(x)\Psi_j(y)}
 \end{align}
 自由ボソン場に対して解析した時の処方箋と同様に求めていく。
 自由フェルミオン場に対して作用が
@@ -2261,26 +2365,26 @@ $-\frac{2\pi}{l}\frac{1}{12}$だけずれることが分かる。これを有限
 \end{align}
 と書けるとする。この表式を自由フェルミオン場の作用に当てはめてみると、$A_{ij}$は次の表式になることが分かる。
 \begin{align}
-    A_{i j}(x,y)=&\frac{1}{2\pi} \partial_\mu\delta(x-y) (\gamma^0\gamma^\mu) 
+    A_{i j}(x,y)=&\frac{1}{2\pi} \partial_\mu\delta^{(2)}(x-y) (\gamma^0\gamma^\mu) 
 \end{align}
-2点関数$K_{ij}$はこれの逆行列になっていることがbosonの場合と同様に示される。
+2点関数$K_{ij}$はこれの逆行列になっていることがボソンの場合と同様に示される(グラスマン数の積分でも、ガウス積分の結果は同じ形になる)。
 \begin{align}
-    \int d^2y \ A_{i k}(x,y) K_{k j}(y,z)=& \delta(x-z)\delta_{i j}\\
-    \int d^2y \ \frac{1}{2\pi}\partial_\mu\delta(x-y) (\gamma^0\gamma^\mu)_{ik} K_{k j}(y,z)=& \delta(x-z)\delta_{i j}\\
-    \frac{1}{2\pi}\partial_\mu (\gamma^0\gamma^\mu)_{ik} K_{k j}(x,z)=& \delta(x-z)\delta_{i j}\label{free fermion 2point}
+    \int d^2y \ A_{i k}(x,y) K_{k j}(y,z)=& \delta^{(2)}(x-z)\delta_{i j}\\
+    \int d^2y \ \frac{1}{2\pi}\partial_\mu\delta(x-y) (\gamma^0\gamma^\mu)_{ik} K_{k j}(y,z)=& \delta^{(2)}(x-z)\delta_{i j}\\
+    \frac{1}{2\pi}\partial_\mu (\gamma^0\gamma^\mu)_{ik} K_{k j}(x,z)=& \delta^{(2)}(x-z)\delta_{i j}\label{free fermion 2point}
 \end{align}
 これを複素座標を用いて書き直す。\\
 
 そのための準備として、まず$\delta$関数の複素座標表示を考える。
-2次元のグリーンの定理より次が成り立つ。
+2次元のグリーンの定理$\oint(Pdx+Qdy)=\iint(\partial_xQ-\partial_yP)dx\wedge dy$で$P=f,\ Q=if$とおくと次が成り立つ。
 \begin{align}
     \oint f dx +fi dy=& \iint_D \qty(i\pdv{f}{x} -\pdv{f}{y}) dx\wedge dy
 \end{align}   
-この式に$1/2i$を掛け、複素座標を用いて書くと次のようになる。
+左辺は$\oint f dz$、右辺の被積分関数は$i(\partial_x+i\partial_y)f=2i\bar\partial f$である。この式に$1/2i$を掛けると次のようになる。
 \begin{align}
-\frac{1}{2i}\int f dz=\int \bar{\partial} f dx\wedge dy
+\frac{1}{2i}\oint_{\partial D} f dz=\iint_D \bar{\partial} f dx\wedge dy
 \end{align}
-$f=1/z$を採用することにより$\delta$関数の複素座標表示は次のようになる。
+$f=1/z$を採用すると、原点を含む任意の領域で左辺は$\frac{1}{2i}\cdot2\pi i=\pi$となり、原点を含まない領域では0となる。よって$\delta$関数の複素座標表示は次のようになる。
 \begin{align}
     \delta (z,\bar{z})=& \frac{1}{\pi }\bar{\partial} \qty(\frac{1}{z})=\frac{1}{\pi}\partial\qty(\frac{1}{\bar{z}})\label{deltacom}
 \end{align}
@@ -2315,7 +2419,7 @@ $f=1/z$を採用することにより$\delta$関数の複素座標表示は次�
         0  & \partial\frac{1}{\bar{z}-\bar{w}}
         \end{pmatrix}
 \end{align}
-このとき、2点関数は次のように与えられる。
+ここで$\frac{1}{2\pi}(\partial_0\pm i\partial_1)=\frac{1}{\pi}\bar\partial,\frac1\pi\partial$と\eqref{deltacom}式を用いた。これを解くと(無限遠で0になる解をとる)、2点関数は次のように与えられる。
 \begin{align}
     \ev{\psi(z,\bar{z})\psi(w,\bar{w})}=& \frac{1}{z-w}\label{fermion 2point}\\
     \ev{\bar{\psi}(z,\bar{z})\bar{\psi}(w,\bar{w})}=& \frac{1}{\bar{z}-\bar{w}}\\
@@ -2326,180 +2430,198 @@ holomorphicな場のOPEは次のようになる。
     \psi(z)\psi(w)\sim\  \frac{1}{z-w} 
 \end{align}
 フェルミオン場がプライマリ場か否かを調べるためにエネルギー運動量テンソルのOPEを計算する。
-エネルギー運動量テンソルは$T^{\mu\nu}_C=-\eta^{\mu\nu}\mathcal{L}+\frac{\partial \mathcal{L}}{\partial (\partial_\mu \Phi)}\partial^\nu \Phi$により、複素座標において次のように計算される。
+エネルギー運動量テンソルは$T^{\mu}_{C\ \nu}=-\delta^{\mu}_{\nu}\mathcal{L}+\frac{\partial \mathcal{L}}{\partial (\partial_\mu \Phi)}\partial_\nu \Phi$により、複素座標において次のように計算される(グラスマン数の微分は右から行うものとする)。$\mathcal{L}=\frac{1}{2\pi}(\psi\bar\partial\psi+\bar\psi\partial\bar\psi)$で、$\bar\partial=\partial_{\bar z}$なので$\frac{\partial\mathcal{L}}{\partial(\partial_{\bar z}\psi)}$はベクトルの$\bar z$成分(上付き)である。$g_{z\bar z}=\frac12$に注意すると
 \begin{align}
-    T_{zz}=T_{z}^\lambda g_{\lambda z}=&2T^{\bar{z}}_{z}\notag\\
-    =&2\frac{\partial \mathcal{L}}{\partial(\bar{\partial} \psi)}\partial_z \psi\notag\\
-    =&\frac{1}{\pi}\psi\partial \psi
+    T_{zz}=g_{z\bar z}T^{\bar{z}}_{\ z}=&\frac{1}{2}\frac{\partial \mathcal{L}}{\partial(\bar{\partial} \psi)}\partial_z \psi\notag\\
+    =&\frac{1}{4\pi}\psi\partial \psi
 \end{align}
 以下同様にして次のように計算することが出来る。
 \begin{align}
-    T_{\bar{z}\bar{z}}=&2\frac{\partial \mathcal{L}}{\partial (\bar{\partial}\Phi)}\partial\Phi=\frac{1}{\pi}\bar{\psi} \bar{\partial} \bar{\psi}\\
-    T_{z\bar{z}}=&2\frac{\partial \mathcal{L}}{\partial (\partial\Phi)}\partial\Phi -2\mathcal{L}=-\frac{1}{\pi}\psi \bar{\partial}\psi
+    T_{\bar{z}\bar{z}}=&\frac{1}{2}\frac{\partial \mathcal{L}}{\partial (\partial\bar\psi)}\bar\partial\bar\psi=\frac{1}{4\pi}\bar{\psi} \bar{\partial} \bar{\psi}\\
+    T_{z\bar{z}}=&\frac{1}{2}\qty(\frac{\partial \mathcal{L}}{\partial (\bar\partial\psi)}\bar\partial\psi -\mathcal{L})=-\frac{1}{4\pi}\bar\psi \partial\bar\psi
 \end{align}
-このとき、$T^{z\bar{z}},T^{\bar{z}z}$は運動方程式より0になる。
-したがって、holomorphicなエネルギー運動量テンソルを$T^{\bar{z}\bar{z}}=-2\pi T(z)$という風に書き換えると、$T(z)$
+このとき、$T_{z\bar{z}}=T_{\bar{z}z}$は運動方程式$\partial\bar\psi=0$より0になる。
+したがって、holomorphicなエネルギー運動量テンソルを前節と同様に$T(z)=-2\pi T_{zz}$と書くと、$T(z)$
 は次のようになる。
 \begin{align}
     T(z)=& -\frac{1}{2}:\psi(z)\partial \psi(z):
 \end{align}
-有限となるように正規順序を取っている。
-この表式はボソンの場合とは異なることに注意する。ここで出てくる正規順序は、フェルミオンの場合反交換関係を用いてOPEから特異項を引くことにより正規順序を定義する。
+量子論では有限となるように正規順序を取っている。
+ここで出てくる正規順序は、ボソンの場合と同様に、OPEから特異項(真空期待値)を引くことにより定義する。
 \begin{align}
     :\psi(z)\partial \psi(z):=& \lim_{\epsilon \to 0}\qty(\psi(z)\partial \psi(z+\epsilon) - \ev{\psi(z)\partial \psi(z+\epsilon)})
 \end{align}
-フェルミオン場の共形次元を確認するため、次にエネルギー運動量テンソルとフェルミオン場のOPEを計算する。Wickの定理と\eqref{fermion 2point}式より計算することが出来る。
+フェルミオン場の共形次元を確認するため、次にエネルギー運動量テンソルとフェルミオン場のOPEを計算する。Wickの定理と\eqref{fermion 2point}式より計算することが出来る。フェルミオンの縮約では、縮約する2つの場を隣り合わせるまでに入れ替えた回数だけ符号$-1$がつく。1項目では$\psi(w)$を$\partial\psi(z)$と入れ替えるので符号$-1$がつく。また$\ev{\partial\psi(z)\psi(w)}=\partial_z\frac{1}{z-w}=-\frac{1}{(z-w)^2}$である。
 \begin{align}
     T(z)\psi(w)&=-\frac{1}{2}:\psi(z)\partial \psi(z):\psi(w)\notag\\
     &\sim -\frac{1}{2}\contraction{}{\psi(z)}{\partial\psi(z)}{\psi(w)}\psi(z)\partial \psi(z)\psi(w) -\frac{1}{2}\contraction {\psi(z)}{\partial \psi (z)}{}{\psi(w)} \psi(z)\partial \psi(z)\psi(w)\notag\\
     &= \frac{1}{2}\frac{1}{z-w}\partial \psi(z)-\frac{1}{2}\psi(z)\frac{-1}{(z-w)^2}\notag\\
     &\sim \frac{1}{2}\frac{\psi(w)}{(z-w)^2} + \frac{1}{z-w}\partial \psi(w)
 \end{align}
+最後の行では$\psi(z)=\psi(w)+(z-w)\partial\psi(w)+\cdots$と展開した。
 したがって、一般のプライマリ場とエネルギー運動量テンソルとのOPEの形\eqref{OPE of T and phi }と一致し、その共形次元は$h=\frac{1}{2}$であることが分かる。
 \blankline
 
 次に中心電荷を求めるため、エネルギー運動量テンソル同士のOPEを計算する。場の交換は反可換であることに注意する。
+$\psi_1=\psi(z),\ \psi_2=\psi(w)$と略記し、必要な縮約を並べておく。
+\begin{align*}
+    &\ev{\psi_1\psi_2}=\frac{1}{z-w},\quad \ev{\psi_1\partial\psi_2}=\frac{1}{(z-w)^2},\\ &\ev{\partial\psi_1\psi_2}=-\frac{1}{(z-w)^2},\quad \ev{\partial\psi_1\partial\psi_2}=-\frac{2}{(z-w)^3}
+\end{align*}
+$:\psi_1\partial\psi_1::\psi_2\partial\psi_2:$の縮約を、並べ替えの符号に注意して数え上げると
 \begin{align}
-    T(z)T(w)&=\frac{1}{4}:\psi(z)\partial \psi(z)::\psi(w)\partial \psi(w):\notag\\
-    &\sim \frac{1}{4}\contraction{}{\psi(z)}{\partial \psi(z)\psi(w)}{\partial\psi(w)}\contraction[2ex]{\psi(z)}{\partial \psi(z)}{}{\psi(w)} \psi(z)\partial \psi(z)\psi(w)\partial \psi(w) \nonumber\\
-    &\ \ \ + \frac{1}{4}\contraction{}{\psi(z)}{\partial \psi(z)}{\psi(w)}\contraction[2ex]{\psi(z)}{\partial \psi(z)}{\psi(w)}{\partial \psi(w)}\psi(z)\partial \psi(z)\psi(w)\partial \psi(w)\nonumber
-    +\frac{1}{4}\contraction{}{\psi(z)}{\partial \psi(z)}{\psi(w)}\psi(z)\partial \psi(z)\psi(w)\partial \psi(w)\notag\\  &\ \ \ + \frac{1}{4}\contraction{}{\partial \psi(z)}{\partial \psi(z)\psi(z)}{\partial\psi(w)}\psi(z)\partial \psi(z)\psi(w)\partial \psi(w)\notag\\
-    &\ \ \ +\frac{1}{4}\contraction{\psi(z)}{\partial\psi(z)}{}{\psi(w)}\psi(z)\partial\psi(z)\psi(w)\partial\psi(w)+\frac{1}{4}\contraction{\psi(z)}{\partial\psi(z)}{\psi(w)}{\partial\psi(w)}\psi(z)\partial\psi(z)\psi(w)\partial\psi(w)\notag\\
-    &= \frac{1}{4}\frac{1}{(z-w)^2}\frac{-1}{(z-w)^2} - \frac{1}{4}\frac{1}{z-w}\frac{-2}{(z-w)^3} - \frac{1}{4}\frac{1}{z-w}\partial \psi(z)\partial \psi(w) \nonumber\\
-    &\ + \frac{1}{4}\frac{1}{(z-w)^2}\psi(z)\partial \psi(w)
-    +\frac{1}{4}\frac{-1}{(z-w)^2}\psi(z)\partial\psi(w)-\frac{1}{4}\frac{-2}{(z-w)^3}\psi(z)\psi(w)\notag\\
-    &\sim \frac{1/4}{(z-w)^4}+\frac{1}{(z-w)^2}2T(w) + \frac{1}{z-w}\partial T(w)
+    T(z)T(w)&=\frac{1}{4}:\psi_1\partial \psi_1::\psi_2\partial \psi_2:\notag\\
+    &\sim \frac{1}{4}\Big[-\ev{\psi_1\psi_2}\ev{\partial\psi_1\partial\psi_2}+\ev{\psi_1\partial\psi_2}\ev{\partial\psi_1\psi_2}\notag\\
+    &\qquad-\ev{\psi_1\psi_2}:\partial\psi_1\partial\psi_2:+\ev{\psi_1\partial\psi_2}:\partial\psi_1\psi_2:\notag\\
+    &\qquad+\ev{\partial\psi_1\psi_2}:\psi_1\partial\psi_2:-\ev{\partial\psi_1\partial\psi_2}:\psi_1\psi_2:\Big]\notag\\
+    &= \frac{1}{4}\qty[\frac{2}{(z-w)^4}-\frac{1}{(z-w)^4}]\notag\\
+    &\quad+\frac{1}{4}\qty[-\frac{:\partial\psi_1\partial\psi_2:}{z-w}+\frac{:\partial\psi_1\psi_2:}{(z-w)^2}-\frac{:\psi_1\partial\psi_2:}{(z-w)^2}+\frac{2:\psi_1\psi_2:}{(z-w)^3}]
 \end{align}
-したがって、プライマリ場の運動量テンソル同士のOPEの形\eqref{OPE of T and T}と一致し、中心電荷は$c=\frac{1}{2}$であることが分かる。
+となる。例えば1項目は、$\psi_1\partial\psi_1\psi_2\partial\psi_2$で$\partial\psi_1$と$\psi_2$を1回入れ替えて$\psi_1\psi_2$を隣り合わせるので符号$-1$がつく。
+最後の行の第2の括弧内の各項を$z=w$の周りで展開する。$:\psi\psi:(w)=0,\ :\partial\psi\partial\psi:(w)=0$(フェルミオンの反可換性)と$:\partial\psi\,\psi:=-:\psi\partial\psi:$を用いると、特異項は
+\begin{align*}
+    &\frac{2:\psi_1\psi_2:}{(z-w)^3}\sim\frac{2:\partial\psi\psi:}{(z-w)^2}+\frac{:\partial^2\psi\psi:}{z-w},\quad
+    \frac{:\partial\psi_1\psi_2:}{(z-w)^2}\sim\frac{:\partial\psi\psi:}{(z-w)^2}+\frac{:\partial^2\psi\psi:}{z-w},\\
+    &-\frac{:\psi_1\partial\psi_2:}{(z-w)^2}\sim-\frac{:\psi\partial\psi:}{(z-w)^2}
+\end{align*}
+であり($-:\partial\psi_1\partial\psi_2:/(z-w)$は特異項を与えない)、これらを足すと$-\frac{4:\psi\partial\psi:}{(z-w)^2}-\frac{2:\psi\partial^2\psi:}{z-w}$となる。$2T=-:\psi\partial\psi:$、$\partial T=-\frac12:\psi\partial^2\psi:$なので
+\begin{align}
+    T(z)T(w)\sim \frac{1/4}{(z-w)^4}+\frac{2T(w)}{(z-w)^2} + \frac{\partial T(w)}{z-w}
+\end{align}
+を得る。
+したがって、一般のエネルギー運動量テンソル同士のOPEの形\eqref{OPE of T and T}と一致し、$c/2=1/4$より中心電荷は$c=\frac{1}{2}$であることが分かる。
 \blankline
 
 以上より、自由フェルミオン場は共形次元$h=\frac{1}{2}$、中心電荷$c=\frac{1}{2}$の共形場理論を構成することが分かる。
 \subsubsection{円筒-平面対応}
 自由フェルミオン場を円筒上に配置したときの有限サイズ効果を調べる。
-円筒上の座標を$w=t_E - i x$とし、$x$は周期$l$を持つものとする。ここで$t_E$はユークリッド時間であることに注意する。
-2つの種類の境界条件を課す。
+円筒上の座標を自由ボソンの場合と同様に$w=\tau - i x$とし、$x$は周期$l$を持つものとする。ここで$\tau$はユークリッド時間である。
+フェルミオン場は物理量に2次で現れるので、周期的・反周期的の2つの種類の境界条件を課すことができる。
 \begin{align}
-    \psi(x+l)=& +\psi(x) \ \ \ \text{Ramond(R)}\\
-    \psi(x+l)=& -\psi(x) \ \ \ \text{Neveu-Schwarz(NS)}
+    \psi_{\text{cyl}}(x+l)=& +\psi_{\text{cyl}}(x) \ \ \ \text{Ramond(R)}\\
+    \psi_{\text{cyl}}(x+l)=& -\psi_{\text{cyl}}(x) \ \ \ \text{Neveu-Schwarz(NS)}
 \end{align}
 円筒上でのフェルミオン場の展開は次のようにして行う。
 \begin{align}
-    \psi(w)=& \sqrt{\frac{2\pi}{l}}\sum_{k\in \mathbb{Z}+\nu}  b_ke^{-\frac{2\pi}{l} k w}
+    \psi_{\text{cyl}}(w)=& \sqrt{\frac{2\pi}{l}}\sum_{k\in \mathbb{Z}+\nu}  b_ke^{-\frac{2\pi}{l} k w}
 \end{align}
-展開の係数は後で平面上のフェルミオン場の展開係数と合わせるためにこのように取っている。ここで$\nu=0$のときR境界条件、$\nu=\frac{1}{2}$のときNS境界条件である。
-フェルミオン場の理論では、正準反交換関係は次のようになる。
+展開の係数は後で平面上のフェルミオン場の展開係数と合わせるためにこのように取っている。$x\to x+l$で$w\to w-il$となり、各項は$e^{2\pi ik}$倍されるので、$\nu=0$のときR境界条件、$\nu=\frac{1}{2}$のときNS境界条件である。
+この理論での同時刻の正準反交換関係は次のようになる(作用の規格化$\frac{1}{4\pi}$に対応して$2\pi$がつく)。
 \begin{align}
-    \{\psi(x),\psi(y)\}=&  2\pi\delta(x-y)
+    \{\psi_{\text{cyl}}(x),\psi_{\text{cyl}}(y)\}=&  2\pi\delta(x-y)
 \end{align}
-これを用いると、展開係数に対して次の反交換関係が成り立つ。
+これは展開係数に対する次の反交換関係と同値である。
 \begin{align}
-    \qty{\sqrt{\frac{2\pi}{l}}b_ke^{-\frac{2\pi}{l} k (t-ix)} , \sqrt{\frac{2\pi}{l}}b_{k'}e^{-\frac{2\pi}{l} k' (t-iy)}}=& \frac{2\pi}{l} e^{i\frac{2\pi}{l}k(x-y)}\\
     \qty{b_k , b_{k'}}=&  \delta_{k+k',0}
 \end{align}
-後に、ハミルトニアンとの交換関係を調べたら明らかになることであるが、$k>0$のとき$b_k$は消滅演算子、$k<0$のとき$b_k$は生成演算子として働く。
-Ｒ境界条件の場合、$k$は整数値をとるため、$k=0$のモードが存在し、このモードは真空の縮退を誘発する演算子として働く。
+実際、これを用いると
+\begin{align*}
+    \{\psi_{\text{cyl}}(x),\psi_{\text{cyl}}(y)\}&=\frac{2\pi}{l}\sum_{k,k'}\{b_k,b_{k'}\}e^{-\frac{2\pi}{l}k(\tau-ix)}e^{-\frac{2\pi}{l}k'(\tau-iy)}\\
+    &=2\pi\cdot\frac{1}{l}\sum_{k\in\mathbb{Z}+\nu}e^{i\frac{2\pi}{l}k(x-y)}=2\pi\delta(x-y)
+\end{align*}
+となる(NSの場合は反周期的なデルタ関数)。
+後にハミルトニアン($L_0$)との交換関係を調べると明らかになるが、$k>0$のとき$b_k$は消滅演算子、$k<0$のとき$b_k$は生成演算子として働く。
+R境界条件の場合、$k$は整数値をとるため、$k=0$のモード$b_0$($b_0^2=\frac12$)が存在する。$b_0$は$L_0$と交換するのでエネルギーを変えず、基底状態の縮退を引き起こす演算子として働く。
 平面上の座標$z$との関係は次のようになる。
 \begin{align}
     z=& e^{\frac{2\pi}{l}w}
 \end{align}
-自由ボソンの場合と異なり、フェルミオン場は共形次元が$\frac{1}{2}$であるため、次のように変換される。
+自由ボソン$\varphi$(スカラー)の場合と異なり、フェルミオン場は共形次元が$\frac{1}{2}$であるため、次のように変換される。
 \begin{align}
     \psi_{\text{plane}}(z)=&\qty(\frac{dz}{dw})^{-\frac{1}{2}}\psi_{\text{cyl}}(w)\\
     =&\qty(\frac{l}{2\pi z})^{\frac{1}{2}}\psi_{\text{cyl}}(w)
 \end{align}
-したがって、平面上のフェルミオン場は次のように展開される。
+したがって、$e^{-\frac{2\pi}{l}kw}=z^{-k}$より、平面上のフェルミオン場は次のように展開される。
 \begin{align}
     \psi_{\text{plane}}(z)=& \sqrt{\frac{2\pi}{l}}\sum_{k\in \mathbb{Z}+\nu} b_k \qty(\frac{2\pi}{l})^{-\frac{1}{2}} z^{-k-\frac{1}{2}}\\
     =& \sum_{k\in \mathbb{Z}+\nu} b_k z^{-k-\frac{1}{2}}
 \end{align}
-平面上では境界条件が次のように書き直すことが出来る。
+平面上では、$z^{-k-\frac12}$が原点の周りを1周すると$e^{-2\pi i(k+\frac12)}$倍されるので、境界条件は次のように書き直される。
 \begin{align}
-    \psi_{\text{plane}}(e^{2\pi i} z)=&\psi_{\text{plane}}(z) \ \ \ \text{R sector}\\
-    \psi_{\text{plane}}(e^{2\pi i} z)=&-\psi_{\text{plane}}(z) \ \ \ \text{NS sector}
+    \psi_{\text{plane}}(e^{2\pi i} z)=&-\psi_{\text{plane}}(z) \ \ \ \text{R sector}\\
+    \psi_{\text{plane}}(e^{2\pi i} z)=&+\psi_{\text{plane}}(z) \ \ \ \text{NS sector}
 \end{align}
-2つの境界条件の違いを見るため、2点関数を計算する。
+因子$(dz/dw)^{-1/2}\propto z^{-1/2}$のために、円筒上と平面上で周期性が入れ替わることに注意する。平面上でNSの場は1価であり、Rの場は原点に分岐点を持つ。
+\blankline
+2つの境界条件の違いを見るため、2点関数を計算する。$\ev{b_kb_{k'}}$が0でないのは$k>0,\ k'=-k$のときで、そのとき$\ev{b_kb_{-k}}=\ev{\{b_k,b_{-k}\}}=1$である。$\abs{z}>\abs{w}$とすると、NS境界条件では
 \begin{align}
     \ev{\psi(z)\psi(w)}=& \sum_{k\in \mathbb{Z}+\nu}\sum_{k'\in \mathbb{Z}+\nu} \ev{b_k b_{k'}} z^{-k-\frac{1}{2}} w^{-k'-\frac{1}{2}}\\
-    =& \sum_{k\in \mathbb{Z}+\nu} z^{-k-\frac{1}{2}} w^{k-\frac{1}{2}}\\
+    =& \sum_{k=\frac12,\frac32,\dots} z^{-k-\frac{1}{2}} w^{k-\frac{1}{2}}=\frac{1}{z}\sum_{n=0}^\infty\qty(\frac{w}{z})^n\\
     =&\frac{1}{z-w}\label{NS boundary}
 \end{align}
-以上では、$\abs{z}>\abs{w}$とNS境界条件を仮定している。
+となる。
 この和を計算するとき、$\nu=0$のときと$\nu=\frac{1}{2}$のときで結果が異なることに注意する。
-つまり、R境界条件の場合次のように計算しなおされる。
+R境界条件の場合は$k=0$のモードが寄与し($\ev{b_0b_0}=\frac12$)、次のように計算しなおされる。
 \begin{align}
-    \ev{\psi(z)\psi(w)}=& \frac{1}{2\sqrt{zw}}+\sum_{n=1}^{\infty} z^{-n-\frac{1}{2}} w^{n-\frac{1}{2}}\\
+    \ev{\psi(z)\psi(w)}=& \frac{1}{2\sqrt{zw}}+\sum_{n=1}^{\infty} z^{-n-\frac{1}{2}} w^{n-\frac{1}{2}}=\frac{1}{\sqrt{zw}}\qty(\frac12+\frac{w}{z-w})\\
     =& \frac{1}{2}\frac{\sqrt{z/w}+\sqrt{w/z}}{z-w}\label{R 2point}
 \end{align}
 $w\rightarrow z$ではR境界条件とNS境界条件の2点関数は同じ特異構造を持つが、離れた領域では2つに違いが出てくることに注意する。
 \blankline
 
-次に、円筒上でのエネルギー運動量テンソルの真空期待値を計算する。ここでは、境界条件が真空エネルギーに影響を与えることを確認する。
+次に、平面上と円筒上でのエネルギー運動量テンソルの真空期待値を計算する。ここでは、境界条件が真空エネルギーに影響を与えることを確認する。
 エネルギー運動量テンソルは正規順序で次のように表される。
 \begin{align}
     T_{\text{plane}}(z)=& -\frac{1}{2}:\psi_{\text{plane}}(z)\partial_z \psi_{\text{plane}}(z):
 \end{align}
-正規順序はOPEから特異項を引くことにより定義される。したがって、次のようにエネルギー運動量テンソルの真空期待値を書く。
+正規順序は、局所的なOPEの特異項を引くことにより定義される。平面上の2点関数\eqref{fermion 2point}式から、特異項は$\ev{\psi(z)\partial_\epsilon\psi(z+\epsilon)}_{\text{sing}}=\partial_\epsilon\frac{-1}{\epsilon}=\frac{1}{\epsilon^2}$である。したがって、エネルギー運動量テンソルの真空期待値は次のように書ける。
 \begin{align}
-    \ev{T_{\text{plane}}(z)}=\frac{1}{2}\lim_{\epsilon \to 0}\qty[\ev{\psi_{\text{plane}}(z+\epsilon)\partial_z \psi_{\text{plane}}(z)} +\frac{1}{\epsilon^2}]
+    \ev{T_{\text{plane}}(z)}=-\frac{1}{2}\lim_{\epsilon \to 0}\qty[\ev{\psi_{\text{plane}}(z)\partial_\epsilon \psi_{\text{plane}}(z+\epsilon)} -\frac{1}{\epsilon^2}]
 \end{align}
-NS境界条件の場合、\eqref{NS boundary}式を用いると次のようになる。
+NS境界条件の場合、\eqref{NS boundary}式より$\ev{\psi(z)\psi(z+\epsilon)}=-\frac{1}{\epsilon}$なので次のようになる。
 \begin{align}
-    \ev{T_{\text{plane}}(z)}=& \frac{1}{2}\lim_{\epsilon \to 0}\qty[\partial_w \qty[\frac{1}{(z+\epsilon)-w}]_{w=z}
-     +\frac{1}{\epsilon^2}]\\
-    =&0
+    \ev{T_{\text{plane}}(z)}=& -\frac{1}{2}\lim_{\epsilon \to 0}\qty[\partial_\epsilon\qty(-\frac{1}{\epsilon})
+     -\frac{1}{\epsilon^2}]
+    =0
 \end{align}
 
-R境界条件の場合、\eqref{R 2point}式を用いると次のようになる。
+R境界条件の場合、\eqref{R 2point}式を用いる。$u=\epsilon/z$とおくと
+\begin{align*}
+    \sqrt{1+u}+\frac{1}{\sqrt{1+u}}=\qty(1+\frac{u}{2}-\frac{u^2}{8})+\qty(1-\frac{u}{2}+\frac{3u^2}{8})+O(u^3)=2+\frac{u^2}{4}+O(u^3)
+\end{align*}
+なので
 \begin{align}
-    \ev{T_{\text{plane}}(z)}=& \frac{1}{2}\lim_{\epsilon \to 0}\qty[\partial_\epsilon \frac{1}{2}\frac{\sqrt{(z+\epsilon)/z}+\sqrt{z/(z+\epsilon)}}{(z+\epsilon)-z} +\frac{1}{\epsilon^2}]\\
-    =& \frac{1}{2}\lim_{\epsilon \to 0}\qty[\partial_\epsilon\qty(\frac{1}{2}\cdot\frac{1-\frac{1}{2}\frac{\epsilon}{z}+\frac{3}{8}\qty(\frac{\epsilon}{z})^2+1+\frac{1}{2}\frac{\epsilon}{z}-\frac{1}{8}\qty(\frac{\epsilon}{z})^2 }{\epsilon} )+\frac{1}{\epsilon^2}]  \\
-    =& \frac{1}{2}\lim_{\epsilon \to 0}\qty[\partial_\epsilon\qty(\frac{1}{\epsilon}+  \frac{1}{8 z^2}\epsilon) +\frac{1}{\epsilon^2}]\\
-    =& \frac{1}{16 z^2}\label{R T vacuum}
+    \ev{\psi(z)\psi(z+\epsilon)}=\frac{1}{2}\frac{\sqrt{z/(z+\epsilon)}+\sqrt{(z+\epsilon)/z}}{z-(z+\epsilon)}=-\frac{1}{\epsilon}-\frac{\epsilon}{8z^2}+O(\epsilon^2)
+\end{align}
+となる。よって
+\begin{align}
+    \ev{T_{\text{plane}}(z)}=& -\frac{1}{2}\lim_{\epsilon \to 0}\qty[\partial_\epsilon\qty(-\frac{1}{\epsilon}-  \frac{\epsilon}{8 z^2}) -\frac{1}{\epsilon^2}]
+    = \frac{1}{16 z^2}\label{R T vacuum}
 \end{align}
 境界条件によって、エネルギー運動量テンソルの真空期待値が異なることが分かる。
-境界条件がエネルギー運動量テンソルの真空期待値に影響を与えているのである。\\
+R境界条件では、平面上でも原点(分岐点)に演算子が挿入されているのと同じ状況になっており、そのために$\ev{T}\neq0$となるのである。\\
 
 平面上のエネルギー運動量テンソルをモード展開する。$\psi$のモード展開を代入することにより、次のように計算することが出来る。
 \begin{align}
     T_{\text{plane}}(z)=& -\frac{1}{2}:\psi_{\text{plane}}(z)\partial_z \psi_{\text{plane}}(z):\\
     =& -\frac{1}{2}\sum_{k\in \mathbb{Z}+\nu}\sum_{k'\in \mathbb{Z}+\nu} :b_k b_{k'}: \qty(-k'-\frac{1}{2}) z^{-k-k'-2}
 \end{align}
-$k+k'=n$と変数を取り直すことに、次のようになる。
+$k+k'=n$と変数を取り直すと、次のようになる。
 \begin{align}
-   T_{\text{plane}}(z)=\frac{1}{2}\sum_{k\in \mathbb{Z}+\nu, n\in\mathbb{Z}}\qty(k+\frac{1}{2})z^{-n-2}:b_{n-k}b_k:
+   T_{\text{plane}}(z)=\frac{1}{2}\sum_{n\in\mathbb{Z}}\sum_{k\in \mathbb{Z}+\nu}\qty(k+\frac{1}{2})z^{-n-2}:b_{n-k}b_k:
 \end{align}
-\eqref{Ln definition}式により、ビラソロ代数の表式を求める。
+\eqref{Ln definition}式により、ビラソロ代数の生成子の表式を求める。
 \begin{align}
     L_n=& \oint \frac{dz}{2\pi i} z^{n+1} T_{\text{plane}}(z)\\
     =& \frac{1}{2}\sum_{k\in \mathbb{Z}+\nu}\qty(k+\frac{1}{2}):b_{n-k}b_k:
 \end{align}
-ハミルトニアンや回転演算子に対応する$L_0$はそれぞれの境界条件に対して次のようになる。
+$L_0$は$k>0$の項と$k<0$の項をまとめると($k<0$の項は$:b_{-k}b_k:=-b_kb_{-k}$と並べ替えて$k\to-k$とする)、それぞれの境界条件に対して次のようになる。
 \begin{align}
     L_0=& \sum_{k>0} k b_{-k}b_k \ \ \ \qty(\text{NS}:k\in \mathbb{Z}+\frac{1}{2})\\
     L_0=& \sum_{k>0} k b_{-k}b_k +\frac{1}{16} \ \ \ \qty(\text{R}:k\in \mathbb{Z})
 \end{align}
-ここでR境界条件の場合、$k=0$のモードが存在するため、真空エネルギーにずれが生じる。これを、\eqref{R T vacuum}式と比較し$L_0$の真空期待値を計算すると、次のようになる。
+ここでR境界条件の場合、OPEの特異項を引くことで定義した正規順序は、モードを並べ替えるだけの正規順序とは定数だけずれ、真空エネルギーにずれが生じる。その値は\eqref{R T vacuum}式から$L_0$の真空期待値を計算することで次のように求まる。
 \begin{align}
-    \ev{L_0}_{\text{R}}=& \oint \frac{dz}{2\pi i} z^{1}\ev{T_{\text{plane}}(z)}\\
-    =& \oint \frac{dz}{2\pi i} z^{1}\frac{1}{16 z^2}\\
-    =& \frac{1}{16}
+    \ev{L_0}_{\text{R}}=& \oint \frac{dz}{2\pi i} z\ev{T_{\text{plane}}(z)}
+    = \oint \frac{dz}{2\pi i} \frac{1}{16 z}
+    = \frac{1}{16}
 \end{align}
-したがって、R境界条件の場合、$L_0$において$\frac{1}{16}$のずれが生じる。
-
+したがって、R境界条件の場合、$L_0$において$\frac{1}{16}$のずれが生じる。これはR基底状態が共形次元$h=\frac{1}{16}$のプライマリ状態(スピン場$\sigma$に対応する状態)であることを意味している。
+\blankline
 続いて、円筒上でのエネルギー運動量テンソルの真空期待値を計算する。
-円筒上のエネルギー運動量テンソルは\eqref{energy momentum trans}式に従って次のように平面上のエネルギー運動量テンソルと関係している。
+円筒上のエネルギー運動量テンソルは\eqref{energy momentum trans}式に従って、自由ボソンの場合と同様に($w=\frac{l}{2\pi}\ln z$、$S(w,z)=\frac{1}{2z^2}$)平面上のエネルギー運動量テンソルと次のように関係している。
 \begin{align}
-    T_{\text{cyl}}(w)=&\qty(\frac{dw}{dz})^{-2}\qty[T_{\text{plane}}(z) - \frac{c}{12} \{z,w\}]
-\end{align}
-ここで$\{z,w\}$はシュワルツ微分であり、$c$は中心電荷である。
-シュワルツ微分は次のように定義される。今回の場合、$z=e^{\frac{2\pi}{l}w}$である。
-\begin{align}
-    \{z,w\}=& \frac{d^3 z/dw^3}{dz/dw} - \frac{3}{2}\qty(\frac{d^2 z/dw^2}{dz/dw})^2=(\frac{2\pi}{l})^2-\frac{3}{2}\qty(\frac{2\pi}{l})^2
-\end{align}
-
-したがって、円筒上のエネルギー運動量テンソルは次のようになる。
-\begin{align}
-    T_{\text{cyl}}(w)=&\qty(\frac{2\pi}{l}z)^2 \qty(T_{\text{plane}}(z)-\frac{c}{24z^2})
+    T_{\text{cyl}}(w)=&\qty(\frac{dw}{dz})^{-2}\qty[T_{\text{plane}}(z) - \frac{c}{12} S(w,z)]
+    =\qty(\frac{2\pi}{l}z)^2 \qty(T_{\text{plane}}(z)-\frac{c}{24z^2})
 \end{align}
 フェルミオン場の場合、中心電荷は$c=\frac{1}{2}$であるため、円筒上のエネルギー運動量テンソルの真空期待値は次のようになる。
 \begin{align}
@@ -2509,7 +2631,212 @@ $k+k'=n$と変数を取り直すことに、次のようになる。
 境界条件に対して場合分けをすると、次のようになる。
 \begin{align}
     \ev{T_{\text{cyl}}(w)}_{\text{NS}}=& -\frac{1}{48}\qty(\frac{2\pi}{l})^2\\
-    \ev{T_{\text{cyl}}(w)}_{\text{R}}=& \frac{1}{24}\qty(\frac{2\pi}{l})^2
+    \ev{T_{\text{cyl}}(w)}_{\text{R}}=& \qty(\frac{1}{16}-\frac{1}{48})\qty(\frac{2\pi}{l})^2=\frac{1}{24}\qty(\frac{2\pi}{l})^2
 \end{align}
+対応して、円筒上の真空エネルギー$E_0=\frac{2\pi}{l}\qty(h+\bar h-\frac{c}{12})$は、正則・反正則部分とも同じ境界条件をとるとすると、NSでは$-\frac{2\pi}{l}\cdot\frac{1}{24}$、Rでは$\frac{2\pi}{l}\qty(\frac18-\frac{1}{24})=\frac{2\pi}{l}\cdot\frac{1}{12}$となる。
 以上から、自由フェルミオン場の場合は、境界条件によって真空エネルギーが異なることが分かる。
+\section{共形場理論の弦理論に対するアプローチ-Polchinski(追記)}
+\subsection{2次元面におけるmassless scalar field}
+2次元の世界面上に$D$個のスカラー場$X^\mu(\sigma^1,\sigma^2)$を考える。
+この時世界面のactionは次のように書ける。
+\begin{align}
+    S = \frac{1}{4\pi\alpha'} \int d^2\sigma \,\qty( \partial_1 X^\mu \partial_1 X_\mu+\partial_2 X^\mu \partial_2 X_\mu)\label{free boson action sigma}
+\end{align}
+このactionでは世界面の計量を平坦なユークリッド計量$\delta_{ab}$にとっている(そのため世界面の添字$a=1,2$は上下を区別しない)。
+ユークリッド計量での振幅とミンコフスキー計量の振幅は、解析接続によって互いに移り合う。具体的には$\sigma^2=i\sigma^0$と置き換えることで、ユークリッド計量からミンコフスキー計量の表式が得られる。
+なお注意として、target spaceの計量は通常のミンコフスキー計量$\eta_{\mu\nu}$を用いている($X_\mu=\eta_{\mu\nu}X^\nu$)。
+\blankline
+第1章ではこのactionに対して光円錐座標をとり、光円錐ゲージを課すことで量子化を行い、質量スペクトラムを求めた。
+ここでは別のアプローチ(共形場理論)でスペクトラムを考える。
+その際には経路積分による定式化を用いるのが効果的であるので、まずその準備として、経路積分から演算子に対する等式(演算子方程式やOPE)を導出する。
+\blankline
+複素座標を用いると便利であるので、次を導入する。
+\begin{align}
+    z = \sigma^1 + i \sigma^2, \quad \bar{z} = \sigma^1 - i \sigma^2
+\end{align}
+複素座標による微分を、
+\begin{align}
+    \partial_z z=1, \quad \partial_z \bar{z}=0, \quad \partial_{\bar{z}} \bar{z}=1, \quad \partial_{\bar{z}} z=0
+\end{align}
+を満たすように、次のように定義する。
+\begin{align}
+    \partial \equiv \partial_z = \frac{1}{2}(\partial_1 - i \partial_2), \quad \bar\partial \equiv \partial_{\bar{z}} = \frac{1}{2}(\partial_1 + i \partial_2)
+\end{align}
+\begin{note}
+    例えば$\partial_z z = \frac{1}{2}(\partial_1 - i\partial_2)(\sigma^1+i\sigma^2)=\frac{1}{2}(1+1)=1$、$\partial_z\bar z=\frac{1}{2}(\partial_1 - i\partial_2)(\sigma^1-i\sigma^2)=\frac{1}{2}(1-1)=0$である。
+    また、$\partial\bar\partial=\frac{1}{4}(\partial_1^2+\partial_2^2)$であり、$\partial\bar\partial$は2次元ラプラシアンの$\frac14$倍になっている。
+\end{note}
+ベクトルに対しても同様に定義する。
+\begin{align}
+    v^z=v^1+i v^2, \quad v^{\bar{z}}=v^1-i v^2,
+    \quad v_z = \frac{1}{2}(v^1 - i v^2), \quad v_{\bar{z}} = \frac{1}{2}(v^1 + i v^2)
+\end{align}
+上付きの成分は座標$z,\bar z$と同じ変換をするように定めたものであり、下付きの成分は次の複素座標での計量を用いて添字を下げたものである。
+\begin{align}
+    g_{z\bar{z}} = g_{\bar{z}z} = \frac{1}{2}, \quad g_{zz} = g_{\bar{z}\bar{z}} = 0,\quad g^{z\bar{z}} = g^{\bar{z}z} = 2, \quad g^{zz} = g^{\bar{z}\bar{z}} = 0
+\end{align}
+\begin{note}
+    計量は線素から読み取れる。$dz\,d\bar z=(d\sigma^1)^2+(d\sigma^2)^2$なので、$ds^2=g_{z\bar z}dz\,d\bar z+g_{\bar z z}d\bar z\,dz=dz\,d\bar z$より$g_{z\bar z}=g_{\bar z z}=\frac12$である。
+    これを用いると例えば$v_z=g_{z\bar z}v^{\bar z}=\frac{1}{2}(v^1-iv^2)$となり、上の定義と一致する。
+    また、内積は$v^aw_a=v^zw_z+v^{\bar z}w_{\bar z}=\frac12(v^zw^{\bar z}+v^{\bar z}w^z)=v^1w^1+v^2w^2$となって、元の内積を再現する。
+\end{note}
+さらに、積分測度とデルタ関数を次のように定義する。
+\begin{align}
+    d^2z \equiv 2\, d\sigma^1 d\sigma^2, \quad \delta^2(z,\bar z)\equiv\frac{1}{2}\delta(\sigma^1)\delta(\sigma^2)
+\end{align}
+因子2は$d\bar z\wedge dz=2i\,d\sigma^1\wedge d\sigma^2$の係数の大きさからきている。
+このように定義しておくと$\int d^2z\,\delta^2(z,\bar z)=1$が成り立つ。
+\blankline
+複素座標を用いることにより、actionの表式は次のようになる。
+\begin{align}
+    S = \frac{1}{2\pi\alpha'} \int d^2 z \, \partial X^\mu \bar{\partial} X_\mu\label{free boson action z}
+\end{align}
+\begin{note}
+    上の表式の確認を行う。$d^2z=2d^2\sigma$と$\partial,\bar\partial$の定義を代入すると、
+    \begin{align}
+         \rhsm=& \frac{1}{2\pi\alpha'}\cdot 2\cdot\frac{1}{4} \int d^2 \sigma \,   (\partial_1 - i \partial_2) X^\mu (\partial_1 + i \partial_2) X_\mu\\
+         =& \frac{1}{4\pi\alpha'} \int d^2 \sigma \,\qty[\partial_1 X^\mu\partial_1 X_\mu + \partial_2 X^\mu\partial_2 X_\mu + i\qty(\partial_1 X^\mu\partial_2 X_\mu-\partial_2 X^\mu\partial_1 X_\mu)]\\
+         =&\frac{1}{4\pi\alpha'} \int d^2\sigma \, \partial_a X^\mu \partial_a X_\mu
+    \end{align}
+    となる。最後の等式では、$\partial_1 X^\mu\partial_2 X_\mu=\partial_2 X^\mu\partial_1 X_\mu$($\mu$について和をとっているので対称)であることから虚部が打ち消すことを用いた。
+\end{note}
+古典的な弦の運動方程式は、actionを$X^\mu$で変分することで得られる。
+\begin{align}
+  \partial \bar{\partial} X^\mu(z,\bar{z}) = 0
+\end{align}
+\begin{note}
+    変分を行い、部分積分をする(表面項は落とす)と
+    \begin{align}
+        \delta S =& \frac{1}{2\pi\alpha'} \int d^2 z \, \qty(\partial\delta X^\mu \bar{\partial} X_\mu + \partial X^\mu \bar{\partial}\delta X_\mu)
+        = -\frac{1}{\pi\alpha'} \int d^2 z \, \delta X^\mu \partial \bar{\partial} X_\mu
+    \end{align}
+    となるので、変分原理より
+    \begin{align}
+        \partial \bar{\partial} X^\mu = 0
+    \end{align}
+    となる。これは$\partial\bar\partial=\frac14(\partial_1^2+\partial_2^2)$より、2次元のラプラス方程式(ミンコフスキー化すれば波動方程式)である。
+    後で使うために、汎関数微分の形でも書いておく。
+    \begin{align}
+        \frac{\delta S}{\delta X_\mu(z,\bar z)}=-\frac{1}{\pi\alpha'}\partial\bar\partial X^\mu(z,\bar z)\label{dS dX}
+    \end{align}
+    ここで汎関数微分は$\frac{\delta X^\nu(z',\bar z')}{\delta X_\mu(z,\bar z)}=\eta^{\mu\nu}\delta^2(z-z',\bar z-\bar z')$となるように($d^2z$に対して)規格化している。
+\end{note}
+$\bar z$は$z$の複素共役であるので、$X^\mu(z,\bar{z})$と書くのはいささか冗長である。
+しかし、$X^\mu$は$z$の正則関数ではない($z$と$\bar z$の両方に依存する)ことを強調するために、このように書く。
+一方、運動方程式を次のようにみると、
+\begin{align}
+    \bar{\partial} (\partial X^\mu) = 0
+\end{align}
+$\partial X^\mu$は正則(holomorphic)であることがわかる。
+同様に、$\partial(\bar\partial X^\mu)=0$より$\bar\partial X^\mu$は反正則(antiholomorphic)である。
+よって、$\partial X^\mu(z)$、$\bar\partial X^\mu(\bar z)$という表式を用いる。
+\blankline
+Minkowski空間への解析接続$\sigma^2 = i \sigma^0$を行うと、$z=\sigma^1-\sigma^0$、$\bar z=\sigma^1+\sigma^0$となるので、
+正則な場は$\sigma^0-\sigma^1$のみの関数、反正則な場は$\sigma^0+\sigma^1$のみの関数となる。
+これを弦の振動の伝播の向きと対応づけて、正則な部分を左向き移動モード(left-movers)、反正則な部分を右向き移動モード(right-movers)と呼ぶ。
+\begin{note}
+    $f(\sigma^0-\sigma^1)$は物理的には$\sigma^1$の正の向きに進む波であるので、「左向き」という呼び方は$\sigma^1$軸の向きの取り方に依存する単なる呼び名(Polchinskiの慣習)である。
+    重要なのは、正則・反正則の2つの部分が互いに逆向きに伝播する独立な自由度だということである。
+\end{note}
+期待値は経路積分を使って次のように定義する。
+\begin{align}
+    \langle \mathscr{F}[X] \rangle = \int [dX] \exp(-S)\mathscr{F}[X]
+\end{align}
+ここで$\mathscr{F}[X]$は$X$の局所演算子の積のような任意の汎関数である。
+$X^0$についての経路積分は、$X^0$の運動項の符号がミンコフスキー計量$\eta_{00}=-1$のために逆になり、符号が逆のガウス積分(wrong-sign Gaussian)となって収束しない。
+そのため、解析接続$X^0 \to -iX^D$によって定義されるものと理解すべきである。
+ここではこの点に深入りしない(Polchinskiの次章でさらに詳しく議論される)。
+なお、$\langle \mathscr{F}[X] \rangle$を$\langle 1 \rangle$で割る形での規格化は行わない。
+\blankline
+通常の積分において全微分の積分が0になる(端で被積分関数が十分速く減衰する)のと同様に、経路積分でも汎関数微分の積分は0になる。
+これを$\mathscr F=1$に対して用い、\eqref{dS dX}式を使うと次が成り立つ。
+\begin{align}
+    0=&\int [dX] \frac{\delta}{\delta X_\mu(z,\bar{z})}  \exp(-S) \\
+    =&-\int [dX] \exp(-S) \frac{\delta S}{\delta X_\mu(z,\bar{z})} \\
+    =&\frac{1}{\pi\alpha'}\left\langle \partial\bar\partial X^\mu(z,\bar z) \right\rangle
+\end{align}
+すなわち、運動方程式は期待値として成り立つ。
+これに追加して、$z$とは異なる点に場を挿入することを考える。$\mathscr F[X]$が$z$から離れた点の場のみからなるとすると、$\frac{\delta\mathscr F}{\delta X_\mu(z,\bar z)}=0$なので、同様にして
+\begin{align}
+    0=\int [dX] \frac{\delta}{\delta X_\mu(z,\bar{z})}\qty[  \exp(-S) \mathscr{F}[X]]=\frac{1}{\pi\alpha'}\expval{\partial\bar{\partial}X^\mu(z,\bar{z}) \mathscr{F}[X]}
+\end{align}
+が成り立つ。
+任意の(ただし$z$に挿入を持たない)$\mathscr F$に対して成り立つので、これは$\partial\bar{\partial}X^\mu(z,\bar{z})=0$が演算子方程式として成り立つことを意味している。
+一般に、他の場の挿入(相関関数の中)があっても成り立つ等式は、演算子方程式(operator equation)であるという。
+\blankline
+同一の点に挿入があるとこのようにならないのだが、それはそれで面白い結果が得られるので、議論してみよう。
+例えば、$\mathscr{F}[X] = X^\nu(z',\bar{z}')$とすると
+\begin{lalign}
+    0=&\int [dX] \frac{\delta}{\delta X_\mu(z,\bar{z})} \left( \exp(-S) X^\nu(z',\bar{z}') \right) \\
+    =&\int [dX] \exp(-S) \frac{\delta X^\nu(z',\bar{z}')}{\delta X_\mu(z,\bar{z})} - \int [dX] \exp(-S) X^\nu(z',\bar{z}') \frac{\delta S}{\delta X_\mu(z,\bar{z})} \\
+    =&\eta^{\mu\nu} \expval{\delta^2(z-z',\bar z-\bar z')} + \frac{1}{\pi\alpha'} \expval{\partial\bar{\partial} X^\mu(z,\bar{z}) X^\nu(z',\bar{z}')}
+\end{lalign}
+ここで$\delta^2$はc数であるので、$\expval{\delta^2(z-z',\bar z-\bar z')}=\delta^2(z-z',\bar z-\bar z')\expval{1}$である。
+よって、次の関係が得られる。
+\begin{align}
+    \expval{\partial\bar{\partial} X^\mu(z,\bar{z}) X^\nu(z',\bar{z}')} = -\pi\alpha' \eta^{\mu\nu} \expval{\delta^2(z-z',\bar z-\bar z')}\label{2point com}
+\end{align}
+$z,z'$以外の点に演算子$\mathscr F$を追加で挿入しても、同じ議論で$\expval{\partial\bar{\partial} X^\mu(z,\bar{z}) X^\nu(z',\bar{z}')\mathscr F} = -\pi\alpha' \eta^{\mu\nu}\delta^2(z-z',\bar z-\bar z') \expval{\mathscr F}$が成り立つ。
+したがって、これは演算子方程式として次のように書ける。
+\begin{align}
+    \partial\bar{\partial} X^\mu(z,\bar{z})X^\nu(z',\bar{z}') = -\pi\alpha' \eta^{\mu\nu} \delta^2(z-z',\bar z-\bar z') \label{2point op eq}
+\end{align}
+右辺は$z\neq z'$では0であり、これは$z\neq z'$では運動方程式$\partial\bar\partial X^\mu=0$が成り立つことと整合している。$z=z'$でのみ「接触項(contact term)」が現れる。
+\begin{note}
+    ヒルベルト空間による定式化(正準量子化)では、経路積分で表される演算子の積は時間順序積に対応する。
+    例えば$\mathrm{T}[X(\tau)X(\tau')]=\theta(\tau-\tau')X(\tau)X(\tau')+\theta(\tau'-\tau)X(\tau')X(\tau)$に時間微分を2回作用させると、階段関数の微分$\partial_\tau\theta(\tau-\tau')=\delta(\tau-\tau')$から同時刻交換子$[\dot X(\tau),X(\tau)]$に比例するデルタ関数項が現れる。
+    \eqref{2point op eq}式右辺のデルタ関数は、この正準交換関係の経路積分版であると理解できる。
+\end{note}
+\blankline
+自由場の理論において、正規順序積を定義すると便利である。正規順序積は$:\ :$を使って以下のように定義される。
+\begin{align}
+    :X^\mu(z,\bar{z}):=&X^\mu(z,\bar z)\\
+    :X^\mu(z_1,\bar{z}_1) X^\nu(z_2,\bar{z}_2): =& X^\mu(z_1,\bar{z}_1) X^\nu(z_2,\bar{z}_2) + \frac{\alpha'}{2}\eta^{\mu\nu}\ln|z_{12}|^2 \label{normal order XX}
+\end{align}
+ここで$z_{ij} = z_i - z_j$と定義している。
+2項目は(後で見るように)2点関数$\expval{X^\mu(z_1,\bar z_1)X^\nu(z_2,\bar z_2)}\sim-\frac{\alpha'}{2}\eta^{\mu\nu}\ln|z_{12}|^2$を差し引くものであり、$z_1\to z_2$での特異性を取り除く役割を持つ。
+また、この定義は生成消滅演算子を用いた正規順序積(消滅演算子を右に置く)の定義と関わりがあることを後に確認する。
+\blankline
+この正規順序積は、素朴な運動方程式を(デルタ関数なしで)満たす。
+\begin{align}
+    \partial_1\bar{\partial}_1 :X^\mu(z_1,\bar{z}_1) X^\nu(z_2,\bar{z}_2): = 0\label{normal order eom}
+\end{align}
+ここで$\partial_1\equiv\partial_{z_1}$、$\bar\partial_1\equiv\partial_{\bar z_1}$である。
+実際、\eqref{2point op eq}式と次の注で示す$\partial\bar\partial\ln|z|^2=2\pi\delta^2(z,\bar z)$を用いると、
+\begin{align}
+    \partial_1\bar{\partial}_1 :X^\mu(z_1,\bar{z}_1) X^\nu(z_2,\bar{z}_2):
+    =& -\pi\alpha' \eta^{\mu\nu} \delta^2(z_{12},\bar z_{12}) + \frac{\alpha'}{2}\eta^{\mu\nu}\cdot 2\pi\delta^2(z_{12},\bar z_{12})=0
+\end{align}
+となり、デルタ関数の項がちょうど打ち消し合う。
+\begin{note}
+    $\partial\bar\partial\ln|z|^2=2\pi\delta^2(z,\bar z)$を確認しよう。
+    $z\neq0$では$\ln|z|^2=\ln z+\ln\bar z$は正則関数と反正則関数の和なので、$\partial\bar\partial\ln|z|^2=0$である。
+    一方、$\bar\partial\ln|z|^2=\frac{1}{\bar z}$(これは原点で積分可能)なので、
+    \begin{align}
+        \partial\bar{\partial}\ln |z|^2= \partial\left(\frac{1}{\bar{z}}\right)
+    \end{align}
+    であり、原点にのみ台を持つ。その係数を求めるために、原点を含む領域$\Omega$で積分する。
+    ここで$\ln z$と$\ln\bar z$に分けて$\partial\qty(\frac1{\bar z})+\bar\partial\qty(\frac1z)$とすると、デルタ関数を二重に数えてしまう($\ln z$は原点周りで分岐を持つため、分割は原点で正当化されない)ことに注意する。
+    \blankline
+    積分には複素版のグリーンの定理を用いる。
+    \begin{align}
+        \int_\Omega d^2 z\,(\partial_z v^z+\partial_{\bar z} v^{\bar{z}})  = i \oint_{\partial\Omega} (v^z d\bar{z} - v^{\bar{z}} dz)\label{complex Green}
+    \end{align}
+    ここで境界$\partial\Omega$は反時計回りにとる。これは通常のガウスの定理(2次元の発散定理)を書き換えたものである。実際、
+    \begin{align}
+        \partial_z v^z+\partial_{\bar z} v^{\bar{z}}=\frac12(\partial_1-i\partial_2)(v^1+iv^2)+\frac12(\partial_1+i\partial_2)(v^1-iv^2)=\partial_1v^1+\partial_2v^2
+    \end{align}
+    より左辺は$2\int_\Omega d^2\sigma\,\partial_a v^a=2\oint_{\partial\Omega}(v^1d\sigma^2-v^2d\sigma^1)$であり、右辺は
+    \begin{align}
+        i\qty[(v^1+iv^2)(d\sigma^1-id\sigma^2)-(v^1-iv^2)(d\sigma^1+id\sigma^2)]=2(v^1d\sigma^2-v^2d\sigma^1)
+    \end{align}
+    となって一致する。
+    \blankline
+    $v^z = 1/\bar{z}$, $v^{\bar{z}} = 0$とし、$\Omega$を原点中心の半径$r$の円板とする。境界上で$\bar z=re^{-i\theta}$、$d\bar z=-i\bar z\,d\theta$なので、
+    \begin{align}
+        \int_\Omega d^2 z\,\partial \left(\frac{1}{\bar{z}}\right)  = i \oint_{\partial\Omega} \frac{d\bar{z}}{\bar{z}} = i\int_0^{2\pi}(-i)d\theta= 2\pi
+    \end{align}
+    となる。$\int d^2z\,\delta^2(z,\bar z)=1$と比べて、$\partial\bar{\partial}\ln |z|^2 = 2\pi \delta^2(z,\bar z)$が確認できる。
+\end{note}
+\subsection{OPE}
 \end{document}
