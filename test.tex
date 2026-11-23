@@ -28,6 +28,7 @@
 \newcommand{\blankline}{\par\vspace{\baselineskip}} % 1行分の空白を入れて段落を分ける
 \newcommand{\lhsm}{( \mathrm{LHS})}
 \newcommand{\rhsm}{( \mathrm{RHS})}
+\newcommand{\no}[1]{{:}#1{:}}
 \newenvironment{note}{
     \vspace{1ex} % 上部の余白（お好みで調整）
     \par\footnotesize\noindent\textbf{【注】}
@@ -2635,6 +2636,7 @@ $L_0$は$k>0$の項と$k<0$の項をまとめると($k<0$の項は$:b_{-k}b_k:=-
 \end{align}
 対応して、円筒上の真空エネルギー$E_0=\frac{2\pi}{l}\qty(h+\bar h-\frac{c}{12})$は、正則・反正則部分とも同じ境界条件をとるとすると、NSでは$-\frac{2\pi}{l}\cdot\frac{1}{24}$、Rでは$\frac{2\pi}{l}\qty(\frac18-\frac{1}{24})=\frac{2\pi}{l}\cdot\frac{1}{12}$となる。
 以上から、自由フェルミオン場の場合は、境界条件によって真空エネルギーが異なることが分かる。
+\section{江口菅原共形場理論からの追記}
 \section{共形場理論の弦理論に対するアプローチ-Polchinski(追記)}
 \subsection{2次元面におけるmassless scalar field}
 2次元の世界面上に$D$個のスカラー場$X^\mu(\sigma^1,\sigma^2)$を考える。
@@ -2684,7 +2686,29 @@ $L_0$は$k>0$の項と$k<0$の項をまとめると($k<0$の項は$:b_{-k}b_k:=-
 \begin{align}
     d^2z \equiv 2\, d\sigma^1 d\sigma^2, \quad \delta^2(z,\bar z)\equiv\frac{1}{2}\delta(\sigma^1)\delta(\sigma^2)
 \end{align}
-因子2は$d\bar z\wedge dz=2i\,d\sigma^1\wedge d\sigma^2$の係数の大きさからきている。
+\begin{note}
+    $d^2z$に$i$が入らないことについて補足する。微分形式として計算すると
+    \begin{align}
+        d\bar z\wedge dz=(d\sigma^1-id\sigma^2)\wedge(d\sigma^1+id\sigma^2)=i\,d\sigma^1\wedge d\sigma^2-i\,d\sigma^2\wedge d\sigma^1=2i\,d\sigma^1\wedge d\sigma^2
+    \end{align}
+    となり、確かに$i$が現れる($dz\wedge d\bar z=-2i\,d\sigma^1\wedge d\sigma^2$)。
+    しかし$d^2z$は微分形式$d\bar z\wedge dz$そのものではなく、面積を測る\textbf{実の正の測度}として定義したものである。
+    すなわち
+    \begin{align}
+        d^2z\equiv\frac{1}{i}\,d\bar z\wedge dz = i\,dz\wedge d\bar z = 2\,d\sigma^1 d\sigma^2
+    \end{align}
+    のように、$i$を割って実にしたもの(微分形式の係数の大きさ)を$d^2z$と書いている。
+    これは、作用$S$や確率振幅の重み$e^{-S}$が実であるべきことからも自然な定義である。
+    実際、ヤコビアンで考えても$\left|\det\frac{\partial(z,\bar z)}{\partial(\sigma^1,\sigma^2)}\right|=\left|\det\mqty(1&i\\1&-i)\right|=|-2i|=2$であり、測度として現れるのは絶対値の$2$である。
+    $i$は、後に出てくる複素版グリーンの定理\eqref{complex Green}の右辺のように、向きを持つ線積分$dz,d\bar z$と面積分$d^2z$を結びつける際に現れる。
+    \blankline
+    結局、$d^2z=2\,d\sigma^1d\sigma^2$は\textbf{記号$d^2z$の定義(規約)}であると思ってよい。
+    $d^2z$という記号自体は「$z$平面上の面積要素」という意味しか持たず、$d\sigma^1d\sigma^2$との比例係数をいくつにとるかは自由である。
+    実の正の測度であることは必須だが、係数$2$は選択であり、文献によっては$d^2z=d\sigma^1d\sigma^2$とする流儀もある(その場合は作用の係数やデルタ関数の規格化がそれに合わせて変わる)。
+    Polchinskiは係数$2$を選び、それに合わせて$\delta^2(z,\bar z)=\frac12\delta(\sigma^1)\delta(\sigma^2)$と定義して$\int d^2z\,\delta^2(z,\bar z)=1$となるようにしている。
+    重要なのは、$d^2z$と$\delta^2(z,\bar z)$の定義を一組として一貫して使うことであり、物理的な結果(例えば\eqref{free boson action sigma}式の作用そのもの)は規約によらない。
+    係数$2$を選ぶ利点は、ヤコビアンの絶対値と一致し、$\int d^2z\,(\cdots)$を「$dz\,d\bar z$で積分する」という感覚で扱えることである。
+\end{note}
 このように定義しておくと$\int d^2z\,\delta^2(z,\bar z)=1$が成り立つ。
 \blankline
 複素座標を用いることにより、actionの表式は次のようになる。
@@ -2751,8 +2775,8 @@ $X^0$についての経路積分は、$X^0$の運動項の符号がミンコフ�
 通常の積分において全微分の積分が0になる(端で被積分関数が十分速く減衰する)のと同様に、経路積分でも汎関数微分の積分は0になる。
 これを$\mathscr F=1$に対して用い、\eqref{dS dX}式を使うと次が成り立つ。
 \begin{align}
-    0=&\int [dX] \frac{\delta}{\delta X_\mu(z,\bar{z})}  \exp(-S) \\
-    =&-\int [dX] \exp(-S) \frac{\delta S}{\delta X_\mu(z,\bar{z})} \\
+    0=&\int [dX] \frac{\delta}{\delta X_\mu(z,\bar{z})}  \exp(-S) \notag\\
+    =&-\int [dX] \exp(-S) \frac{\delta S}{\delta X_\mu(z,\bar{z})} \notag\\
     =&\frac{1}{\pi\alpha'}\left\langle \partial\bar\partial X^\mu(z,\bar z) \right\rangle
 \end{align}
 すなわち、運動方程式は期待値として成り立つ。
@@ -2764,7 +2788,7 @@ $X^0$についての経路積分は、$X^0$の運動項の符号がミンコフ�
 任意の(ただし$z$に挿入を持たない)$\mathscr F$に対して成り立つので、これは$\partial\bar{\partial}X^\mu(z,\bar{z})=0$が演算子方程式として成り立つことを意味している。
 一般に、他の場の挿入(相関関数の中)があっても成り立つ等式は、演算子方程式(operator equation)であるという。
 \blankline
-同一の点に挿入があるとこのようにならないのだが、それはそれで面白い結果が得られるので、議論してみよう。
+同一の点に挿入がある場合は以上のようにはならないのだが、それはそれで面白い結果が得られるので、議論してみよう。
 例えば、$\mathscr{F}[X] = X^\nu(z',\bar{z}')$とすると
 \begin{lalign}
     0=&\int [dX] \frac{\delta}{\delta X_\mu(z,\bar{z})} \left( \exp(-S) X^\nu(z',\bar{z}') \right) \\
@@ -2788,13 +2812,17 @@ $z,z'$以外の点に演算子$\mathscr F$を追加で挿入しても、同じ�
     \eqref{2point op eq}式右辺のデルタ関数は、この正準交換関係の経路積分版であると理解できる。
 \end{note}
 \blankline
-自由場の理論において、正規順序積を定義すると便利である。正規順序積は$:\ :$を使って以下のように定義される。
+自由場の理論において、正規順序積を定義すると便利である。
+\begin{mydef}{正規順序積}{normal order 12}
+正規順序積は$:\ :$を使って以下のように定義される。
 \begin{align}
     :X^\mu(z,\bar{z}):=&X^\mu(z,\bar z)\\
     :X^\mu(z_1,\bar{z}_1) X^\nu(z_2,\bar{z}_2): =& X^\mu(z_1,\bar{z}_1) X^\nu(z_2,\bar{z}_2) + \frac{\alpha'}{2}\eta^{\mu\nu}\ln|z_{12}|^2 \label{normal order XX}
 \end{align}
 ここで$z_{ij} = z_i - z_j$と定義している。
+
 2項目は(後で見るように)2点関数$\expval{X^\mu(z_1,\bar z_1)X^\nu(z_2,\bar z_2)}\sim-\frac{\alpha'}{2}\eta^{\mu\nu}\ln|z_{12}|^2$を差し引くものであり、$z_1\to z_2$での特異性を取り除く役割を持つ。
+\end{mydef}
 また、この定義は生成消滅演算子を用いた正規順序積(消滅演算子を右に置く)の定義と関わりがあることを後に確認する。
 \blankline
 この正規順序積は、素朴な運動方程式を(デルタ関数なしで)満たす。
@@ -2838,5 +2866,483 @@ $z,z'$以外の点に演算子$\mathscr F$を追加で挿入しても、同じ�
     \end{align}
     となる。$\int d^2z\,\delta^2(z,\bar z)=1$と比べて、$\partial\bar{\partial}\ln |z|^2 = 2\pi \delta^2(z,\bar z)$が確認できる。
 \end{note}
-\subsection{OPE}
+\subsection{OPE-演算子積}
+弦理論で興味があるのは、局所演算子の経路積分表示による期待値である。
+\begin{align}
+    \expval{ \mathcal{A}_{i_1}(z_1,\bar{z}_1)\mathcal{A}_{i_2}(z_2,\bar{z}_2)\cdots}
+\end{align}
+ここで、$\mathcal{A}_i$は局所演算子の集合に属する演算子である。
+2つの演算子が近づいた時の振る舞いがどうなるのか重要である。
+この振る舞いを記述するのがOPE(Operator Product Expansion, 演算子積展開)である。
+2つの演算子が近づいた時の振る舞いを任意の局所演算子による基底
+で展開する。
+\begin{align}
+    \mathcal{A}_i(\sigma_1)\mathcal{A}_j(\sigma_2) \sim \sum_k C_{ij}^k(\sigma_1-\sigma_2) \mathcal{A}_k(\sigma_2)
+\end{align}
+並進対称性が成り立っているため、$\sigma_1-\sigma_2$のみに依存する。
+確認だがこれは演算子レベルの式である。つまり、他の点の演算子の
+挿入があったとしても成り立つということである。
+\begin{align}
+    \expval{\mathcal{A}_i(\sigma_1)\mathcal{A}_j(\sigma_2)\cdots} \sim \sum_k C_{ij}^k(\sigma_1-\sigma_2) \expval{\mathcal{A}_k(\sigma_2)\cdots}
+\end{align}
+この式を見ればわかるように係数$C_{ij}^k(\sigma_1-\sigma_2)$がこの展開を支配していることがわかる。また、この係数というのは普遍的なものである。その意味するところは周りにどんな演算子が挿入されていようとも、$C_{ij}^k(\sigma_1-\sigma_2)$自体は変わらず他の演算子の情報は$\expval{\mathcal{A}_k(\sigma_2)\cdots}$に含まれているということである。
+\blankline
+ある種のテイラー展開のアナロジーのように思えるが、係数$C_{ij}^k(\sigma_1-\sigma_2)$は特異な振る舞い、つまり特異点における挙動を含むことも許されていることには注意である。
+テイラー展開が計算の中で重要であるのと同じように、
+OPEは共形場理論の中で重要な役割を果たす。
+\blankline
+\eqref{normal order eom}式を見ると、演算子積は$(z_1,\bar{z_1})$の調和関数になっていることがわかる。
+調和関数は、局所的にholomorphic関数とantiholomorphic関数の和として表すことができる。
+\begin{note}
+    \textbf{調和関数の定義}\quad
+    領域$D\subset\mathbb{C}$上の($C^2$級の)関数$f(\sigma^1,\sigma^2)$がラプラス方程式
+    \begin{align}
+        (\partial_1^2+\partial_2^2)f=0
+    \end{align}
+    を満たすとき、$f$を$D$上の調和関数(harmonic function)という。
+    $\partial\bar\partial=\frac14(\partial_1^2+\partial_2^2)$であるから、これは$\partial\bar\partial f=0$と同値である。
+    ($f$は複素数値でもよい。実部・虚部がそれぞれ調和であればよい。)
+    \blankline
+    \textbf{主張}\quad
+    $D$が単連結(例えば円板)で$f$が$D$上の調和関数ならば、$D$上の正則関数$g(z)$と反正則関数$h(\bar z)$が存在して
+    \begin{align}
+        f(z,\bar z)=g(z)+h(\bar z)
+    \end{align}
+    と書ける。分け方は定数の付け替え$g\to g+c$、$h\to h-c$を除いて一意である。
+    \blankline
+    \textbf{証明}\quad
+    \begin{enumerate}
+        \item $\varphi\equiv\partial f$とおく。調和性より$\bar\partial\varphi=\bar\partial\partial f=0$なので、$\varphi$は$D$上の正則関数である。
+        \item $D$は単連結なので、コーシーの積分定理より$\int_{z_0}^z\varphi(w)\,dw$は経路によらない。そこで
+        \begin{align}
+            g(z)\equiv\int_{z_0}^{z}\varphi(w)\,dw
+        \end{align}
+        と定義すると、$g$は正則で$g'(z)=\varphi(z)$、すなわち$\partial g=\partial f$を満たす(正則関数の原始関数)。
+        \item $h\equiv f-g$とおくと、$\partial h=\partial f-\partial g=\varphi-\varphi=0$である。よって$h$は反正則関数$h(\bar z)$である。
+        \item 以上より$f=g(z)+h(\bar z)$。一意性については、$g_1+h_1=g_2+h_2$とすると$g_1-g_2=h_2-h_1$は正則かつ反正則なので、$\partial$も$\bar\partial$も$0$、すなわち定数である。\qed
+    \end{enumerate}
+    特に$f$が実数値なら$\overline{f}=f$より$h=\overline{g}+\text{const.}$とでき、$f=2\,\mathrm{Re}\,g+\text{const.}$となる(調和関数は正則関数の実部)。
+    \blankline
+    \textbf{「局所的に」の意味}\quad
+    単連結性は手順2で使っており、外すことはできない。例えば$D=\mathbb{C}\setminus\{0\}$上の調和関数$f=\ln|z|^2$では$\varphi=\partial f=\frac1z$であり、その原始関数$\ln z$は原点を一周すると$2\pi i$ずれて一価関数にならない。
+    実際$\ln|z|^2=\ln z+\ln\bar z$と書けるのは、原点を囲まない(単連結な)小領域上だけである。
+    したがって一般には「各点の近傍(小さな円板)で正則部分と反正則部分に分けられる」という局所的な主張になる。
+    \blankline
+    \textbf{今の場合への応用}\quad
+    \eqref{normal order eom}式から$:X^\mu(z_1,\bar z_1)X^\nu(z_2,\bar z_2):$は$z_1$について調和であり、しかも正規順序積は$z_1=z_2$でも特異性を持たない(デルタ関数も現れない)。
+    よって$z_2$を中心とする円板上で上の分解が使え、正則部分を$z_{12}$で、反正則部分を$\bar z_{12}$でテイラー展開できる。
+    分解$g(z_1)+h(\bar z_1)$の形から、$z_{12}^k\bar z_{12}^l$($k,l\geq1$)のような混合項は現れず、
+    \begin{align}
+        :X^\mu(z_1,\bar z_1)X^\nu(z_2,\bar z_2):=&:X^\mu X^\nu(z_2,\bar z_2):+\sum_{k=1}^\infty\frac{z_{12}^k}{k!}:\partial^kX^\mu X^\nu(z_2,\bar z_2): \notag\\
+        &+\sum_{k=1}^\infty\frac{\bar z_{12}^k}{k!}:\bar\partial^kX^\mu X^\nu(z_2,\bar z_2):\label{holomic expansion}
+    \end{align}
+    という形になる。これが次に議論する$X^\mu X^\nu$のOPEの出発点となる。
+\end{note}
+\blankline
+\eqref{normal order XX}式の正規順序の定義と\eqref{holomic expansion}式の展開を組み合わせると、$X^\mu X^\nu$のOPEは次のように書くことができる。
+\begin{align}
+X^\mu(z_1,\bar z_1)X^\nu(z_2,\bar z_2)
+&= -\frac{\alpha'}{2}\eta^{\mu\nu}\ln|z_{12}|^2
+   + {:}X^\nu X^\mu(z_2,\bar z_2){:} \nonumber\\
+&\quad + \sum_{k=1}^{\infty}\frac{1}{k!}
+   \Big[(z_{12})^k\,{:}X^\nu\partial^k X^\mu(z_2,\bar z_2){:}
+   + (\bar z_{12})^k\,{:}X^\nu\bar\partial^k X^\mu(z_2,\bar z_2){:}\Big] \label{XX OPE}
+\end{align}
+\begin{note}
+    第1項は\eqref{normal order XX}式を$X^\mu X^\nu=\no{X^\mu X^\nu}-\frac{\alpha'}{2}\eta^{\mu\nu}\ln|z_{12}|^2$と書き直したときの引き算の項であり、残りは$\no{X^\mu(z_1,\bar z_1)X^\nu(z_2,\bar z_2)}$を\eqref{holomic expansion}式でテイラー展開したものである。
+    正規順序積の中では場の順序を入れ替えてよい($\no{X^\mu X^\nu}=\no{X^\nu X^\mu}$)ので、$\no{\partial^kX^\mu X^\nu}$と$\no{X^\nu\partial^kX^\mu}$は同じものである。
+\end{note}
+注目すべきは、運動方程式\eqref{normal order eom}のために$z_{12}^k\bar z_{12}^l$($k,l\geq1$)のような混合項が現れず、OPEには正則部分$z_{12}^k$と反正則部分$\bar z_{12}^k$の純粋な項しか現れないことである。
+なお、Polchinskiではしばしば$\alpha'=2$とおいて式を簡単にするが、ここでは$\alpha'$の依存性を見えるように残しておく。
+\blankline
+OPEは$z_{12}$についての展開として用いられ、$z_1\to z_2$の極限では最初の数項(最も特異な項)が支配的となり、以降の項は相対的に無視できる。
+そのため、OPEは特異項だけを具体的に書き、残りの非特異項は特定しないまま表すことが多い。
+このときOPEで用いる記号$\sim$は、「$z_1\to z_2$の極限で特異項が一致する(非特異項は省略している)」という意味である。
+例えば\eqref{XX OPE}式は
+\begin{align}
+    X^\mu(z_1,\bar z_1)X^\nu(z_2,\bar z_2)\sim-\frac{\alpha'}{2}\eta^{\mu\nu}\ln|z_{12}|^2
+\end{align}
+と書かれる。
+\blankline
+\eqref{XX OPE}式の右辺には、$\no{X^\nu\partial^kX^\mu(z_2,\bar z_2)}$のような同じ点での場の積(複合演算子)が現れている。
+通常の場の量子論では、同じ点での場の積は発散するため、カットオフを入れて繰り込みをする必要がある。
+しかしここでは正規順序積によって発散する部分(2点関数)が差し引かれているので、同じ点での積がwell-definedであり、そのまま扱うことができる。
+このように正規順序は自由場において複合演算子を定義する便利な方法である。
+ただし相互作用がある場合は、相互作用の頂点が複合演算子に近づいたり、頂点どうしが近づいたりすることによる追加の発散があるため、正規順序だけでは不十分である。
+ここではまず自由場に限って議論を進めることにする。
+\blankline
+\begin{mydef}{正規順序積}{normal ordering}
+    
+
+\eqref{normal order XX}式を任意個の場の積に一般化すると、正規順序積は場の積から縮約(2点関数)を引き去ったものとして定義される。
+\begin{align}
+    \no{X^{\mu_1}(z_1,\bar z_1)\cdots X^{\mu_n}(z_n,\bar z_n)} = X^{\mu_1}(z_1,\bar z_1)\cdots X^{\mu_n}(z_n,\bar z_n) +\sum\text{subtractions}\label{def of normal ordering}
+\end{align}
+ここでsubtractionsとは、場の中からいくつかのペア$(X^{\mu_i},X^{\mu_j})$を選び、各ペアを$\frac{\alpha'}{2}\eta^{\mu_i\mu_j}\ln|z_{ij}|^2$に置き換えた項を、ペアの選び方すべてについて足し上げたものである。
+\end{mydef}
+\begin{note}
+    例えば3個の場では、ペアを1組選ぶ方法が3通りあるので
+    \begin{align}
+        \no{X^{\mu_1}X^{\mu_2}X^{\mu_3}}=X^{\mu_1}X^{\mu_2}X^{\mu_3}+\frac{\alpha'}{2}\qty(\eta^{\mu_1\mu_2}\ln|z_{12}|^2X^{\mu_3}+\eta^{\mu_1\mu_3}\ln|z_{13}|^2X^{\mu_2}+\eta^{\mu_2\mu_3}\ln|z_{23}|^2X^{\mu_1})
+    \end{align}
+    となる(ここで$X^{\mu_i}=X^{\mu_i}(z_i,\bar z_i)$と略記した)。4個の場ではペア1組の項(6通り)に加えて、ペア2組の項(3通り)も現れる。
+\end{note}
+この定義は汎関数微分を用いてコンパクトに書くことができる。
+\begin{align}
+{:}\mathcal{F}{:} = \exp\!\left( \frac{\alpha'}{4} \int d^2z_1\, d^2z_2\, \ln|z_{12}|^2\,
+\frac{\delta}{\delta X^\mu(z_1,\bar z_1)}\,
+\frac{\delta}{\delta X_\mu(z_2,\bar z_2)} \right) \mathcal{F}\label{normal ordering exp}
+\end{align}
+ここで$\mathcal{F}$は$X$の任意の汎関数である。指数関数を展開したとき、汎関数微分のペア1組が場のペア1組を$\frac{\alpha'}{2}\eta^{\mu\nu}\ln|z_{12}|^2$に置き換える(subtractionを1つ作る)ので、これは\eqref{def of normal ordering}式と等価である。
+逆に解くと(指数の肩の符号を反転させると)、場の積を正規順序積で表す式が得られる。
+\begin{align}
+    \mathcal{F}=&\exp\left(-\frac{\alpha'}{4} \int d^2z_1\, d^2z_2\, \ln|z_{12}|^2\,
+    \frac{\delta}{\delta X^\mu(z_1,\bar z_1)}\,
+    \frac{\delta}{\delta X_\mu(z_2,\bar z_2)} \right) {:}\mathcal{F}{:}\notag\\
+    =&\no{\mathcal{F}}+\sum\text{contractions}
+\end{align}
+contractionsとは、場の中からいくつかのペアを選び、各ペアを$-\frac{\alpha'}{2}\eta^{\mu\nu}\ln|z_{ij}|^2$(2点関数)に置き換えた項を、選び方すべてについて足し上げたものである。これは場の量子論におけるWickの定理に対応している。
+\blankline
+これらを用いると、正規順序積どうしの積について次の関係が成り立つ。
+\begin{align}
+    \no{\mathcal{F}}\no{\mathcal{G}} = \no{\mathcal{F}\mathcal{G}} + \sum\text{contractions between $\mathcal{F}$ and $\mathcal{G}$}\label{FG normal}
+\end{align}
+ここで$\mathcal{F},\mathcal{G}$は(それぞれ正規順序をとった)$X$の積である。contractionは、1つの場を$\mathcal{F}$から、もう1つの場を$\mathcal{G}$から選んでペアとするものだけをとる($\mathcal{F}$の内部や$\mathcal{G}$の内部の縮約は、すでに正規順序によって取り除かれているので現れない)。
+汎関数微分を用いると、これは次のように書かれる。
+\begin{align}
+    \no{\mathcal{F}}\no{\mathcal{G}}=\exp\left( -\frac{\alpha'}{2} \int d^2z_1\, d^2z_2\, \ln|z_{12}|^2\,
+    \frac{\delta}{\delta X^\mu_\mathcal{F}(z_1,\bar z_1)}\,
+    \frac{\delta}{\delta X_{\mu\mathcal{G}}(z_2,\bar z_2)} \right) \no{\mathcal{F}\mathcal{G}}\label{FG normal exp}
+\end{align}
+ここで$\delta/\delta X_\mathcal{F}$は$\mathcal{F}$の中の場のみに、$\delta/\delta X_\mathcal{G}$は$\mathcal{G}$の中の場のみに作用することを意味している。
+\begin{note}
+    \eqref{FG normal exp}式を\eqref{normal ordering exp}式から導く。汎関数微分を$\frac{\delta}{\delta X}=\frac{\delta}{\delta X_\mathcal{F}}+\frac{\delta}{\delta X_\mathcal{G}}$と分け、
+    \begin{align}
+        D_{AB}\equiv\frac{\alpha'}{4}\int d^2z_1d^2z_2\ln|z_{12}|^2\frac{\delta}{\delta X^\mu_A(z_1,\bar z_1)}\frac{\delta}{\delta X_{\mu B}(z_2,\bar z_2)}\qquad(A,B=\mathcal{F},\mathcal{G})
+    \end{align}
+    とおく。$\ln|z_{12}|^2$は$z_1\leftrightarrow z_2$について対称なので$D_{\mathcal{F}\mathcal{G}}=D_{\mathcal{G}\mathcal{F}}$であり、
+    \begin{align}
+        \no{\mathcal{F}\mathcal{G}}=e^{D_{\mathcal{F}\mathcal{F}}+D_{\mathcal{G}\mathcal{G}}+2D_{\mathcal{F}\mathcal{G}}}\mathcal{F}\mathcal{G},\qquad
+        \no{\mathcal{F}}\no{\mathcal{G}}=\qty(e^{D_{\mathcal{F}\mathcal{F}}}\mathcal{F})\qty(e^{D_{\mathcal{G}\mathcal{G}}}\mathcal{G})=e^{D_{\mathcal{F}\mathcal{F}}+D_{\mathcal{G}\mathcal{G}}}\mathcal{F}\mathcal{G}
+    \end{align}
+    となる(微分演算子どうしは可換なので指数関数を分けてよい)。よって
+    \begin{align}
+        \no{\mathcal{F}}\no{\mathcal{G}}=e^{-2D_{\mathcal{F}\mathcal{G}}}\no{\mathcal{F}\mathcal{G}}
+    \end{align}
+    であり、$2D_{\mathcal{F}\mathcal{G}}$の係数が$2\cdot\frac{\alpha'}{4}=\frac{\alpha'}{2}$となる。
+    $\mathcal{F}$と$\mathcal{G}$の間の縮約では、微分をどちらに作用させるかの重複がもともと区別されているため、係数が$\frac{\alpha'}{4}$から$\frac{\alpha'}{2}$に変わることに注意する。
+\end{note}
+例として、次の積を考える($\partial'\equiv\partial_{z'}$とする)。
+\begin{align}
+&{:}\partial X^\mu(z)\partial X_\mu(z){:}\;{:}\partial' X^\nu(z')\partial' X_\nu(z'){:} \nonumber\\
+&\qquad = {:}\partial X^\mu(z)\partial X_\mu(z)\partial' X^\nu(z')\partial' X_\nu(z'){:} \nonumber\\
+&\qquad\qquad - 4\cdot\frac{\alpha'}{2}\left(\partial\partial'\ln|z-z'|^2\right){:}\partial X^\mu(z)\partial' X_\mu(z'){:} \nonumber\\
+&\qquad\qquad + 2\cdot\eta^\mu{}_\mu\left(-\frac{\alpha'}{2}\partial\partial'\ln|z-z'|^2\right)^2 \nonumber\\
+&\qquad \sim \frac{D\alpha'^2}{2(z-z')^4} - \frac{2\alpha'}{(z-z')^2}{:}\partial' X^\mu(z')\partial' X_\mu(z'){:} \nonumber\\
+&\qquad\qquad - \frac{2\alpha'}{z-z'}{:}\partial'^2 X^\mu(z')\partial' X_\mu(z'){:} \label{dXdX dXdX OPE}
+\end{align}
+\begin{note}
+    各項を確認する。
+    \begin{itemize}
+        \item \textbf{縮約が1組の項}\quad
+        左の正規順序積から場を1つ(2通り)、右から場を1つ(2通り)選ぶので$2\times2=4$通りあり、どれも同じ形になる。
+        添字は$\eta^{\mu\nu}$で縮約されて残りの2つの場の添字がつながるので、$4\cdot\qty(-\frac{\alpha'}{2})\frac{1}{(z-z')^2}\no{\partial X^\mu(z)\partial'X_\mu(z')}$となる。
+        \item \textbf{縮約が2組の項}\quad
+        左の2つの場を右の2つの場と組にする方法は2通りある。どちらも$\eta^{\mu\nu}\eta_{\mu\nu}=\eta^\mu{}_\mu=D$を与えるので、$2D\qty(\frac{\alpha'}{2})^2\frac{1}{(z-z')^4}=\frac{D\alpha'^2}{2(z-z')^4}$となる。
+        \item \textbf{OPEへの書き換え}\quad
+        縮約のない第1項は$z\to z'$で特異性を持たないので$\sim$では落とす。
+        1組の項は$\no{\partial X^\mu(z)\partial'X_\mu(z')}$を$z'$のまわりでテイラー展開する:
+        \begin{align}
+            \no{\partial X^\mu(z)\partial'X_\mu(z')}=\no{\partial'X^\mu(z')\partial'X_\mu(z')}+(z-z')\no{\partial'^2X^\mu(z')\partial'X_\mu(z')}+O((z-z')^2)
+        \end{align}
+        これを$-\frac{2\alpha'}{(z-z')^2}$倍すると、特異項として$(z-z')^{-2}$と$(z-z')^{-1}$の項が残り、$O((z-z')^0)$以降は非特異なので落とせる。
+    \end{itemize}
+    以上をまとめると\eqref{dXdX dXdX OPE}式の最後の表式が得られる。
+\end{note}
+\blankline
+最後に、これまで\eqref{normal order XX}式の定義などで用いてきた2点関数
+\begin{align}
+    \expval{X^\mu(z_1,\bar z_1)X^\nu(z_2,\bar z_2)}=-\frac{\alpha'}{2}\eta^{\mu\nu}\ln|z_{12}|^2\,\expval{1}+(\text{定数})\nonumber
+\end{align}
+がなぜ対数の形になるのかを示しておく。($\expval{1}$で割る規格化をしていないので、右辺には$\expval{1}$がかかる。)
+\begin{mythm}{2点関数}{2point function of X}
+    \begin{align}
+    \expval{X^\mu(z_1,\bar z_1)X^\nu(z_2,\bar z_2)}=-\frac{\alpha'}{2}\eta^{\mu\nu}\ln|z_{12}|^2\,\expval{1}+(\text{定数})\label{XX log}
+\end{align}
+\end{mythm}
+
+
+\blankline
+\textbf{出発点}\quad
+\eqref{2point com}式より、2点関数$G^{\mu\nu}(z_1,z_2)\equiv\expval{X^\mu(z_1,\bar z_1)X^\nu(z_2,\bar z_2)}$は
+\begin{align}
+    \partial_1\bar\partial_1G^{\mu\nu}(z_1,z_2)=-\pi\alpha'\eta^{\mu\nu}\delta^2(z_{12},\bar z_{12})\expval{1}\label{XX green eq}
+\end{align}
+を満たす。$\partial\bar\partial=\frac14(\partial_1^2+\partial_2^2)$であったから、これは2次元のポアソン方程式であり、$G^{\mu\nu}$はラプラシアンのグリーン関数(に比例するもの)である。
+したがって、この微分方程式を解けば2点関数が決まる。
+\blankline
+\textbf{特解}\quad
+2.5.1の注で示した$\partial\bar\partial\ln|z|^2=2\pi\delta^2(z,\bar z)$を用いると、
+\begin{align}
+    \partial_1\bar\partial_1\qty(-\frac{\alpha'}{2}\eta^{\mu\nu}\ln|z_{12}|^2)=-\frac{\alpha'}{2}\eta^{\mu\nu}\cdot2\pi\delta^2(z_{12},\bar z_{12})=-\pi\alpha'\eta^{\mu\nu}\delta^2(z_{12},\bar z_{12})
+\end{align}
+なので、$-\frac{\alpha'}{2}\eta^{\mu\nu}\ln|z_{12}|^2\expval{1}$は\eqref{XX green eq}式の特解である。
+\blankline
+\textbf{一般解と対称性}\quad
+一般解は特解に斉次方程式の解を加えたものである。
+\begin{align}
+    G^{\mu\nu}(z_1,z_2)=-\frac{\alpha'}{2}\eta^{\mu\nu}\ln|z_{12}|^2\expval{1}+H^{\mu\nu}(z_1,z_2),\qquad\partial_1\bar\partial_1H^{\mu\nu}=0
+\end{align}
+ここで右辺のデルタ関数はすべて特解が担っているので、$H^{\mu\nu}$は$z_1=z_2$も含めた$z_1$平面全体で調和関数である。
+さらに作用\eqref{free boson action sigma}は世界面の並進と回転に対して不変なので、2点関数も
+\begin{itemize}
+    \item 並進不変性より、$z_1,z_2$の差$z_{12}$のみに依存し、
+    \item 回転不変性($z\to e^{i\theta}z$)より、$|z_{12}|$のみに依存する。
+\end{itemize}
+特解$\ln|z_{12}|^2$はこれらを満たしているので、$H^{\mu\nu}$も$r\equiv|z_{12}|$のみの関数である。
+\blankline
+\textbf{回転対称な調和関数}\quad
+$r$のみに依存する関数$f(r)$に対して、極座標でのラプラシアンは
+\begin{align}
+    (\partial_1^2+\partial_2^2)f(r)=f''(r)+\frac{1}{r}f'(r)=\frac1r\dv{r}\qty(r\dv{f}{r})
+\end{align}
+である。$r>0$でこれが$0$となるのは、$r\dv{f}{r}=A$(定数)、すなわち
+\begin{align}
+    f(r)=A\ln r+B
+\end{align}
+のときに限られる。ところが$A\neq0$だと、$\ln r=\frac12\ln|z|^2$より$f$は原点にデルタ関数の源を持ってしまい、原点で調和でなくなる。
+したがって原点も含めて調和であるためには$A=0$でなければならず、$H^{\mu\nu}$は定数である。
+\blankline
+\textbf{結論}\quad
+以上より
+\begin{align}
+    \expval{X^\mu(z_1,\bar z_1)X^\nu(z_2,\bar z_2)}=-\frac{\alpha'}{2}\eta^{\mu\nu}\ln|z_{12}|^2\expval{1}+H^{\mu\nu}\quad(H^{\mu\nu}\text{は定数})
+\end{align}
+となり、\eqref{XX log}式が示された。
+対数の係数は\eqref{XX green eq}式のデルタ関数の係数によって一意に決まり、$\ln$の形は「2次元のラプラシアンのグリーン関数が$\ln r$である」ことの帰結である。
+(3次元なら$1/r$、一般の$d\geq3$次元なら$1/r^{d-2}$となるところが、2次元では$\ln r$になる。)
+\begin{note}
+    \textbf{定数$H^{\mu\nu}$について}\quad
+    定数部分は\eqref{XX green eq}式からは決まらない。これは2次元の質量ゼロのスカラー場に特有の赤外発散の現れである。
+    実際、運動量空間で考えると、作用\eqref{free boson action sigma}から伝播関数は
+    \begin{align}
+        \expval{X^\mu(\sigma)X^\nu(0)}=2\pi\alpha'\eta^{\mu\nu}\int\frac{d^2k}{(2\pi)^2}\frac{e^{ik\cdot\sigma}}{k^2}
+    \end{align}
+    となり、$k\to0$で対数発散する。赤外カットオフ$k>\mu$を入れて計算すると$-\frac{\alpha'}{2}\eta^{\mu\nu}\ln(\mu^2|\sigma|^2)+(\text{定数})$となり、$\ln|\sigma|^2=\ln|z|^2$の係数は\eqref{XX log}式と一致する一方、定数部分はカットオフ$\mu$に依存する。
+    また$\ln r$はスケール変換$r\to\lambda r$で$\ln\lambda$だけずれるので、スケール不変性からも定数は決められない。
+    \blankline
+    物理的には、この定数は$X^\mu$のゼロモード(定数モード)$X^\mu\to X^\mu+a^\mu$の積分に由来しており、$X^\mu$そのものではなく微分$\partial X^\mu$や$e^{ik\cdot X}$(運動量保存$\sum k=0$を課したもの)のような量を考えると定数は効かなくなる。
+    例えば$\partial_1\partial_2\ln|z_{12}|^2=\frac{1}{z_{12}^2}$のように、微分をとった相関関数には定数は現れない。
+    正規順序の定義\eqref{normal order XX}式で定数を含めずに$\ln|z_{12}|^2$だけを引いているのは、この定数の任意性を正規順序積の定義の中に吸収する(規約を固定する)ことに相当する。
+\end{note}
+\subsection{Ward恒等式とネーターの定理}
+世界面上の対称性は弦理論において重要な役割を果たす。この節では、
+場の理論における連続対称性から導かれる一般的な帰結(ネーターの定理とWard恒等式)を導出する。
+\blankline
+$d$次元の一般の場の理論を考え、$\phi_\alpha(\sigma)$を一般の場(添字$\alpha$で場の種類を区別する)とする。次のような無限小変換を考える。
+\begin{align}
+    \phi_\alpha'(\sigma) = \phi_\alpha(\sigma) + \epsilon\,\delta\phi_\alpha(\sigma)\label{symmetry trans}
+\end{align}
+ここで$\epsilon$は(定数の)無限小パラメータであり、$\delta\phi_\alpha(\sigma)$は変換の形を指定するもので、$\phi_\alpha$やその微分の局所的な関数である。
+この変換が対称性であるとは、経路積分の重み(積分測度と作用の両方)が不変であることをいう。すなわち
+\begin{align}
+    \int\mathcal{D}\phi'\exp(-S[\phi'])=\int\mathcal{D}\phi\exp(-S[\phi])\label{symmetry path}
+\end{align}
+が成り立つとする。ここで$\mathcal{D}\phi$は経路積分の測度であり、この式は他の演算子の挿入があっても(挿入された演算子も変換を受けることを除けば)被積分関数のレベルで成り立つものとする。
+\begin{note}
+    古典論では作用の不変性$S[\phi']=S[\phi]$だけを考えればよいが、量子論(経路積分)では積分測度$\mathcal{D}\phi$も変換を受ける。
+    測度が不変でない場合は対称性が量子的に破れる(アノマリー)。ここでは両者を合わせた重みが不変であることを仮定している。
+\end{note}
+場の理論において、連続対称性があると保存カレントとWard恒等式が導かれる。
+これを見るために、パラメータ$\epsilon$を座標に依存させた変数変換
+\begin{align}
+    \phi_\alpha'(\sigma) = \phi_\alpha(\sigma) + \epsilon\rho(\sigma)\,\delta\phi_{\alpha}(\sigma)
+\end{align}
+を考える。$\rho(\sigma)$は任意の関数である。
+$\rho$が定数のときはこれは対称性\eqref{symmetry trans}そのものなので、重みは不変である。
+したがって$\rho$が定数でないときの重みの変化は、$\rho$の微分$\partial_a\rho$に比例する形でなければならない。
+$\epsilon$の1次までで書くと、
+\begin{align}
+    \int\mathcal{D}\phi'\exp(-S[\phi'])\cdots \notag\\
+    = \int\mathcal{D}\phi\exp(-S[\phi])\left(1 + \frac{i\epsilon}{2\pi}\int d^d\sigma\, g^{1/2}j^a(\sigma)\partial_a \rho(\sigma)+\mathcal{O}(\epsilon^2)\right)\cdots \label{noether variation}
+\end{align}
+となる。ここで$\cdots$は$\rho$の台から離れた点に挿入された演算子を表す。これが$j^a$の定義である。
+係数$j^a$は積分測度と作用の変化から生じるもので、場とその微分の局所的な関数である。
+また、$\frac{i}{2\pi}$という因子は(後のWard恒等式などの係数を簡単にするための)規約である。
+\begin{note}
+    ここでは変換が局所的であるため、変化は$\partial_a\rho$の1階微分のみで書けると仮定している($\partial_a\partial_b\rho$のような高階微分の項があったとしても、部分積分によって$\partial_a\rho$の形にまとめることができる)。
+    作用の不変性しか考えなくてよい場合(測度が不変な場合)は、$\exp(-S[\phi'])=\exp(-S[\phi])(1-\delta S+\cdots)$なので
+    \begin{align}
+        \frac{i\epsilon}{2\pi}\int d^d\sigma\,g^{1/2}j^a\partial_a\rho=-\delta S
+    \end{align}
+    の関係から$j^a$を読み取ることができる。後の例ではこれを用いる。
+\end{note}
+\blankline
+\textbf{ネーターの定理}\quad
+$\rho(\sigma)$は有限の領域にのみ台を持つ関数とし、経路積分の中の他の演算子の挿入($\ldots$で表す)はその台から離れた点にあるとする。
+経路積分は積分変数の名前の付け替え($\phi\to\phi'$)によって値を変えないので、
+\begin{align}
+0 &= \int \mathcal{D}\phi'\, \exp(-S[\phi'])\ldots \;-\; \int \mathcal{D}\phi\, \exp(-S[\phi])\ldots \nonumber\\
+  &= \frac{i\epsilon}{2\pi}\int d^d\sigma\, g^{1/2}\,\partial_a\rho(\sigma)\expval{j^a(\sigma)\ldots}\nonumber\\
+  &= \frac{\epsilon}{2\pi i} \int d^d\sigma\, g^{1/2} \rho(\sigma)\, \left\langle \nabla_a j^a(\sigma) \ldots \right\rangle \label{current}
+\end{align}
+となる。1行目の第1項に\eqref{noether variation}式を用い、挿入$\ldots$は$\rho$の台の外にあるので変換を受けないことを使った。
+最後の等式では部分積分をし($\rho$は有限の台を持つので表面項は消える)、$-i=\frac1i$を用いた。
+任意の$\rho$に対してこれが成り立つので、
+\begin{align}
+    \nabla_a j^a(\sigma) = 0 \label{noether conservation}
+\end{align}
+ネーターの定理が演算子方程式として成り立つ(ただし他の演算子が挿入されている点を除く)。
+これがネーターの定理であり、連続対称性に対応して保存カレント$j^a$が存在することを表している。
+\begin{mythm}{ネーターの定理}{noether theorem}
+作用が連続的な大域的対称性をもつならば、あるカレント $j^a$ が存在して、運動方程式を満たす(オンシェルの)ときに $$\partial_aj^a = 0$$ が成り立つ
+\end{mythm}
+\blankline
+\textbf{Ward恒等式}\quad
+次に、カレントと同じ点に演算子が挿入されている場合を考える。
+$\rho(\sigma)$を小さい領域$R$内でのみ$1$とし、その外では$0$とする。
+局所演算子$\mathcal{A}(\sigma_0)$が$R$の内部にあり、それ以外の挿入は$R$の外にあるとする。
+このとき$\mathcal{A}(\sigma_0)$も変換を受けて$\mathcal{A}\to\mathcal{A}+\delta\mathcal{A}$となる($\delta\mathcal{A}$は$\epsilon$に比例する演算子の変化)ので、\eqref{current}式の導出で$\mathcal{A}$の変化も考慮すると
+\begin{align}
+    0=\delta \mathcal{A}(\sigma_0)+\frac{\epsilon}{2\pi i}\int_R d^d\sigma\, g^{1/2} \nabla_a j^a(\sigma) \mathcal{A}(\sigma_0)\label{ward integral}
+\end{align}
+が(他の挿入があっても成り立つ演算子方程式として)得られる。
+\blankline
+\eqref{ward integral}式は、$\sigma_0$を含む任意の小領域$R$に対して成り立つ。
+一方、ネーターの定理\eqref{noether conservation}式より、$\sigma\neq\sigma_0$では$\nabla_aj^a(\sigma)\mathcal{A}(\sigma_0)=0$である。
+すなわち$\nabla_aj^a(\sigma)\mathcal{A}(\sigma_0)$は$\sigma=\sigma_0$にのみ台を持ち、$\sigma_0$を含む領域での積分が$\frac{2\pi}{i\epsilon}\delta\mathcal{A}(\sigma_0)$に決まっているので、
+\begin{align}
+    \nabla_aj^a(\sigma)\mathcal{A}(\sigma_0) = g^{-1/2}\delta^d(\sigma-\sigma_0)\,\frac{2\pi}{i\epsilon}\delta \mathcal{A}(\sigma_0) +\text{($\sigma$についての全微分項)}
+\end{align}
+と書ける。全微分項は$\sigma_0$に台を持つデルタ関数の微分のような項であり、積分すると消えるので\eqref{ward integral}式には寄与しない。
+\eqref{ward integral}式にガウスの発散定理を用いると、
+\begin{align}
+    \int_{\partial R}dA\, n_a j^a\mathcal{A}(\sigma_0)=\frac{2\pi}{i\epsilon}\delta\mathcal{A}(\sigma_0)\label{ward surface}
+\end{align}
+となる。ここで$dA$は境界$\partial R$上の面積要素であり、$n^a$は外向きの単位法線ベクトルである。
+すなわち、演算子を囲む閉曲面を通るカレントの流束が、その演算子の対称性変換を与える。
+\blankline
+\textbf{2次元平坦な世界面の場合}\quad
+平坦な2次元の場合、\eqref{ward surface}式の左辺は
+\begin{align}
+    \oint_{\partial R} dA\,n_aj^a \mathcal{A}(\sigma_0)
+    =& \oint_{\partial R}\left(j^1d\sigma^2 - j^2d\sigma^1\right)\mathcal{A}(\sigma_0)\nonumber\\
+    =& \frac{i}{2}\oint_{\partial R}\left(j^zd\bar z - j^{\bar z}dz\right)\mathcal{A}(z_0,\bar z_0)\nonumber\\
+    =&\frac{1}{i}\oint_{\partial R}(j\,dz-\tilde{j}\,d\bar{z})\mathcal{A}(z_0,\bar z_0)
+\end{align}
+となる。ここで$j\equiv j_z$、$\tilde{j}\equiv j_{\bar{z}}$とおいた。よって
+\begin{align}
+    \oint_{\partial R}(j\,dz-\tilde{j}\,d\bar{z})\mathcal{A}(z_0,\bar z_0)=\frac{2\pi}{\epsilon}\delta\mathcal{A}(z_0,\bar z_0)\label{ward 2d}
+\end{align}
+が成り立つ。積分路$\partial R$は反時計回りである。
+\begin{note}
+    各等式を確認する。
+    \begin{itemize}
+        \item 1つ目:境界を反時計回りに進むとき、接ベクトルは$(d\sigma^1,d\sigma^2)$、外向き法線は$(d\sigma^2,-d\sigma^1)$の向きであり、$dA\,n_a=(d\sigma^2,-d\sigma^1)$となる。
+        \item 2つ目:複素版グリーンの定理\eqref{complex Green}の導出で示したように、$i(v^zd\bar z-v^{\bar z}dz)=2(v^1d\sigma^2-v^2d\sigma^1)$である。
+        \item 3つ目:計量$g_{z\bar z}=\frac12$で添字を下げると$j_z=\frac12j^{\bar z}$、$j_{\bar z}=\frac12j^z$なので、$j^z=2\tilde j$、$j^{\bar z}=2j$を代入して
+        $\frac i2(2\tilde j\,d\bar z-2j\,dz)=-i(j\,dz-\tilde j\,d\bar z)=\frac1i(j\,dz-\tilde j\,d\bar z)$となる。
+    \end{itemize}
+\end{note}
+ここで注意すべきことは、$\tilde{j}$は$j$の複素共役ではないということである。
+ミンコフスキー空間では$j^0$はエルミートであるが、ユークリッド化$\sigma^2=i\sigma^0$に伴ってベクトルの成分も座標と同様に$j^2=ij^0$と変換されるので、ユークリッド空間における$j^2$は反エルミートである。
+したがって
+\begin{align}
+    j_z^\dagger=\frac12\qty(j^1-ij^2)^\dagger=\frac12\qty(j^1+i(j^2)^\dagger)=\frac12\qty(j^1-ij^2)=j_z
+\end{align}
+となり、$j_z$はエルミートである。同様に$j_{\bar z}$もエルミートであり、$j_{\bar z}\neq j_z^\dagger$である。
+\blankline
+\textbf{共形場理論の場合}\quad
+保存則$\nabla_aj^a=0$を複素座標で書くと
+\begin{align}
+    \nabla_aj^a=\partial_zj^z+\partial_{\bar z}j^{\bar z}=2\qty(\partial\tilde j+\bar\partial j)=0
+\end{align}
+である。共形不変な理論では、多くの場合$j$が正則($\bar\partial j=0$)、$\tilde j$が反正則($\partial\tilde j=0$)となる。
+このとき$\bar\partial j=0$と$\partial\tilde j=0$がそれぞれ別々に成り立つので、$(j_z,0)$と$(0,j_{\bar{z}})$がそれぞれ独立に保存するカレントとなる。
+このとき周回積分は留数を拾うので、\eqref{ward 2d}式は
+\begin{align}
+    \Res_{z\to z_0}\left[j(z)\mathcal{A}(z_0,\bar{z}_0)\right]+\overline{\Res}_{\bar{z}\to \bar{z}_0}\left[\tilde{j}(\bar{z})\mathcal{A}(z_0,\bar{z}_0)\right] = \frac{1}{i\epsilon} \delta \mathcal{A}(z_0,\bar{z}_0)\label{ward residue}
+\end{align}
+となる。ここで$\Res$は$(z-z_0)^{-1}$の係数、$\overline{\Res}$は$(\bar z-\bar z_0)^{-1}$の係数を表す。
+これがWard恒等式であり、カレントと演算子のOPEの$1/z$の係数(留数)が、その演算子の対称性変換を与えることを意味している。
+\begin{mythm}{2次元共形場理論におけるWard恒等式}{ward identity 2d}
+    平坦な2次元の世界面上の理論が連続対称性$\phi_\alpha\to\phi_\alpha+\epsilon\,\delta\phi_\alpha$をもち、そのネーターカレント$j^a$の成分$j\equiv j_z$が正則、$\tilde j\equiv j_{\bar z}$が反正則であるとする。
+    このとき、点$(z_0,\bar z_0)$に挿入された任意の局所演算子$\mathcal{A}$に対して、演算子方程式として
+    \begin{align*}
+        \Res_{z\to z_0}\left[j(z)\mathcal{A}(z_0,\bar{z}_0)\right]+\overline{\Res}_{\bar{z}\to \bar{z}_0}\left[\tilde{j}(\bar{z})\mathcal{A}(z_0,\bar{z}_0)\right] = \frac{1}{i\epsilon} \delta \mathcal{A}(z_0,\bar{z}_0)
+    \end{align*}
+    が成り立つ。ここで$\delta\mathcal{A}$は対称性による$\mathcal{A}$の変化($\epsilon$に比例)、$\Res$と$\overline{\Res}$はそれぞれOPEにおける$(z-z_0)^{-1}$と$(\bar z-\bar z_0)^{-1}$の係数である。
+    すなわち、カレントと演算子のOPEの留数が、その演算子の対称性変換を与える。
+\end{mythm}
+\begin{note}
+    留数の部分を確認する。$j(z)\mathcal{A}(z_0,\bar z_0)$のOPEの$(z-z_0)^{-1}$の項を$\frac{a}{z-z_0}$とすると、留数定理より$\oint j\,dz\,\mathcal{A}=2\pi i\,a$である。
+    一方、反正則部分の$(\bar z-\bar z_0)^{-1}$の項を$\frac{\tilde a}{\bar z-\bar z_0}$とすると、$z$が反時計回りに回るとき$\bar z$は時計回りに回るので、$\oint\frac{d\bar z}{\bar z-\bar z_0}=-2\pi i$であり、$-\oint\tilde j\,d\bar z\,\mathcal{A}=2\pi i\,\tilde a$となる。
+    よって\eqref{ward 2d}式は$2\pi i(a+\tilde a)=\frac{2\pi}{\epsilon}\delta\mathcal{A}$となり、両辺を$2\pi i$で割ると\eqref{ward residue}式が得られる。
+    なお、OPEの$1/z$以外の項(より特異な項や正則な項)は周回積分に寄与しない。
+\end{note}
+\blankline
+\textbf{例1:時空の並進}\quad
+例として質量ゼロの自由スカラー場\eqref{free boson action sigma}を考える。
+この作用は時空の並進$\delta X^\mu=a^\mu$(定数)に対して不変であり、測度も不変である。
+これを座標に依存させて$\epsilon\,\delta X^\mu(\sigma)=\epsilon\rho(\sigma)a^\mu$とすると、作用の変化は
+\begin{align}
+    \delta S =\frac{1}{4\pi\alpha'}\int d^2\sigma\,2\,\partial_aX_\mu\,\partial_a(\epsilon\rho a^\mu)=\frac{\epsilon a_\mu}{2\pi \alpha'} \int d^2\sigma\, \partial_a X^\mu \partial_a \rho
+\end{align}
+である。\eqref{noether variation}式の後の注で述べた関係
+\begin{align*}
+    \frac{i\epsilon}{2\pi}\int d^2\sigma\,j^a\partial_a\rho=-\delta S
+\end{align*}
+と見比べると、$j^a=\frac{i}{\alpha'}a_\mu\partial^aX^\mu$となる。
+$a_\mu$を外して各$\mu$ごとのカレントとして書くと
+\begin{align}
+    j^\mu_a=\frac{i}{\alpha'} \partial_a X^\mu\label{translation current}
+\end{align}
+が得られる。運動方程式$\partial\bar\partial X^\mu=0$より$j^\mu_z=\frac{i}{\alpha'}\partial X^\mu$は正則、$j^\mu_{\bar z}=\frac{i}{\alpha'}\bar\partial X^\mu$は反正則であり、上の共形場理論の場合に当てはまる。
+\begin{note}
+    Ward恒等式\eqref{ward residue}式を確認する。$\mathcal{A}=X^\nu(z_0,\bar z_0)$とすると、$\delta X^\nu=\epsilon a^\nu$であるので、$a_\mu$を外した$\mu$成分では$\delta X^\nu=\epsilon\eta^{\mu\nu}$である。
+    一方、\eqref{XX OPE}式を$z$で微分すると$\partial X^\mu(z)X^\nu(z_0,\bar z_0)\sim-\frac{\alpha'}{2}\eta^{\mu\nu}\frac{1}{z-z_0}$なので
+    \begin{align}
+        j^\mu(z)X^\nu(z_0,\bar z_0)\sim\frac{i}{\alpha'}\qty(-\frac{\alpha'}{2})\frac{\eta^{\mu\nu}}{z-z_0}=-\frac{i}{2}\frac{\eta^{\mu\nu}}{z-z_0}
+    \end{align}
+    であり、同様に$\tilde j^\mu(\bar z)X^\nu(z_0,\bar z_0)\sim-\frac{i}{2}\frac{\eta^{\mu\nu}}{\bar z-\bar z_0}$である。よって
+    \begin{align}
+        \Res+\overline{\Res}=-\frac i2\eta^{\mu\nu}-\frac i2\eta^{\mu\nu}=-i\eta^{\mu\nu}=\frac{1}{i\epsilon}\cdot\epsilon\eta^{\mu\nu}
+    \end{align}
+    となり、Ward恒等式が確かに成り立っている。
+\end{note}
+\blankline
+\textbf{例2:世界面の並進}\quad
+他の例として、世界面の並進$\delta \sigma^a = \epsilon v^a$($v^a$は定数)を考える。
+このもとで場は$X'^\mu(\sigma')=X^\mu(\sigma)$、すなわち$X'^\mu(\sigma)=X^\mu(\sigma-\epsilon v)$と変換するので、$\delta X^\mu=-v^a \partial_a X^\mu$である。
+ネーターカレントは次のように計算される。
+\begin{align}
+    j_a=&iv^bT_{ab}\label{EM tensor current}\\
+    T_{ab}=&-\frac{1}{\alpha'}\no{\qty(\partial_aX^\mu \partial_bX_\mu-\frac{1}{2}\delta_{ab}\partial_cX^\mu \partial_cX_\mu)}\label{EM tensor}
+\end{align}
+ここで$T_{ab}$はエネルギー運動量テンソルである。
+量子論では$T_{ab}$は同じ点での場の積を含むので、正規順序をとって定義している。
+\begin{note}
+    \eqref{EM tensor current}、\eqref{EM tensor}式を導出する。$\rho$を入れた変換$\epsilon\rho(\sigma)\delta X^\mu=-\epsilon\rho v^b\partial_bX^\mu$に対して、作用の変化は
+    \begin{align}
+        \delta S = \frac{1}{2\pi\alpha'}\int d^2\sigma\,\partial_aX_\mu\,\partial_a(\epsilon\rho\,\delta X^\mu)
+    \end{align}
+    であり、
+    \begin{align}
+        \partial_a(\epsilon\rho\,\delta X^\mu) = -\epsilon\left[(\partial_a\rho)\,v^b\partial_bX^\mu + \rho\,v^b\partial_a\partial_bX^\mu\right]
+    \end{align}
+    である。第2項は$v^b$が定数であることから
+    \begin{align}
+        \partial_aX_\mu\,\rho\,v^b\partial_a\partial_bX^\mu=\frac12\rho\,v^b\partial_b\qty(\partial_aX_\mu\partial_aX^\mu)
+    \end{align}
+    と全微分の形にでき、部分積分すると$-\frac12(\partial_b\rho)v^b\partial_cX^\mu\partial_cX_\mu=-\frac12(\partial_a\rho)v^b\delta_{ab}\partial_cX^\mu\partial_cX_\mu$となる。よって
+    \begin{align}
+        \delta S= -\frac{\epsilon}{2\pi\alpha'}\int d^2\sigma\,\partial_a\rho\, v^b\qty[\partial_aX^\mu\partial_b X_\mu-\frac{1}{2}\delta_{ab} \partial_c X^\mu \partial_c X_\mu]
+    \end{align}
+    となる。$\frac{i\epsilon}{2\pi}\int d^2\sigma\,j_a\partial_a\rho=-\delta S$と見比べると
+    \begin{align}
+        j_a=\frac{1}{i\alpha'}v^b\qty[\partial_aX^\mu\partial_b X_\mu-\frac{1}{2}\delta_{ab} \partial_c X^\mu \partial_c X_\mu]=-\frac{i}{\alpha'}v^b\qty[\cdots]=iv^bT_{ab}
+    \end{align}
+    となり、\eqref{EM tensor}式の$T_{ab}$が得られる。
+    $T_{ab}$は対称($T_{ab}=T_{ba}$)かつトレースレス($T_{aa}=0$)であることもこの表式から直接確かめられる。
+\end{note}
 \end{document}
