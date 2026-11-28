@@ -1160,9 +1160,9 @@ $に注意する。
 \end{align}
 以下同様にして他の成分も計算することが出来る($T_{\mu\nu}$は対称とする)。
 \begin{align}
-    T_{zz}&=\frac{1}{4}\qty(T_{11}-T_{22}-iT_{12}-iT_{21})=\frac{1}{4}(T_{11}-2iT_{12}-T_{22})\\
+    T_{zz}&=\frac{1}{4}\qty(T_{11}-T_{22}-iT_{12}-iT_{21})=\frac{1}{4}(T_{11}-2iT_{12}-T_{22})\label{energy-momentum trans1}\\
     T_{\overline{z}\overline{z}}&=\frac{1}{4}\qty(T_{11}-T_{22}+iT_{12}+iT_{21})=\frac{1}{4}(T_{11}+2iT_{12}-T_{22})\\
-    T_{z\overline{z}}&=\frac{1}{4}\qty(T_{11}+T_{22}+iT_{12}-iT_{21})=\frac{1}{4}(T_{11}+T_{22})\\
+    T_{z\overline{z}}&=\frac{1}{4}\qty(T_{11}+T_{22}+iT_{12}-iT_{21})=\frac{1}{4}(T_{11}+T_{22})\label{energy-momentum trans3}\\
     T_{\overline{z}z}&=\frac{1}{4}\qty(T_{11}+T_{22}-iT_{12}+iT_{21})=\frac{1}{4}(T_{11}+T_{22})
 \end{align}
 トレースレス性$T^\mu_{\ \mu}=T_{11}+T_{22}=0$より、$T_{z\overline{z}}=T_{\overline{z}z}=0$であることに注意する。
@@ -2637,6 +2637,30 @@ $L_0$は$k>0$の項と$k<0$の項をまとめると($k<0$の項は$:b_{-k}b_k:=-
 対応して、円筒上の真空エネルギー$E_0=\frac{2\pi}{l}\qty(h+\bar h-\frac{c}{12})$は、正則・反正則部分とも同じ境界条件をとるとすると、NSでは$-\frac{2\pi}{l}\cdot\frac{1}{24}$、Rでは$\frac{2\pi}{l}\qty(\frac18-\frac{1}{24})=\frac{2\pi}{l}\cdot\frac{1}{12}$となる。
 以上から、自由フェルミオン場の場合は、境界条件によって真空エネルギーが異なることが分かる。
 \section{江口菅原共形場理論からの追記}
+エネルギー運動量テンソルを一般的に定義しておこう。
+\begin{mydef}{エネルギー運動量テンソル}{energy-momentum-tensor}
+    エネルギー運動量テンソル$T_{ab}$は、力学変数$X$を固定して、世界面の計量$g_{ab}$に関して変分をとったときに現れるものとして定義される。
+    すなわち、$\delta g_{ab}$の1次までで
+    \begin{align}
+        S[X,g_{ab}+\delta g_{ab}] - S[X,g_{ab}]=\frac{1}{4\pi}\int d^2\sigma \sqrt{g} \, T^{ab} \delta g_{ab}
+        =- \frac{1}{4\pi} \int d^2\sigma \sqrt{g} \, T_{ab} \delta g^{ab}\label{EM tensor def}
+    \end{align}
+    であり、汎関数微分で書けば$T^{ab}(\sigma)=\frac{4\pi}{\sqrt{g}}\frac{\delta S}{\delta g_{ab}(\sigma)}$である(Polchinski 2.3節)。
+    2つ目の等号では$g^{ac}g_{cb}=\delta^a_{\ b}$を変分した結果$\delta g^{ab}=-g^{ac}g^{bd}\delta g_{cd}$を用いている。
+\end{mydef}
+\begin{note}
+    添字$a,b,\dots$は世界面の添字であり、時空の添字$\mu,\nu$とは区別する。
+    係数$\frac{1}{4\pi}$や符号は教科書によって異なる(例えばDi Francesco et al.では$\delta S=-\frac12\int d^2x\sqrt{g}\,T^{\mu\nu}\delta g_{\mu\nu}$)が、ここではPolchinskiの規約に合わせ、後に出てくる\eqref{EM tensor}式と一致するようにとっている。
+    実際、曲がった世界面上の自由スカラー場の作用$S=\frac{1}{4\pi\alpha'}\int d^2\sigma\sqrt{g}\,g^{ab}\partial_aX^\mu\partial_bX_\mu$に対して、$\delta\sqrt{g}=-\frac12\sqrt{g}\,g_{ab}\delta g^{ab}$を用いると
+    \begin{align}
+        \delta S=\frac{1}{4\pi\alpha'}\int d^2\sigma\sqrt{g}\,\delta g^{ab}\qty(\partial_aX^\mu\partial_bX_\mu-\frac12g_{ab}g^{cd}\partial_cX^\mu\partial_dX_\mu)
+    \end{align}
+    となるので、\eqref{EM tensor def}式と比べて
+    \begin{align}
+        T_{ab}=-\frac{1}{\alpha'}\qty(\partial_aX^\mu\partial_bX_\mu-\frac12g_{ab}g^{cd}\partial_cX^\mu\partial_dX_\mu)
+    \end{align}
+    を得る。平坦な計量$g_{ab}=\delta_{ab}$とし正規順序をとれば\eqref{EM tensor}式に一致する。
+\end{note}
 \section{共形場理論の弦理論に対するアプローチ-Polchinski(追記)}
 \subsection{2次元面におけるmassless scalar field}
 2次元の世界面上に$D$個のスカラー場$X^\mu(\sigma^1,\sigma^2)$を考える。
@@ -3345,4 +3369,707 @@ $a_\mu$を外して各$\mu$ごとのカレントとして書くと
     となり、\eqref{EM tensor}式の$T_{ab}$が得られる。
     $T_{ab}$は対称($T_{ab}=T_{ba}$)かつトレースレス($T_{aa}=0$)であることもこの表式から直接確かめられる。
 \end{note}
+\subsection{Conformal invariance}
+自由スカラー場のエネルギー運動量テンソルは\eqref{EM tensor}式より
+\begin{align}
+    T_{ab} = -\frac{1}{\alpha'}\no{\qty(\partial_aX^\mu \partial_bX_\mu-\frac{1}{2}\delta_{ab}\partial_cX^\mu \partial_cX_\mu)}
+\end{align}
+である。これはトレースレス($T^a_{\ a}=0$)であり、このことから平坦な2次元の世界面上での理論は共形変換に対して不変であることがわかる。
+\begin{note}
+    トレースレス性と共形不変性の関係を確認する。Weyl変換$\delta g_{ab}=2\delta\omega(\sigma)\,g_{ab}$に対して、\eqref{EM tensor def}式より
+    \begin{align}
+        \delta S=\frac{1}{4\pi}\int d^2\sigma\sqrt{g}\,T^{ab}\,2\delta\omega\,g_{ab}=\frac{1}{2\pi}\int d^2\sigma\sqrt{g}\,\delta\omega\,T^a_{\ a}
+    \end{align}
+    であるので、$T^a_{\ a}=0$ならば作用は(局所的な)Weyl変換で不変である。
+    共形変換は、計量を$g_{ab}\to e^{2\omega}g_{ab}$と変える座標変換と、それを打ち消すWeyl変換の組み合わせとして平坦な計量を保つ変換である。
+    作用は座標変換(diffeo)不変であるから、さらにWeyl不変であれば平坦な世界面上の理論は共形変換で不変となる。
+    なお量子論では、曲がった世界面上で$T^a_{\ a}=-\frac{c}{12}R$という共形アノマリーが現れうるが、平坦な世界面上では$T^a_{\ a}=0$が演算子方程式として成り立つ。
+\end{note}
+これを複素座標に直すと、\eqref{energy-momentum trans3}式より$T_{z\bar z}=\frac14(T_{11}+T_{22})=\frac14T^a_{\ a}$なので
+\begin{align}
+    T_{z\bar{z}}=T_{\bar z z}=0
+\end{align}
+である。
+また、世界面の並進対称性からエネルギー運動量テンソルの保存$\partial^a T_{ab}=0$が成り立つ。
+これを複素座標で書き、$T_{z\bar z}=0$を用いると
+\begin{align}
+    \bar{\partial} T_{zz} = 0, \quad \partial T_{\bar{z}\bar{z}} = 0
+\end{align}
+が従う。
+\begin{note}
+    複素座標では$g_{z\bar z}=g_{\bar zz}=\frac12$、$g^{z\bar z}=g^{\bar zz}=2$、$g_{zz}=g_{\bar z\bar z}=0$である。よって$b=z$成分は
+    \begin{align}
+        \partial^aT_{az}=g^{z\bar z}\partial_{\bar z}T_{zz}+g^{\bar zz}\partial_zT_{\bar zz}=2\qty(\bar\partial T_{zz}+\partial T_{\bar zz})=2\bar\partial T_{zz}
+    \end{align}
+    となり、$\bar\partial T_{zz}=0$を得る。$b=\bar z$成分からも同様に$\partial T_{\bar z\bar z}=0$を得る。
+    保存則だけでは$\bar\partial T_{zz}=-\partial T_{\bar zz}$しか言えず、トレースレス性と合わせて初めて正則性が従うことに注意する。
+\end{note}
+よって、$T_{zz}$は正則(holomorphic)、$T_{\bar{z}\bar{z}}$は反正則(anti-holomorphic)である。
+このことから次のように演算子を置き直す(Polchinskiでは$\bar T$を$\tilde T$と書いている)。
+\begin{align}
+    T(z)\equiv T_{zz}(z), \quad \bar{T}(\bar{z})\equiv T_{\bar{z}\bar{z}}(\bar z)
+\end{align}
+自由質量ゼロスカラー場においては、$g_{zz}=0$より\eqref{EM tensor}式の$\delta_{ab}$の項が落ちて
+\begin{align}
+    T(z) = -\frac{1}{\alpha'}\no{\partial X^\mu \partial X_\mu}, \quad \bar{T}(\bar{z}) = -\frac{1}{\alpha'}\no{\bar{\partial} X^\mu \bar{\partial} X_\mu}
+\end{align}
+とかける。運動方程式$\partial\bar\partial X^\mu=0$より$\partial X^\mu$は正則、$\bar\partial X^\mu$は反正則なので、$T(z)$の正則性、$\bar T(\bar z)$の反正則性がこの表式からも直接確かめられる。
+\blankline
+エネルギー運動量テンソルと$X^\mu$のOPEは次のようにかける(Polchinski 2.4節)。
+\begin{align}
+    T(z)X^\mu(0,0)\sim\frac{1}{z}\partial X^\mu(0,0)\label{TX OPE}
+\end{align}
+\begin{note}
+    これはWick縮約をとって、既に登場した$XX$のOPE\eqref{XX OPE}式を一回微分して得られる$\partial X^\nu(z)X^\mu(0,0)\sim-\frac{\alpha'}{2}\eta^{\nu\mu}\frac1z$を適用しているに過ぎない。
+    実際、$\no{\partial X^\nu\partial X_\nu}$の2つの$\partial X$のどちらと縮約してもよいので因子2が出て
+    \begin{align}
+        T(z)X^\mu(0,0)\sim-\frac{1}{\alpha'}\cdot2\cdot\qty(-\frac{\alpha'}{2}\frac1z)\partial X^\mu(z)=\frac1z\partial X^\mu(z)\sim\frac1z\partial X^\mu(0,0)
+    \end{align}
+    となる。最後は$\partial X^\mu(z)=\partial X^\mu(0)+O(z)$とTaylor展開し、非特異項を落とした。
+    もしくは\eqref{ward residue}式に$j(z)=iv(z)T(z)$を適用し、$X^\mu$がスカラーであること($\delta X^\mu=-\epsilon v\partial X^\mu-\epsilon^*v^*\bar\partial X^\mu$)を用いても導くことができる(下の一般論で$h=0$とした場合)。
+\end{note}
+Polchinski の教科書におけるOPEの出し方を確認しておこう。
+共形変換$z'=z+\epsilon v(z)$に対応するカレントは、\eqref{EM tensor current}式を定数でない正則な$v(z)$に拡張した
+\begin{align}
+    j(z)=iv(z)T(z),\quad \tilde j(\bar z)=iv(z)^*\bar T(\bar z)
+\end{align}
+である。$T$とのOPEの特異部分を次のように展開しておく。
+\begin{align}
+    T(z)\mathcal{A}(0,0)\sim\sum_{n=0}^{\infty}\frac{1}{z^{n+1}}\mathcal{A}^{(n)}(0,0),\quad
+    \bar T(\bar z)\mathcal{A}(0,0)\sim\sum_{n=0}^{\infty}\frac{1}{\bar z^{n+1}}\tilde{\mathcal{A}}^{(n)}(0,0)
+\end{align}
+$v(z)=\sum_n\frac{z^n}{n!}\partial^nv(0)$と展開して\eqref{ward residue}式に代入すると、$\Res[v(z)T(z)\mathcal{A}(0,0)]=\sum_n\frac{1}{n!}\partial^nv(0)\mathcal{A}^{(n)}(0,0)$より
+\begin{align}
+    \delta \mathcal{A}(0,0)=-\epsilon \sum_{n=0}^{\infty}\frac{1}{n!}\qty[\partial^n v(0)\mathcal{A}^{(n)}(0,0)]-\epsilon^*\sum_{n=0}^{\infty}\frac{1}{n!}\qty[\bar\partial^n v(0)^*\tilde{\mathcal{A}}^{(n)}(0,0)]\label{conformal ward}
+\end{align}
+を得る(Polchinski 2.4節)。
+\begin{note}
+    \eqref{ward residue}式より$\frac{1}{i\epsilon}\delta\mathcal{A}=\Res[iv T\mathcal{A}]+\cdots$なので、$\delta\mathcal{A}=i\epsilon\cdot i\Res[vT\mathcal{A}]+\cdots=-\epsilon\Res[vT\mathcal{A}]+\cdots$である。
+\end{note}
+ここでスケール変換に対して行儀よく変換する場を考える。
+つまり、$z\to z'=\zeta z$($\zeta$は複素数で、$|\zeta|$がスケール変換、$\arg\zeta$が回転を表す)の下で
+\begin{align}
+    \mathcal{A}'(z',\bar{z}')=\zeta^{-h}\bar\zeta^{-\tilde h}\mathcal{A}(z,\bar{z})
+\end{align}
+のように変換される場であり、$(h,\tilde h)$をウェイトと呼ぶ(Polchinski 2.4節)。
+並進$v(z)=1$および回転・スケール変換$v(z)=z$($\zeta=1+\epsilon$)に対しては、まとめて$v(z)=a+bz$として
+\begin{align}
+    \delta \mathcal{A}(z,\bar z) =-\epsilon v\partial \mathcal{A}-h\epsilon(\partial v)\mathcal{A}+(\text{反正則部分})
+\end{align}
+となる。\eqref{conformal ward}式と比べると、$v(0)=a$、$\partial v(0)=b$、$\partial^nv=0\ (n\ge2)$なので
+\begin{align}
+    \mathcal{A}^{(0)} = \partial \mathcal{A},\quad \mathcal{A}^{(1)}=h\mathcal{A}
+\end{align}
+という関係が現れる。よって
+\begin{align}
+    T(z)\mathcal{A}(0,0)\sim\cdots +\frac{h}{z^2}\mathcal{A}(0,0)+\frac{1}{z}\partial \mathcal{A}(0,0)\label{TA OPE}
+\end{align}
+となることがわかる。ここで$\cdots$は$z^{-3}$以上の特異項であり、並進とスケール変換だけからは決まらない。
+これはプライマリ場や準プライマリ場であることを仮定せず、スケール変換のもとでウェイト$(h,\tilde h)$で変換することのみを仮定したより一般の場に対して成り立つOPEの形である。
+\begin{note}
+    $\delta\mathcal{A}$の導出:$\zeta=1+\epsilon$とすると$\mathcal{A}'(z)=(1+\epsilon)^{-h}(1+\epsilon^*)^{-\tilde h}\mathcal{A}(z/\zeta)$なので、$\epsilon$の1次で
+    $\delta\mathcal{A}=\mathcal{A}'(z)-\mathcal{A}(z)=-\epsilon h\mathcal{A}-\epsilon z\partial\mathcal{A}+(\text{反正則部分})$である。これは$v=z$、$\partial v=1$の場合に一致する。
+    なお、$\delta\mathcal{A}$は(上の例2の$\delta X^\mu=-v^a\partial_aX^\mu$と同様に)同じ座標点での変化$\mathcal{A}'(z)-\mathcal{A}(z)$として定義している。
+\end{note}
+\blankline
+次にプライマリ場に限定して考える。任意の共形変換に対してテンソル場のように変換する場をプライマリ場という。すなわち、プライマリ場$\mathcal{O}(z,\bar{z})$は任意の共形変換$z\to z'(z)$の下で
+\begin{align}
+    \mathcal{O}'(z', \bar{z}') = (\partial_z z')^{-h} (\partial_{\bar{z}} \bar{z}')^{-\tilde{h}} \mathcal{O}(z, \bar{z}) 
+\end{align}
+のように変換される(Polchinski 2.4節)。$z'=z+\epsilon v(z)$とすると$\partial_zz'=1+\epsilon\partial v$なので、先ほどと異なり任意の正則な$v$に対して、変分は(正則部分について)2項しか現れない。具体的には
+\begin{align}
+    \delta \mathcal{O} = -\epsilon v \partial \mathcal{O}-h \epsilon(\partial v)\mathcal{O} -\epsilon^* v^*\bar\partial\mathcal{O}-\tilde h\epsilon^*(\bar\partial v^*)\mathcal{O}
+\end{align}
+の形で与えられる。\eqref{conformal ward}式と比べると、$\partial^nv\ (n\ge2)$の係数がないので$\mathcal{O}^{(n)}=0\ (n\ge2)$であり
+\begin{align}
+    T(z)\mathcal{O}(0,0)\sim\frac{h}{z^2}\mathcal{O}(0,0)+\frac{1}{z}\partial\mathcal{O}(0,0),\quad
+    \bar T(\bar z)\mathcal{O}(0,0)\sim\frac{\tilde h}{\bar z^2}\mathcal{O}(0,0)+\frac{1}{\bar z}\bar\partial\mathcal{O}(0,0)
+\end{align}
+となる。すなわち、プライマリ場と$T$のOPEは$z^{-2}$より強い特異性をもたない。
+\begin{note}
+    例:$\partial X^\mu$は$(h,\tilde h)=(1,0)$のプライマリ場である。実際、\eqref{TX OPE}式を$z$ではなく$X$の位置$z_0$について微分すると
+    \begin{align}
+        T(z)\partial X^\mu(0)\sim\frac{1}{z^2}\partial X^\mu(0)+\frac{1}{z}\partial^2X^\mu(0)
+    \end{align}
+    となる(Polchinski 2.4節)。一方、$X^\mu$はウェイト$(0,0)$であり、$T$自身は$T(z)T(0)\sim\frac{D}{2z^4}+\frac{2}{z^2}T(0)+\frac1z\partial T(0)$と$z^{-4}$の項をもつのでウェイト$(2,0)$だがプライマリ場ではない。
+\end{note}
+\subsubsection{\texorpdfstring{平面波演算子$\no{e^{ik\cdot X}}$}{平面波演算子 :exp(ikX):}}
+自由スカラー場の理論で最も重要な演算子の1つが、平面波演算子
+\begin{align}
+    \no{e^{ik\cdot X(z,\bar z)}}=\sum_{n=0}^\infty\frac{i^n}{n!}k_{\mu_1}\cdots k_{\mu_n}\no{X^{\mu_1}\cdots X^{\mu_n}}(z,\bar z)
+\end{align}
+である。ここで$k_\mu$は定数のベクトルであり、後で見るように標的時空における運動量と解釈される。
+指数関数の中には同じ点での$X$の積が無限個含まれるので、正規順序をとらなければ定義できない(自己縮約$\ln|z_{ii}|^2$が発散する)。
+\blankline
+\textbf{$X$、$\partial X$とのOPE}\quad
+\eqref{FG normal}式を用いると、$X^\mu$と$\no{e^{ik\cdot X}}$のOPEは
+\begin{align}
+    X^\mu(z,\bar z)\no{e^{ik\cdot X(0,0)}}=\no{X^\mu(z,\bar z)e^{ik\cdot X(0,0)}}-\frac{i\alpha'}{2}k^\mu\ln|z|^2\no{e^{ik\cdot X(0,0)}}
+    \sim-\frac{i\alpha'}{2}k^\mu\ln|z|^2\no{e^{ik\cdot X(0,0)}}\label{X eikX OPE}
+\end{align}
+となる(Polchinski 2.2節)。これを$z$で微分すれば
+\begin{align}
+    \partial X^\mu(z)\no{e^{ik\cdot X(0,0)}}\sim-\frac{i\alpha'}{2}\frac{k^\mu}{z}\no{e^{ik\cdot X(0,0)}}\label{dX eikX OPE}
+\end{align}
+を得る。
+\begin{note}
+    $X^\mu(z)$は1個の場なので、$\no{e^{ik\cdot X}}$の中の$X$との縮約は高々1回である。$\no{e^{ik\cdot X}}$の中のどの$X^\nu$と縮約してもよく、$e^{ik\cdot X}$を$X_\nu$で1回微分すると$ik^\nu e^{ik\cdot X}$となるので、縮約$-\frac{\alpha'}{2}\eta^{\mu}{}_{\nu}\ln|z|^2$との積で
+    $-\frac{\alpha'}{2}\ln|z|^2\cdot ik^\mu\no{e^{ik\cdot X}}$
+    となる。これは\eqref{FG normal exp}式で指数関数を1次まで展開したものに他ならない。
+\end{note}
+\blankline
+\textbf{並進のWard恒等式と運動量}\quad
+世界面上の時空並進のカレント\eqref{translation current}式$j^\mu=\frac{i}{\alpha'}\partial X^\mu$とのOPEは、\eqref{dX eikX OPE}式より
+\begin{align}
+    j^\mu(z)\no{e^{ik\cdot X(0,0)}}\sim\frac{k^\mu}{2z}\no{e^{ik\cdot X(0,0)}},\quad
+    \tilde j^\mu(\bar z)\no{e^{ik\cdot X(0,0)}}\sim\frac{k^\mu}{2\bar z}\no{e^{ik\cdot X(0,0)}}
+\end{align}
+である。留数の和は$k^\mu$であり、\eqref{ward residue}式より$\no{e^{ik\cdot X}}$は並進$X^\mu\to X^\mu+\epsilon a^\mu$のもとで$\delta\no{e^{ik\cdot X}}=i\epsilon\,a\cdot k\no{e^{ik\cdot X}}$と変換する。
+すなわち、$\no{e^{ik\cdot X}}$は時空の運動量$k^\mu$をもつ演算子である。
+\begin{note}
+    直接確かめると、$X\to X+\epsilon a$で$e^{ik\cdot X}\to e^{ik\cdot X}e^{i\epsilon a\cdot k}=e^{ik\cdot X}(1+i\epsilon a\cdot k+\cdots)$となり、Ward恒等式の結果と一致する。
+    時空の運動量の保存則は、このWard恒等式(あるいは後で述べる$X$のゼロモード積分)から従う。
+\end{note}
+\blankline
+\textbf{$T$とのOPEとウェイト}\quad
+$T(z)=-\frac{1}{\alpha'}\no{\partial X^\mu\partial X_\mu}$は$\partial X$を2個含むので、$\no{e^{ik\cdot X}}$との縮約は1回と2回の2種類がある。結果は
+\begin{align}
+    T(z)\no{e^{ik\cdot X(0,0)}}\sim\frac{\alpha'k^2}{4z^2}\no{e^{ik\cdot X(0,0)}}+\frac{1}{z}\no{\partial e^{ik\cdot X(0,0)}}\label{T eikX OPE}
+\end{align}
+となる(Polchinski 2.4節)。反正則部分も同様である。
+よって$\no{e^{ik\cdot X}}$はウェイト
+\begin{align}
+    h=\tilde h=\frac{\alpha'k^2}{4}\label{eikX weight}
+\end{align}
+のプライマリ場である($z^{-2}$より強い特異性がない)。
+$X^\mu$自身はウェイト$0$であったのに対し、その指数関数は運動量$k$に依存する非自明なウェイトをもつことに注意する。これは正規順序のために古典的な次元解析とずれる、いわば量子補正(異常次元)である。
+\begin{note}
+    \textbf{2回縮約}:$\partial X^\mu(z)$と$\partial X_\mu(z)$がそれぞれ$\no{e^{ik\cdot X}}$の中の$X$と縮約する。各縮約は\eqref{dX eikX OPE}式より$-\frac{i\alpha'}{2}\frac{k}{z}$を与えるので
+    \begin{align}
+        -\frac{1}{\alpha'}\qty(-\frac{i\alpha'}{2}\frac{k^\mu}{z})\qty(-\frac{i\alpha'}{2}\frac{k_\mu}{z})\no{e^{ik\cdot X}}=-\frac{1}{\alpha'}\cdot\qty(-\frac{\alpha'^2k^2}{4z^2})\no{e^{ik\cdot X}}=\frac{\alpha'k^2}{4z^2}\no{e^{ik\cdot X}}
+    \end{align}
+    となる。($\no{e^{ik\cdot X}}$の中から$X$を2個選ぶと$e^{ik\cdot X}$を2回微分したことになり$(ik^\mu)(ik_\mu)$が出る。)
+
+    \textbf{1回縮約}:2個の$\partial X$のどちらか一方が縮約するので因子2が出て
+    \begin{align}
+        -\frac{1}{\alpha'}\cdot2\cdot\qty(-\frac{i\alpha'}{2}\frac{k^\mu}{z})\no{\partial X_\mu(z)e^{ik\cdot X(0,0)}}=\frac{1}{z}\no{ik\cdot\partial X(z)\,e^{ik\cdot X(0,0)}}
+    \end{align}
+    となる。$\partial X(z)=\partial X(0)+O(z)$と展開して非特異項を落とすと$\frac1z\no{ik\cdot\partial X\,e^{ik\cdot X}}(0)=\frac1z\partial\no{e^{ik\cdot X}}(0)$となる。
+
+    なお、ここでの$k^2=k^\mu k_\mu=\eta^{\mu\nu}k_\mu k_\nu$である。Minkowski計量$\eta=\mathrm{diag}(-1,1,\dots,1)$では$k^2=-m^2$となる。
+\end{note}
+\blankline
+\textbf{$\no{e^{ik\cdot X}}$どうしのOPEと相関関数}\quad
+2つの平面波演算子の積は、\eqref{FG normal exp}式の指数関数をすべての次数で足し上げることで
+\begin{align}
+    \no{e^{ik_1\cdot X(z,\bar z)}}\no{e^{ik_2\cdot X(0,0)}}=|z|^{\alpha'k_1\cdot k_2}\no{e^{ik_1\cdot X(z,\bar z)+ik_2\cdot X(0,0)}}
+    =|z|^{\alpha'k_1\cdot k_2}\qty[\no{e^{i(k_1+k_2)\cdot X(0,0)}}+O(z,\bar z)]\label{eikX eikX OPE}
+\end{align}
+となる(Polchinski 2.2節)。右辺の運動量は$k_1+k_2$であり、運動量が保存していることがわかる。
+\begin{note}
+    $\mathcal{F}=e^{ik_1\cdot X(z)}$、$\mathcal{G}=e^{ik_2\cdot X(0)}$とすると、$\frac{\delta}{\delta X_{\mathcal{F}}}\to ik_1$、$\frac{\delta}{\delta X_{\mathcal{G}}}\to ik_2$なので、\eqref{FG normal exp}式の指数の肩は
+    \begin{align}
+        -\frac{\alpha'}{2}\ln|z|^2\,(ik_1)\cdot(ik_2)=\frac{\alpha'}{2}k_1\cdot k_2\ln|z|^2
+    \end{align}
+    となる。$n$回縮約の項は$\frac{1}{n!}(\cdots)^n$であり、これを足し上げると$\exp\qty(\frac{\alpha'}{2}k_1\cdot k_2\ln|z|^2)=|z|^{\alpha'k_1\cdot k_2}$を得る。
+\end{note}
+同様にして、球面(複素平面)上の$n$点相関関数は
+\begin{align}
+    \expval{\prod_{i=1}^n\no{e^{ik_i\cdot X(z_i,\bar z_i)}}}=iC(2\pi)^D\delta^D\qty(\sum_{i=1}^nk_i)\prod_{i<j}|z_{ij}|^{\alpha'k_i\cdot k_j}\label{eikX npoint}
+\end{align}
+となる(Polchinski 6.2節)。デルタ関数は$X$のゼロモード(定数モード)$x_0^\mu$についての積分$\int d^Dx_0\,e^{i\sum_ik_i\cdot x_0}$から現れ、時空の運動量保存を表す。$C$は規格化定数である。
+\begin{note}
+    \eqref{eikX npoint}式は、全ペア$(i,j)$について\eqref{eikX eikX OPE}式と同じ縮約の因子$|z_{ij}|^{\alpha'k_i\cdot k_j}$が出ることから理解できる。
+    デルタ関数がない($\sum k_i\neq0$)場合、$z_i$をすべて同じだけスケール変換すると右辺は$\lambda^{\alpha'\sum_{i<j}k_i\cdot k_j}$で変わるが、$\sum k_i=0$なら$\sum_{i<j}k_i\cdot k_j=-\frac12\sum_ik_i^2$となり、各演算子のウェイト$h_i=\frac{\alpha'k_i^2}{4}$から期待されるスケーリング$\lambda^{-\sum_i(h_i+\tilde h_i)}=\lambda^{-\frac{\alpha'}{2}\sum_ik_i^2}$と整合する。
+\end{note}
+\blankline
+\textbf{将来何に使われるか:頂点演算子}\quad
+$\no{e^{ik\cdot X}}$は弦理論において、弦の状態を世界面上の局所演算子として表す\textbf{頂点演算子}(vertex operator)の最も基本的なものである。主な用途を挙げておく。
+\begin{enumerate}
+    \item \textbf{状態演算子対応}(Polchinski 2.8節):共形場理論では、原点に挿入した局所演算子と、円筒上の状態が1対1に対応する。$\no{e^{ik\cdot X}}$は運動量$k$をもつ弦の基底状態$\ket{0;k}$に対応する。
+    \item \textbf{質量殻条件とタキオン}(Polchinski 3.6節):弦の散乱を計算するときは、頂点演算子を世界面上で積分した$\int d^2z\,\mathcal{V}(z,\bar z)$を挿入する。これがWeyl不変(共形不変)であるためには$d^2z$のウェイト$(-1,-1)$を打ち消すために$\mathcal{V}$のウェイトが$(1,1)$でなければならない。\eqref{eikX weight}式より
+    \begin{align}
+        \frac{\alpha'k^2}{4}=1\quad\Longrightarrow\quad m^2=-k^2=-\frac{4}{\alpha'}
+    \end{align}
+    となり、閉じたボソン弦の基底状態は質量の2乗が負の\textbf{タキオン}であることがわかる。このように「頂点演算子がウェイト$(1,1)$のプライマリ場である」という条件が、時空の粒子の質量殻条件を与える。
+    \item \textbf{質量ゼロ状態}:$\no{\partial X^\mu\bar\partial X^\nu e^{ik\cdot X}}$はウェイト$\qty(1+\frac{\alpha'k^2}{4},1+\frac{\alpha'k^2}{4})$をもつので、$(1,1)$の条件から$k^2=0$、すなわち質量ゼロとなる。さらにプライマリ場であるための条件から横波条件$k_\mu\varepsilon^{\mu\nu}=0$が従い、偏極$\varepsilon_{\mu\nu}$の対称トレースレス部分・反対称部分・トレース部分がそれぞれ\textbf{重力子}・反対称テンソル場$B_{\mu\nu}$・\textbf{ディラトン}に対応する。弦理論が重力を含むことの直接的な証拠である。
+    \item \textbf{散乱振幅}(Polchinski 6章):散乱振幅は頂点演算子の相関関数を世界面上の挿入位置について積分したもので与えられる。\eqref{eikX npoint}式を用いると、4点のタキオン散乱振幅として\textbf{Virasoro–Shapiro振幅}が得られる。開弦では境界上の頂点演算子$\no{e^{ik\cdot X}}$(ウェイト$\alpha'k^2$、タキオンの質量$m^2=-1/\alpha'$)から\textbf{Veneziano振幅}が得られる。
+    \item \textbf{コンパクト化とT双対性}(Polchinski 8章):$X$が円周上に値をとると$k$が量子化され、さらに巻き付き数をもつ演算子$e^{ik_LX_L+ik_RX_R}$に一般化される。ウェイトは$h=\frac{\alpha'k_L^2}{4}$、$\tilde h=\frac{\alpha'k_R^2}{4}$となり、T双対性や特別な半径でのゲージ対称性の増大が議論される。
+    \item \textbf{ボソン化}(Polchinski 10章):2次元では$e^{iH}$型の演算子がフェルミオンとして振る舞い、超弦理論でのスピン場の構成などに使われる。
+\end{enumerate}
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[>=stealth]
+        % 左:球面上の頂点演算子
+        \shade[ball color=blue!10] (0,0) circle (1.4);
+        \draw (0,0) circle (1.4);
+        \draw[dashed,thin] (1.4,0) arc (0:180:1.4 and 0.35);
+        \draw (-1.4,0) arc (180:360:1.4 and 0.35);
+        \foreach \x/\y/\lx/\ly/\n in {-0.6/0.7/-1.7/1.35/1,0.6/0.75/1.7/1.35/2,-0.6/-0.75/-1.7/-1.35/3,0.6/-0.7/1.7/-1.35/4}{
+            \fill (\x,\y) circle (1.8pt);
+            \draw[thin,gray] (\x,\y) -- (\lx*0.8,\ly*0.85);
+            \node[font=\scriptsize] at (\lx,\ly) {$e^{ik_{\n}\cdot X}$};
+        }
+        \node at (0,-1.85) {(a) 球面上の頂点演算子の挿入};
+        \draw[<->,thick] (2.4,0) -- (3.3,0);
+        % 右:散乱過程
+        \begin{feynhand}
+            \vertex [grayblob] (b) at (5.2,0) {};
+            \vertex (i1) at (4.0,1.1) {$k_1$};
+            \vertex (i2) at (4.0,-1.1) {$k_2$};
+            \vertex (o1) at (6.6,1.1) {$k_3$};
+            \vertex (o2) at (6.6,-1.1) {$k_4$};
+            \propag [sca] (i1) to (b);
+            \propag [sca] (i2) to (b);
+            \propag [sca] (b) to (o1);
+            \propag [sca] (b) to (o2);
+        \end{feynhand}
+        \node at (5.2,-1.85) {(b) 時空での4点散乱};
+    \end{tikzpicture}
+    \caption{閉弦の木レベル散乱振幅。(a) 球面上の4点に頂点演算子$\no{e^{ik_i\cdot X}}$を挿入した相関関数を、挿入位置について積分する。(b) これは時空で運動量$k_i$をもつ4つのタキオン(点線)の散乱に対応する。灰色の円は弦の相互作用をまとめたものであり、場の理論の1つの頂点ではない。}
+\end{figure}
+また、この部分で気をつけないといけないことがある。$X$は(0,0)のスカラーであるため、その関数である$e^{ik\cdot X}$も(0,0)のスカラーであるように思われる。しかし、量子論では発散する量を除くため、正規順序が必要である。
+このため、$${:}\mathcal F{:} = \exp\!\left(\frac{\alpha'}{4}\int\!\!\int\ln|z_{12}|^2\frac{\delta}{\delta X}\cdot\frac{\delta}{\delta X}\right)\mathcal F$$
+から$\ln |z_{12}|^2$の項による変換に対するfactorが生じるのである。
+
+\subsection{free CFTs}
+この節では、3つの自由場のCFTの族を扱う。
+具体的には、線形ディラトン、bc,$\beta\gamma$理論を扱う。
+次の節でこれらは、gauge fixingをしたときに出現することをみる。
+\subsubsection{線形ディラトンCFT}
+複素座標で書かれたgauge fixedしたポリヤコフ作用に基づいて、
+次のようなエネルギー運動量テンソルを持つCFTの族を考える。
+\begin{align}
+    T(z) &= -\frac{1}{\alpha'} :\partial X^\mu \partial X_\mu: + V_\mu \partial^2 X^\mu \\
+    \widetilde{T}(\bar{z}) &= -\frac{1}{\alpha'} :\bar{\partial} X^\mu \bar{\partial} X_\mu: + V_\mu \bar{\partial}^2 X^\mu
+\end{align}
+$V_\mu$はある固定された$d$次元ベクトルである。
+この状況下でTT\ OPEを考えると、中心電荷は次のような値を持つ。
+\begin{align}
+    c=\tilde{c}=D+6\alpha' V^2
+\end{align}
+1項目は自由スカラー場からの寄与、2項目は線形ディラトンの寄与である。
+\begin{note}
+ディラトンの寄与を明示的に確かめてみよう。
+\begin{align}
+    T(z)T(0)\sim& V_\mu V_\nu \partial^2 X^\mu \partial^2 X^\nu\\
+=& \frac{3\alpha' V^2}{z^4}
+    + \cdots
+\end{align}
+最後の部分は\eqref{XX log}式を2回微分した結果である
+\begin{align}
+    \partial^2 X^\mu(z_2) \partial^2 X^\nu(z_1)=\partial_{z_1}^2\partial_{z_2}^2\qty( -\frac{\alpha'}{2}\eta^{\mu\nu}\ln{|z_{12}|^2} )\sim \frac{3\alpha' \eta^{\mu\nu}}{z_{21}^4} + \cdots
+\end{align}
+\end{note}
+このときの$T X^\mu$ OPEは
+\begin{align}
+    T(z) X^\mu(0) \sim \frac{V^\mu}{2z^2} + \frac{\partial X^\mu(0)}{z} + \cdots
+\end{align}
+となることから\eqref{TA OPE}に従い、$X^\mu$の共形次元は$h=0$ではなく$h=V^\mu$であることがわかる。
+したがって、共形変換を生成するベクトル場に対して$X$の変分は次のようにかける。
+\begin{align}
+   \delta X^\mu = -\epsilon v \partial X^\mu - \epsilon v^* \bar{\partial} X^\mu - \frac{\epsilon}{2} \alpha' V^\mu [\partial v + (\partial v)^*] \label{dilaton }
+\end{align}
+この式が何を表しているか考えてみよう。
+前提として、今作用の形は変えず、energy-momentum tensorの表式だけを変えていた。また、表式を変える前であれば$X^\mu$は共形次元$h=0$のスカラーであった。しかし、ここではあたかも共形次元を持つ場のように見える。
+これは同じ作用に対する異なる共形対称性と見ることができる。
+もはや$X^\mu$はテンソルのように変換するのではなく、その変分は
+非斉次項を持つようになっていると見ることができる。
+\\
+energy-momentum tensorは弦理論で重要な役割を果たす。
+それは特に曲がった空間の計量と結合するときに重要である。$V^\mu$が異なるというのは異なるCFTを意味する。
+$V^\mu$が選ばれるということは、空間の中に特定の方向が選ばれていることを意味する。
+この理由からこのCFTにおいてはローレンツ対称性が破れていることに注意する。
+この線形ディラトン場の物理的意義は3章で見ることにする。
+\subsubsection{bc CFT}
+反可換(Grassmann)場$b,c$のCFTを考えてみる。
+ここでは作用を次のように与える。
+\begin{align}
+    S=\frac{1}{2\pi}\int d^2 z\  b\bar{\partial}c
+\end{align}
+これは$b,c$が次のような共形次元を持つとき、
+共形不変性をいうことができる。
+\begin{align}
+    h_b=\lambda, \quad h_c=1-\lambda
+\end{align}
+\begin{note}
+    実際に作用が共形不変なのか確認してみよう。$z\to z' = f(z)$の共形変換を考える。
+    このとき、場は次のように変換する。
+    \begin{align}
+        b'(z') &= \left(\frac{dz'}{dz}\right)^{-\lambda} b(z), \\
+        c'(z') &= \left(\frac{dz'}{dz}\right)^{-(1-\lambda)} c(z)
+    \end{align}
+    また、積分 measure $d^2 z$ は $d^2 z' = \left|\frac{dz'}{dz}\right|^2 d^2 z$ と変換するため、作用全体も共形変換に対して不変であることが確認できる。
+\end{note}
+これにより異なるCFTを得ることができる。(これは実際にはdilaton CFTと同様の族であることが10章で確認される。)
+この作用に対する運動方程式を導出してみよう。
+$b,c$はGrassmann数なので、汎関数微分は左から作用するもの(左微分)とし、$X$の場合と同様に$d^2z$に対して
+\begin{align}
+    \frac{\delta b(z',\bar z')}{\delta b(z,\bar z)}=\frac{\delta c(z',\bar z')}{\delta c(z,\bar z)}=\delta^2(z-z',\bar z-\bar z')
+\end{align}
+と規格化する。まず作用の汎関数微分を求めておく。
+\begin{align}
+    \frac{\delta S}{\delta b(z,\bar z)}=\frac{1}{2\pi}\bar\partial c(z,\bar z),\qquad
+    \frac{\delta S}{\delta c(z,\bar z)}=\frac{1}{2\pi}\bar\partial b(z,\bar z)\label{bc dS}
+\end{align}
+\begin{note}
+    $b\to b+\delta b$とすると$\delta S=\frac{1}{2\pi}\int d^2z\,\delta b\,\bar\partial c$であり、$\delta b$が左端にあるので左微分はそのまま$\frac{1}{2\pi}\bar\partial c$である。
+    $c\to c+\delta c$とすると、部分積分して
+    \begin{align}
+        \delta S=\frac{1}{2\pi}\int d^2z\,b\,\bar\partial\delta c=-\frac{1}{2\pi}\int d^2z\,(\bar\partial b)\,\delta c=+\frac{1}{2\pi}\int d^2z\,\delta c\,\bar\partial b
+    \end{align}
+    となる。最後の等号ではGrassmann数$\bar\partial b$と$\delta c$を入れ替えたので符号が1回反転している。よって左微分は$\frac{1}{2\pi}\bar\partial b$である。
+\end{note}
+全微分の経路積分が$0$になることを用いると
+\begin{lalign}
+    0=&\int [db][dc]\frac{\delta}{\delta b(z,\bar z)}e^{-S}\\
+    = &-\int [db][dc] \frac{1}{2\pi} \bar{\partial} c(z,\bar z) \ e^{-S}
+\end{lalign}
+であり、他の演算子が$z$に挿入されていない限り$\bar{\partial} c = 0$が演算子方程式として成り立つ。$\frac{\delta}{\delta c}$についても同様にして
+\begin{align}
+\bar{\partial}b = 0
+\end{align}
+を得ることができる。
+\blankline
+次に、同じ方法を他の演算子が挿入されている場合に適用する。$X$の場合(\eqref{XX green eq}式)と同様に、$c(z',\bar z')$を挿入して
+\begin{lalign}
+0=&\int [db][dc]\frac{\delta}{\delta c(z,\bar z)}\qty[c(z',\bar z')e^{-S}]\\
+=&\int [db][dc]\left[\frac{\delta c(z',\bar z')}{\delta c(z,\bar z)} e^{-S} - c(z',\bar z') \frac{\delta}{\delta c(z,\bar z)} e^{-S}\right]\\
+=&\int [db][dc] \left[ \delta^2(z-z',\bar z-\bar z') e^{-S} + c(z',\bar z') \frac{\delta S}{\delta c(z,\bar z)} e^{-S} \right]\\
+=&\int [db][dc] \left[ \delta^2(z-z',\bar z-\bar z') + \frac{1}{2\pi}c(z',\bar z')\, \bar{\partial} b(z,\bar z) \right]e^{-S}\\
+=&\int [db][dc] \left[ \delta^2(z-z',\bar z-\bar z') - \frac{1}{2\pi}\bar{\partial} b(z,\bar z)\,c(z',\bar z') \right]e^{-S}
+\end{lalign}
+を得る。よって演算子方程式として
+\begin{align}
+    \bar\partial b(z,\bar z)\,c(z',\bar z')=2\pi\delta^2(z-z',\bar z-\bar z')\label{bc eom delta}
+\end{align}
+が成り立つ。$z\neq z'$では$\bar\partial b=0$であるが、$c$が挿入された点でデルタ関数の接触項が現れる。
+\begin{note}
+    各行の変形を確認する。
+    \begin{itemize}
+        \item 2行目:左微分$\frac{\delta}{\delta c}$がGrassmann奇の$c(z')$を通り過ぎて$e^{-S}$(Grassmann偶)に作用するとき、符号$(-1)$がつく。
+        \item 3行目:$\frac{\delta c(z')}{\delta c(z)}$は$1$ではなく$\delta^2(z-z',\bar z-\bar z')$である。また$\frac{\delta}{\delta c}e^{-S}=-\frac{\delta S}{\delta c}e^{-S}$なので、2行目の$(-1)$と合わせて$+$になる。
+        \item 4行目:\eqref{bc dS}式を代入した。
+        \item 5行目:Grassmann数$c(z')$と$\bar\partial b(z)$を入れ替えて符号が反転した。
+    \end{itemize}
+    元の式のように$\frac{\delta c}{\delta c}=1$としてしまうと、$z\neq z'$で$\bar\partial b\,c=-2\pi$という矛盾した結果になる。デルタ関数は$z=z'$のときだけ寄与するので、離れた点では$\bar\partial b=0$と整合する。
+    同様に$b(z')$を挿入して$\frac{\delta}{\delta b(z)}$を作用させると、$\bar\partial c(z,\bar z)\,b(z',\bar z')=2\pi\delta^2(z-z',\bar z-\bar z')$を得る。
+\end{note}
+$\bar\partial\frac{1}{z}=2\pi\delta^2(z,\bar z)$
+であるので、\eqref{bc eom delta}式の解として
+\begin{align}
+    b(z_1)c(z_2)\sim\frac{1}{z_{12}},\qquad c(z_1)b(z_2)\sim\frac{1}{z_{12}}\label{bc OPE}
+\end{align}
+を得る。
+これにより、$b$と$c$のOPEが決まる。
+一方、$bb$同士や$cc$同士のOPEは特異項を持たない。これは作用に$bb$や$cc$の項が含まれていないためである。
+\begin{align}
+    b(z_1)b(z_2)=\mathcal{O}(z_{12})
+    \ \ c(z_1)c(z_2)=\mathcal{O}(z_{12})
+\end{align}
+この場合のenergy-momentum tensorを計算してみよう。
+\begin{lalign}
+    \delta S =& \frac{1}{2\pi} \int d^2 z \, (\delta b \, \bar{\partial} c + b \, \bar{\partial} \delta c)
+\end{lalign}
+ここで変分としては共形変換$z\to z'=z+\epsilon v(z)$($v$は正則)をとる。$b,c$はそれぞれウェイト$(\lambda,0)$、$(1-\lambda,0)$のプライマリ場なので
+\begin{align}
+    \delta b=-\epsilon\qty[v\partial b+\lambda(\partial v)b],\qquad
+    \delta c=-\epsilon\qty[v\partial c+(1-\lambda)(\partial v)c]
+\end{align}
+である。ネーターの方法(\eqref{noether variation}式)に従い、$\epsilon\to\epsilon\rho(z,\bar z)$と位置に依存させて作用の変化を計算する。
+\eqref{noether variation}式の後の注の関係$\frac{i\epsilon}{2\pi}\int d^2\sigma\,j^a\partial_a\rho=-\delta S$を複素座標で書くと
+\begin{align}
+    -\delta S=\frac{i\epsilon}{2\pi}\int d^2z\,\qty(j\,\bar\partial\rho+\tilde j\,\partial\rho)\label{noether complex}
+\end{align}
+となる($j\equiv j_z$、$\tilde j\equiv j_{\bar z}$)。
+\begin{note}
+    $d^2z=2d^2\sigma$、$j^z=g^{z\bar z}j_{\bar z}=2\tilde j$、$j^{\bar z}=2j$より
+    $\int d^2\sigma\,j^a\partial_a\rho=\frac12\int d^2z\,(j^z\partial\rho+j^{\bar z}\bar\partial\rho)=\int d^2z\,(\tilde j\,\partial\rho+j\,\bar\partial\rho)$である。
+\end{note}
+計算すると
+\begin{align}
+    \delta S=-\frac{\epsilon}{2\pi}\int d^2z\,\bar\partial\rho\,\qty[v\,b\,\partial c+(1-\lambda)(\partial v)\,bc]+\frac{\epsilon}{2\pi}\int d^2z\,\partial\rho\,v\,b\,\bar\partial c
+\end{align}
+となる。\eqref{noether complex}式と比べると
+\begin{align}
+    j(z)=-i\qty[v\,b\,\partial c+(1-\lambda)(\partial v)\,bc],\qquad \tilde j=iv\,b\,\bar\partial c=0\quad(\text{運動方程式より})
+\end{align}
+を得る。
+\begin{note}
+    $b\,\bar\partial\delta c$の項で$\bar\partial$が$\rho$に作用する部分と$\rho$に作用しない部分に分ける。$v$は正則なので$\bar\partial v=0$に注意すると
+    \begin{align}
+        b\,\bar\partial\delta c=-\epsilon(\bar\partial\rho)\,b\qty[v\partial c+(1-\lambda)(\partial v)c]-\epsilon\rho\, b\qty[v\partial\bar\partial c+(1-\lambda)(\partial v)\bar\partial c]
+    \end{align}
+    である。$\rho$に比例する項を$\delta b\,\bar\partial c$の項と合わせると
+    \begin{align}
+        -\epsilon\rho\qty[v\,\partial b\,\bar\partial c+\lambda(\partial v)b\,\bar\partial c+v\,b\,\partial\bar\partial c+(1-\lambda)(\partial v)\,b\,\bar\partial c]
+        =-\epsilon\rho\,\partial\qty(v\,b\,\bar\partial c)
+    \end{align}
+    と全微分にまとまる($\lambda$が打ち消し合うのは、$b\bar\partial c\,d^2z$全体のウェイトが$(0,0)$、すなわち作用が共形不変であることの反映である)。
+    部分積分すると$+\epsilon\int d^2z\,(\partial\rho)\,v\,b\,\bar\partial c$となり、上の結果を得る。
+    $\rho=$定数ならば$\delta S=0$となり、確かに対称性になっている。
+\end{note}
+$j$を\eqref{EM tensor current}式のように$j=iv(z)T(z)$の形にしたい。$(\partial v)bc=\partial(v\,bc)-v\,\partial(bc)$を用いると
+\begin{align}
+    j=iv\qty[-b\,\partial c+(1-\lambda)\partial(bc)]-i(1-\lambda)\partial(v\,bc)
+\end{align}
+となる。最後の項は全微分なので周回積分$\oint dz$に寄与せず、Ward恒等式(電荷)には影響しない。よってこれを落とすと
+\begin{align}
+    T(z)=-b\,\partial c+(1-\lambda)\partial(bc)=(1-\lambda)(\partial b)c-\lambda\, b\,\partial c
+\end{align}
+であり、量子論では正規順序をとって
+\begin{align}
+    T(z)=\no{(\partial b)c}-\lambda\,\partial\no{bc},\qquad \tilde T(\bar z)=0\label{bc EM tensor}
+\end{align}
+を得る(Polchinski 2.5節)。ここで正規順序は$\no{b(z_1)c(z_2)}=b(z_1)c(z_2)-\frac{1}{z_{12}}$で定義する。
+$b,c$はともに正則で$\tilde h=0$なので、反正則部分$\tilde T$は$0$である。
+\begin{note}
+    \textbf{改良項の意味}:並進($v=$定数、$\partial v=0$)だけを考えると$T_{\text{can}}=-b\,\partial c=(\partial c)b$という正準なエネルギー運動量テンソルが得られるが、これでは$\lambda$の情報が入らない。
+    $\lambda$に依存する$\partial(bc)$の項は、回転・スケール変換($\partial v\neq0$)を正しく生成するために必要な「改良項」であり、全微分なので並進の電荷$\oint T\,dz$は変えない。
+    また、曲がった世界面上で$b$を$\lambda$個の下付き添字をもつテンソル、$c$を$\lambda-1$個の上付き添字をもつテンソルとして共変な作用を書き、\eqref{EM tensor def}式に従って計量で変分しても同じ結果が得られる。
+\end{note}
+\blankline
+\textbf{OPEによる確認}\quad
+\eqref{bc EM tensor}式が正しいことを、$T$と$b,c$のOPEから確かめる。$b,c$がウェイト$(\lambda,0)$、$(1-\lambda,0)$のプライマリ場であれば
+\begin{align}
+    T(z)b(0)\sim\frac{\lambda}{z^2}b(0)+\frac1z\partial b(0),\qquad
+    T(z)c(0)\sim\frac{1-\lambda}{z^2}c(0)+\frac1z\partial c(0)\label{T bc OPE}
+\end{align}
+となるはずである。実際に\eqref{bc OPE}式を用いて計算すると、この通りになる。
+\begin{note}
+    \textbf{$T(z)b(0)$}:$b(0)$と縮約できるのは$c(z)$のみで、$c(z)b(0)\sim\frac1z$である。
+    第1項は$(\partial b)(z)\,\underbrace{c(z)b(0)}_{1/z}=\frac1z\partial b(z)$。
+    第2項は$-\lambda\partial_z\qty[b(z)\cdot\frac1z]=\frac{\lambda}{z^2}b(z)-\frac{\lambda}{z}\partial b(z)$。
+    $b(z)=b(0)+z\partial b(0)+\cdots$と展開すると
+    \begin{align}
+        \frac1z\partial b(0)+\frac{\lambda}{z^2}b(0)+\frac{\lambda}{z}\partial b(0)-\frac{\lambda}{z}\partial b(0)=\frac{\lambda}{z^2}b(0)+\frac1z\partial b(0)
+    \end{align}
+    \textbf{$T(z)c(0)$}:$c(0)$と縮約できるのは$b(z)$のみで、$b(z)c(0)\sim\frac1z$である。ただし$b(z)$と$c(0)$の間に$c(z)$があるので、$c(z)c(0)=-c(0)c(z)$と入れ替えて符号$(-1)$がつく。
+    第1項は$-\partial_z\qty(\frac1z)c(z)=\frac{1}{z^2}c(z)$。
+    第2項は$-\lambda\partial_z\qty[-\frac1z c(z)]=-\frac{\lambda}{z^2}c(z)+\frac{\lambda}{z}\partial c(z)$。
+    展開すると
+    \begin{align}
+        \frac{1-\lambda}{z^2}c(0)+\frac{1-\lambda}{z}\partial c(0)+\frac{\lambda}{z}\partial c(0)=\frac{1-\lambda}{z^2}c(0)+\frac1z\partial c(0)
+    \end{align}
+    改良項$-\lambda\partial\no{bc}$がなければ$b$のウェイトは$0$、$c$のウェイトは$1$になってしまう。改良項によってウェイトが$\lambda$だけずれることがわかる。
+\end{note}
+\blankline
+\textbf{中心電荷}\quad
+$TT$のOPEを計算すると
+\begin{align}
+    T(z)T(0)\sim\frac{c/2}{z^4}+\frac{2}{z^2}T(0)+\frac1z\partial T(0),\qquad
+    c=-3(2\lambda-1)^2+1,\quad\tilde c=0\label{bc central charge}
+\end{align}
+となる(Polchinski 2.5節)。
+\begin{note}
+    $z^{-4}$の項は2回縮約から来る。$T=(1-\lambda)\no{(\partial b)c}-\lambda\no{b\,\partial c}$と書き、必要な縮約を\eqref{bc OPE}式から求めておく。
+    \begin{align}
+        &\expval{\partial b(z)c(0)}=-\frac{1}{z^2},\quad \expval{b(z)\partial c(0)}=\frac{1}{z^2},\quad \expval{\partial b(z)\partial c(0)}=-\frac{2}{z^3},\notag\\
+        &\expval{\partial c(z)b(0)}=-\frac{1}{z^2},\quad \expval{c(z)\partial b(0)}=\frac{1}{z^2},\quad \expval{\partial c(z)\partial b(0)}=-\frac{2}{z^3}
+    \end{align}
+    $\no{B_1C_1}(z)\no{B_2C_2}(0)$($B$は$b$型、$C$は$c$型)の2回縮約は、$C_1$と$B_2$が隣り合っているので符号なしで$\expval{B_1(z)C_2(0)}\expval{C_1(z)B_2(0)}$となる。よって4通りの組み合わせは
+    \begin{align}
+        &(1-\lambda)^2\qty(-\frac{1}{z^2})\qty(\frac{1}{z^2})
+        +2\cdot(1-\lambda)(-\lambda)\qty(-\frac{2}{z^3})\qty(\frac1z)
+        +\lambda^2\qty(\frac{1}{z^2})\qty(-\frac{1}{z^2})\notag\\
+        &=\frac{-(1-\lambda)^2+4\lambda(1-\lambda)-\lambda^2}{z^4}=\frac{-6\lambda^2+6\lambda-1}{z^4}
+    \end{align}
+    となる(2項目は$(\partial b\,c)\times(b\,\partial c)$と$(b\,\partial c)\times(\partial b\,c)$の2通り)。$\frac c2=-6\lambda^2+6\lambda-1$より$c=-12\lambda^2+12\lambda-2=-3(2\lambda-1)^2+1$である。
+    1回縮約の項からは$\frac{2}{z^2}T(0)+\frac1z\partial T(0)$が得られる。
+\end{note}
+特に重要な値は次の2つである。
+\begin{itemize}
+    \item $\lambda=\frac12$:$c=1$。$b,c$はともにウェイト$\frac12$となり、2つのMajorana–Weylフェルミオン(1つの複素フェルミオン)と等価である。
+    \item $\lambda=2$:$c=-26$。$b$はウェイト$2$、$c$はウェイト$-1$であり、3章で弦理論の経路積分のゲージ固定(Faddeev–Popov法)から現れる\textbf{ゴースト}がこれにあたる。$X^\mu$の中心電荷$D$と合わせた全中心電荷$D-26$が$0$になる条件から、ボソン弦の臨界次元$D=26$が得られる。
+\end{itemize}
+
+$bc$理論にはゴースト数の保存則が存在する。作用は
+\begin{align}
+    b \to e^{-i\epsilon}b, \qquad c \to e^{i\epsilon}c
+\end{align}
+という位相変換で不変である($b$ と $c$ の位相が打ち消し合うため)。無限小では$\delta b=-i\epsilon b$、$\delta c=i\epsilon c$である。
+対応するネーターカレントを、エネルギー運動量テンソルのときと同様に$\epsilon\to\epsilon\rho(z,\bar z)$として計算してみよう。
+\begin{align}
+    \delta S
+    =\frac{1}{2\pi}\int d^2z\,\qty(\delta b\,\bar\partial c+b\,\bar\partial\delta c)
+    =\frac{1}{2\pi}\int d^2z\,\qty(-i\epsilon\rho\, b\,\bar\partial c+i\epsilon\, b\,\bar\partial(\rho c))
+    =\frac{i\epsilon}{2\pi}\int d^2z\,(\bar\partial\rho)\,bc
+\end{align}
+\eqref{noether complex}式$-\delta S=\frac{i\epsilon}{2\pi}\int d^2z\,(j\,\bar\partial\rho+\tilde j\,\partial\rho)$と比べると、量子化に伴う正規順序を考慮して
+\begin{align}
+    j(z) = -\no{bc},\qquad \tilde j=0\label{ghost current}
+\end{align}
+を得る。
+\begin{note}
+    $b\,\bar\partial(\rho c)=(\bar\partial\rho)\,bc+\rho\, b\,\bar\partial c$であり、$\rho$に比例する項$-i\epsilon\rho\,b\bar\partial c+i\epsilon\rho\,b\bar\partial c$は打ち消し合う。
+    これは$\rho=$定数のとき$\delta S=0$、すなわちこの変換が対称性であることを表している。
+    ($\delta b,\delta c$はGrassmann奇の場に偶の$\epsilon$を掛けたものなので、並べ替えによる符号は生じない。)
+\end{note}
+この $U(1)$ 対称性の保存量をゴースト数と呼ぶ。$j$と$b,c$のOPEは\eqref{bc OPE}式から
+\begin{align}
+    j(z)b(0)\sim-\frac{1}{z}b(0),\qquad j(z)c(0)\sim\frac{1}{z}c(0)\label{ghost number OPE}
+\end{align}
+となり、Ward恒等式\eqref{ward residue}式より$c$がゴースト数$+1$、$b$が$-1$をもつことがわかる。
+\begin{note}
+    $j(z)b(0)$:$b(0)$と縮約できるのは$c(z)$のみで、$-b(z)\,\underbrace{c(z)b(0)}_{1/z}=-\frac1z b(z)\sim-\frac1z b(0)$。
+
+    $j(z)c(0)$:$c(0)$と縮約できるのは$b(z)$のみだが、間に$c(z)$があるので入れ替えて$-b(z)c(z)c(0)=+b(z)c(0)c(z)\to\frac1z c(z)\sim\frac1z c(0)$。
+
+    Ward恒等式で確認すると、$\delta c=i\epsilon c$に対して$\frac{1}{i\epsilon}\delta c=c$であり、留数$c(0)$と一致する。
+\end{note}
+\blankline
+次にこのカレントと$T$のOPEを計算してみよう。
+\begin{align}
+    T(z) j(0) \sim \frac{1-2\lambda}{z^3} + \frac{j(0)}{z^2} + \frac{\partial j(0)}{z}\label{T ghost current OPE}
+\end{align}
+$j$はウェイト$1$をもつが、$\lambda\neq\frac12$では$z^{-3}$の項があるためプライマリ場ではない。
+\begin{note}
+    このOPEの求め方を確認しておこう。\eqref{bc EM tensor}式を$T=(1-\lambda)\no{(\partial b)c}-\lambda\no{b\,\partial c}$と書き、各項と$\no{bc}(0)$の縮約を求める。
+    必要な縮約は$\expval{b(z)c(0)}=\expval{c(z)b(0)}=\frac1z$、$\expval{\partial b(z)c(0)}=\expval{\partial c(z)b(0)}=-\frac{1}{z^2}$である。
+
+    \textbf{2回縮約}($\no{B_1C_1}(z)\no{B_2C_2}(0)\to\expval{B_1(z)C_2(0)}\expval{C_1(z)B_2(0)}$):
+    \begin{align}
+        \no{(\partial b)c}(z)\no{bc}(0)&\to\qty(-\frac{1}{z^2})\cdot\frac1z=-\frac{1}{z^3},\notag\\
+        \no{b\,\partial c}(z)\no{bc}(0)&\to\frac1z\cdot\qty(-\frac{1}{z^2})=-\frac{1}{z^3}
+    \end{align}
+    より、$T(z)\no{bc}(0)$の$z^{-3}$の項は$(1-\lambda)(-1)-\lambda(-1)=2\lambda-1$である。
+
+    \textbf{1回縮約}:$C_1$と$B_2$の縮約は隣り合うので符号なし、$B_1$と$C_2$の縮約は2回入れ替えるので符号なしで、残りの場は正規順序積になる。
+    \begin{align}
+        \no{(\partial b)c}(z)\no{bc}(0)&\to\frac1z\no{\partial b(z)c(0)}+\qty(-\frac{1}{z^2})\no{c(z)b(0)}
+        =\frac1z\no{\partial b(z)c(0)}+\frac{1}{z^2}\no{b(0)c(z)},\notag\\
+        \no{b\,\partial c}(z)\no{bc}(0)&\to\qty(-\frac{1}{z^2})\no{b(z)c(0)}+\frac1z\no{\partial c(z)b(0)}
+        =-\frac{1}{z^2}\no{b(z)c(0)}-\frac1z\no{b(0)\partial c(z)}
+    \end{align}
+    $b(z)=b(0)+z\partial b(0)+\cdots$、$c(z)=c(0)+z\partial c(0)+\cdots$と展開して$z^{-1}$までとると
+    \begin{align}
+        (1-\lambda)\qty[\frac{\no{bc}}{z^2}+\frac{\no{\partial b\,c}+\no{b\,\partial c}}{z}]
+        +\lambda\qty[\frac{\no{bc}}{z^2}+\frac{\no{\partial b\,c}+\no{b\,\partial c}}{z}]
+        =\frac{\no{bc}(0)}{z^2}+\frac{\partial\no{bc}(0)}{z}
+    \end{align}
+    となり、$\lambda$に依存しない。以上をまとめて$j=-\no{bc}$を掛けると
+    \begin{align}
+        T(z) j(0) \sim \frac{1-2\lambda}{z^3} + \frac{j(0)}{z^2} + \frac{\partial j(0)}{z}
+    \end{align}
+    を得る。元の計算では1回縮約の$\lambda$依存性が打ち消し合う様子は正しかったが、2回縮約の$z^{-3}$の項が落ちていた。
+\end{note}
+$z^{-3}$の項は\textbf{ゴースト数アノマリー}を表す。平坦な世界面上ではゴースト数は保存するが、曲がった世界面上ではこの項のために保存則が曲率に比例して破れる。
+その結果、種数$g$の閉リーマン面上の相関関数が$0$でないためには、$c$の個数$-$$b$の個数が$(2\lambda-1)(1-g)$でなければならない(これは$c$と$b$のゼロモードの個数の差であり、Riemann–Rochの定理から決まる)。
+特に$\lambda=2$のゴーストでは、球面($g=0$)上で$c$が$b$より$3$個多く挿入されていなければならず、6章で弦の散乱振幅を計算するときに$c$を3個挿入する理由となる。
+また$jj$のOPEは2回縮約のみから
+\begin{align}
+    j(z)j(0)\sim\frac{1}{z^2}
+\end{align}
+となる。
+このOPEから、共形変換$z\to z'=z+\epsilon v(z)$のもとでの$j$の無限小変換は次のように与えられる。
+\begin{align}
+    \delta j =-\epsilon v\partial j - \epsilon j\partial v+\epsilon\frac{2\lambda-1}{2}\partial^2 v\label{j infinity}
+\end{align}
+最初の2項はウェイト$(1,0)$のプライマリ場の変換と同じ形であり、最後の項が$z^{-3}$の項から来る非斉次項である。
+\begin{note}
+    この部分の対応を確認しておこう。
+    $j$の無限小変換はOPEから導かれる。\eqref{conformal ward}式の正則部分は留数で書くと
+    \begin{align}
+        \delta O(w) = -\epsilon\oint_w \frac{dz}{2\pi i}\, v(z) T(z) O(w)
+    \end{align}
+    である($\frac{1}{i\epsilon}\delta O=\Res[iv T O]$より)。$T(z) j(0)$のOPE\eqref{T ghost current OPE}を用いると、$v(z)=v(0)+z\partial v(0)+\frac{z^2}{2}\partial^2v(0)+\cdots$より
+    \begin{align}
+        \delta j(0) &= -\epsilon\oint_0 \frac{dz}{2\pi i} v(z) \left( \frac{1-2\lambda}{z^3} + \frac{j(0)}{z^2} + \frac{\partial j(0)}{z} \right) \notag\\
+        &= -\epsilon\qty[\frac{1-2\lambda}{2} \partial^2 v(0) + j(0) \partial v(0) + v(0) \partial j(0)]\notag\\
+        &= \epsilon\frac{2\lambda-1}{2} \partial^2 v(0) - \epsilon j(0) \partial v(0) - \epsilon v(0) \partial j(0)
+    \end{align}
+    となり、\eqref{j infinity}式と一致する。$z^{-3}$の項は$v$を2次まで展開した$\frac{z^2}{2}\partial^2v$の項と組み合わさって留数を与えるので、係数$\frac12$がつくことに注意する。
+\end{note}
+この無限小変換に対応する有限変換は
+\begin{align}
+    (\partial_z z')\,j'(z') = j(z) + \frac{2\lambda-1}{2}\frac{\partial_z^2 z'}{\partial_z z'}\label{j finite}
+\end{align}
+である(Polchinski 2.5節)。$j$は$(\partial_zz')$の1乗で変換するのでウェイト$1$のテンソルのように見えるが、右辺第2項の非斉次項のためにテンソルではない。
+\begin{note}
+    \textbf{無限小変換の再現}:$z'=z+\epsilon v(z)$とすると、$\partial_zz'=1+\epsilon\partial v$、$\partial_z^2z'=\epsilon\partial^2v$であるので、$\epsilon$の1次で
+    \begin{align}
+        (1+\epsilon\partial v)\,j'(z+\epsilon v)=j(z)+\epsilon\frac{2\lambda-1}{2}\partial^2v
+    \end{align}
+    となる。左辺は$j'(z)+\epsilon v\partial j(z)+\epsilon(\partial v)j(z)+O(\epsilon^2)$なので
+    \begin{align}
+        \delta j(z)=j'(z)-j(z)=-\epsilon v\partial j-\epsilon(\partial v)j+\epsilon\frac{2\lambda-1}{2}\partial^2v
+    \end{align}
+    となり、\eqref{j infinity}式を再現する。
+
+    \textbf{合成則との整合性}:変換$z\to z'\to z''$を続けて行うと、非斉次項は
+    \begin{align}
+        \frac{\partial_z^2z''}{\partial_zz''}=\partial_z\ln(\partial_zz'')=\partial_z\ln(\partial_{z'}z''\,\partial_zz')=(\partial_zz')\frac{\partial_{z'}^2z''}{\partial_{z'}z''}+\frac{\partial_z^2z'}{\partial_zz'}
+    \end{align}
+    と足し算で合成される。よって\eqref{j finite}式を2回適用したものと1回で$z\to z''$としたものが一致し、有限変換として矛盾がない。
+    エネルギー運動量テンソルの変換に現れるシュワルツ微分は1次分数変換$z'=\frac{az+b}{cz+d}$に対して$0$になるが、この非斉次項は$\frac{\partial_z^2z'}{\partial_zz'}=-\frac{2c}{cz+d}$であり、$c\neq0$なら$0$にならない。
+    すなわち$j$は球面の大域的共形変換($SL(2,\mathbb{C})$)のもとでも不変ではなく、これが球面上でゴースト数の総和が$0$でなくてよい(上で述べた($c$の個数$)-($b$の個数$)$=2\lambda-1$)ことと対応している。
+\end{note}
+非斉次項はスケール変換・並進($z'=az+b$)では$\partial_z^2z'=0$となって消えるので、平坦な平面上での大域的な性質(ゴースト数の保存)には影響しない。
+しかし平面から円筒への写像$z=e^{-iw}$のように$\partial^2_zz'\neq0$の変換では寄与し、円筒上で測ったゴースト数は平面上で測ったゴースト数から定数($\frac{2\lambda-1}{2}$に比例)だけずれる。
+これは後で状態のゴースト数を数えるとき(2.7節以降、および4章のBRST量子化)に現れる。
+\blankline
+ここで、一つの例として$\lambda=\frac12$、すなわち$b,c$がそれぞれ共形次元$h_b=\frac12, h_c=1-\frac12=\frac12$を持つ場合を考える。
+このとき\eqref{bc central charge}式より中心電荷は$c=-3(2\cdot\frac12-1)^2+1=1$である。
+通常、このような場合には記法として$b\to \psi,\ c\to \bar\psi$のように書く(ここでの$\bar\psi$は反正則という意味ではなく、$\psi$の「共役」の意味であり、$\psi,\bar\psi$はともに正則である)。
+このとき、$bc$ CFTは2つの実(Majorana–Weyl)フェルミオン$\psi_1,\psi_2$に次のように分けることができる。
+\begin{align}
+    \psi=&\frac{1}{\sqrt{2}}(\psi_1+i\psi_2),\quad \bar\psi=\frac{1}{\sqrt{2}}(\psi_1-i\psi_2)\\
+    S = &\frac{1}{4\pi} \int d^2z \, (\psi_1 \bar\partial \psi_1 + \psi_2 \bar\partial \psi_2)\label{psi12 action}\\
+    T=&-\frac{1}{2}\qty(\no{\psi_1 \partial \psi_1} + \no{\psi_2 \partial \psi_2})\label{psi12 EM tensor}
+\end{align}
+作用の規格化$\frac{1}{4\pi}$は、江口菅原の章で扱った自由フェルミオンの作用と同じものである。
+\begin{note}
+    これを実際に確認してみよう。$\psi_i$はGrassmann数であり、正規順序積の中では$\no{\psi_i\psi_i}=0$、$\no{\psi_1\psi_2}=-\no{\psi_2\psi_1}$である。
+
+    \textbf{作用}:
+    \begin{align}
+        S=&\frac{1}{2\pi}\int d^2z \, \psi\,\bar\partial \bar\psi
+        =\frac{1}{2\pi}\int d^2z \, \frac{1}{\sqrt2}(\psi_1+i\psi_2)\,\bar\partial \frac{1}{\sqrt{2}}(\psi_1-i\psi_2)\notag\\
+        =&\frac{1}{4\pi}\int d^2z \, \qty(\psi_1\bar\partial\psi_1 + \psi_2\bar\partial\psi_2 - i\psi_1\bar\partial\psi_2 + i\psi_2\bar\partial\psi_1)
+    \end{align}
+    交差項は部分積分とGrassmann数の入れ替えで
+    \begin{align}
+        \int d^2z\,\psi_2\bar\partial\psi_1=-\int d^2z\,(\bar\partial\psi_2)\psi_1=+\int d^2z\,\psi_1\bar\partial\psi_2
+    \end{align}
+    となるので、$-i\psi_1\bar\partial\psi_2+i\psi_2\bar\partial\psi_1\to-i\psi_1\bar\partial\psi_2+i\psi_1\bar\partial\psi_2=0$と打ち消し合い、\eqref{psi12 action}式を得る。
+    (一方、$\psi_1\bar\partial\psi_1$は$\psi_1\psi_1=0$のため全微分$\frac12\bar\partial(\psi_1\psi_1)$にはならず、残る。)
+
+    \textbf{エネルギー運動量テンソル}:\eqref{bc EM tensor}式で$\lambda=\frac12$とすると
+    \begin{align}
+        T=\no{(\partial b)c}-\frac12\partial\no{bc}=\frac12\qty(\no{(\partial\psi)\bar\psi}-\no{\psi\,\partial\bar\psi})
+    \end{align}
+    である(元の式の$\no{b\,\partial c}-\frac12\partial\no{bc}$は誤り)。各項は
+    \begin{align}
+        \no{(\partial\psi)\bar\psi}&=\frac12\no{(\partial\psi_1+i\partial\psi_2)(\psi_1-i\psi_2)}
+        =\frac12\no{\partial\psi_1\,\psi_1+\partial\psi_2\,\psi_2-i\,\partial\psi_1\,\psi_2+i\,\partial\psi_2\,\psi_1},\notag\\
+        \no{\psi\,\partial\bar\psi}&=\frac12\no{(\psi_1+i\psi_2)(\partial\psi_1-i\partial\psi_2)}
+        =\frac12\no{\psi_1\partial\psi_1+\psi_2\partial\psi_2-i\psi_1\partial\psi_2+i\psi_2\partial\psi_1}
+    \end{align}
+    であり、$\no{\partial\psi_i\,\psi_j}=-\no{\psi_j\,\partial\psi_i}$を用いると、差をとったとき交差項は打ち消し合い
+    \begin{align}
+        \no{(\partial\psi)\bar\psi}-\no{\psi\,\partial\bar\psi}=-\qty(\no{\psi_1\partial\psi_1}+\no{\psi_2\partial\psi_2})
+    \end{align}
+    となる。よって$T=-\frac12\qty(\no{\psi_1\partial\psi_1}+\no{\psi_2\partial\psi_2})$を得る。
+    なお$\no{bc}=\no{\psi\bar\psi}=\frac12\no{(\psi_1+i\psi_2)(\psi_1-i\psi_2)}=-i\no{\psi_1\psi_2}$であり、$\no{\psi_1^2+\psi_2^2}$ではない(Grassmann数なので$\no{\psi_i^2}=0$)。
+\end{note}
+$\psi_1,\psi_2$のOPEは\eqref{bc OPE}式($\psi(z)\bar\psi(0)\sim\bar\psi(z)\psi(0)\sim\frac1z$、$\psi\psi\sim\bar\psi\bar\psi\sim0$)から
+\begin{align}
+    \psi_i(z)\psi_j(0)\sim\frac{\delta_{ij}}{z}
+\end{align}
+となる。
+\begin{note}
+    $\psi_1=\frac{1}{\sqrt2}(\psi+\bar\psi)$、$\psi_2=\frac{1}{\sqrt2 i}(\psi-\bar\psi)$より
+    \begin{align}
+        \psi_1(z)\psi_1(0)&\sim\frac12\qty[\psi(z)\bar\psi(0)+\bar\psi(z)\psi(0)]\sim\frac1z,\notag\\
+        \psi_2(z)\psi_2(0)&\sim-\frac12\qty[-\psi(z)\bar\psi(0)-\bar\psi(z)\psi(0)]\sim\frac1z,\notag\\
+        \psi_1(z)\psi_2(0)&\sim\frac{1}{2i}\qty[-\psi(z)\bar\psi(0)+\bar\psi(z)\psi(0)]\sim0
+    \end{align}
+    である。
+\end{note}
+1つの実フェルミオン$\psi_i$はウェイト$\frac12$、中心電荷$\frac12$のCFT(Ising模型の臨界点と同じ)であり、2つ合わせて$c=\frac12+\frac12=1$となって上の結果と一致する。
+$\lambda=\frac12$の$bc$系は超弦理論の世界面フェルミオン$\psi^\mu$として現れる。また、$c=1$であることから1つの自由ボソンと等価であることが示される(ボソン化、10章)。
+\subsubsection{$\beta\gamma$CFT}
+
 \end{document}
+
+%追加した部分に対して間違っているところ不正確なところ、補足した方がいいところの修正をお願い。ここ消さないで
