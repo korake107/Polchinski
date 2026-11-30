@@ -35,6 +35,12 @@
 }{
     \par\vspace{1ex} % 下部の余白
 }
+\tikzset{
+  ccw arrow/.style={
+    postaction={decorate},
+    decoration={markings, mark=at position #1 with {\arrow{Straight Barb[length=2.5mm, width=3mm]}}}
+  }
+}
 % --- ハイパーリンク関連 (できるだけ最後に読み込む) ---
 \usepackage[
     dvipdfmx,
@@ -4069,6 +4075,312 @@ $\psi_1,\psi_2$のOPEは\eqref{bc OPE}式($\psi(z)\bar\psi(0)\sim\bar\psi(z)\psi
 1つの実フェルミオン$\psi_i$はウェイト$\frac12$、中心電荷$\frac12$のCFT(Ising模型の臨界点と同じ)であり、2つ合わせて$c=\frac12+\frac12=1$となって上の結果と一致する。
 $\lambda=\frac12$の$bc$系は超弦理論の世界面フェルミオン$\psi^\mu$として現れる。また、$c=1$であることから1つの自由ボソンと等価であることが示される(ボソン化、10章)。
 \subsubsection{$\beta\gamma\,$CFT}
+$bc$理論と同じような、ただし可換な場の理論を構成する。
+$\beta$が共形次元$(h_\beta,0)$のテンソルであり、$\gamma$が$(h_\gamma,0)$のテンソルであるとする。
+そこで、$bc$系と同様に次のような関係になっている時を考える。
+\begin{align}
+    h_\beta=\lambda,\quad h_\gamma=1-\lambda
+\end{align}
+$h_\beta+h_\gamma=1$なので$\beta\,\bar\partial\gamma\,d^2z$は共形不変であり、下の作用は共形不変になる。
+$\beta,\gamma$は$b,c$と同じスピンを持つが、統計は可換(ボソン的)である。このため、スピンと統計の関係を破っており、超弦理論ではゴースト(\textbf{超共形ゴースト})として現れる。
+作用は次のように書くものとする。
+\begin{align}
+    S=\frac{1}{2\pi}\int d^2z\,\beta\,\bar\partial\gamma
+\end{align}
+作用原理より運動方程式は次のようになる。
+\begin{align}
+    \bar{\partial}\gamma=0, \quad \bar{\partial}\beta=0
+\end{align}
+$bc$CFTの場合と同様に次の変形からOPEを求める。
+\begin{align}
+    0=&\int [d\beta\,d\gamma]\,\frac{\delta}{\delta\gamma(z)}\qty(\gamma(w)e^{-S})\\
+    =&\int [d\beta\,d\gamma]\,\qty(\delta^2(z-w)e^{-S}-\gamma(w)\frac{\delta S}{\delta\gamma(z)}e^{-S})\\
+    =&\int [d\beta\,d\gamma]\,\qty(\delta^2(z-w)e^{-S}-\gamma(w)(-\frac{1}{2\pi}\bar{\partial}\beta(z))e^{-S})\\
+    =&\int [d\beta\,d\gamma]\,\qty(\delta^2(z-w)+\frac{1}{2\pi}\gamma(w)\bar{\partial}\beta(z))e^{-S}
+\end{align}
+よって恒等的に成り立つ式として次が成り立つ。
+\begin{align}
+    \bar{\partial}\beta(z)\,\gamma(w)\sim -2\pi\delta^2(z-w)
+\end{align}
+よってこの微分方程式の解を考えることにより、次のOPEが得られる。
+\begin{align}
+    \beta(z)\gamma(w)\sim-\frac{1}{z-w},\quad \gamma(z)\beta(w)\sim\frac{1}{z-w}\label{betagamma OPE}
+\end{align}
+\begin{note}
+    $\partial_{\bar z}\frac{1}{z}=2\pi\delta^2(z,\bar z)$より、$\bar\partial\beta(z)\gamma(w)=-2\pi\delta^2(z-w)$の解は$\beta(z)\gamma(w)\sim-\frac{1}{z-w}$である。
+    $\beta,\gamma$は可換なので$\gamma(z)\beta(w)=\beta(w)\gamma(z)\sim-\frac{1}{w-z}=\frac{1}{z-w}$となる。
+    $bc$系では$b(z)c(w)\sim c(z)b(w)\sim\frac{1}{z-w}$と同符号であったのに対し、$\beta\gamma$系では入れ替えで符号が反転する(統計の違いがここに現れる)。
+\end{note}
+次にenergy-momentumテンソルを求める。$bc$系と全く同様に、共形変換に対する作用の変化から求めることができる。
+結果は$bc$系の\eqref{bc EM tensor}式と同じ形で
+\begin{align}
+    T = \no{(\partial\beta)\gamma} - \lambda\,\partial\no{\beta\gamma}
+    =(1-\lambda)\no{(\partial\beta)\gamma}-\lambda\no{\beta\,\partial\gamma},\qquad \tilde T=0\label{betagamma EM tensor}
+\end{align}
+となる。
+\begin{note}
+    $\beta,\gamma$のウェイトが正しく出ることを確かめておく。\eqref{betagamma OPE}式の縮約$\gamma(z)\beta(0)\sim\frac1z$、$\beta(z)\gamma(0)\sim-\frac1z$を使うと
+    \begin{align}
+        T(z)\beta(0)&\sim(1-\lambda)\frac{\partial\beta(z)}{z}-\lambda\,\beta(z)\,\partial_z\frac1z
+        =\frac{\lambda}{z^2}\beta(z)+(1-\lambda)\frac{\partial\beta(z)}{z}
+        \sim\frac{\lambda}{z^2}\beta(0)+\frac{1}{z}\partial\beta(0),\notag\\
+        T(z)\gamma(0)&\sim(1-\lambda)\gamma(z)\,\partial_z\qty(-\frac1z)-\lambda\,\partial\gamma(z)\qty(-\frac1z)
+        \sim\frac{1-\lambda}{z^2}\gamma(0)+\frac{1}{z}\partial\gamma(0)
+    \end{align}
+    となり、$h_\beta=\lambda$、$h_\gamma=1-\lambda$を得る(最後に$\beta(z)=\beta(0)+z\partial\beta(0)+\cdots$と展開した)。
+    なお、$T=\no{\beta\,\partial\gamma}-\lambda\,\partial\no{\beta\gamma}$とすると、$T(z)\beta(0)\sim-\frac{1-\lambda}{z^2}\beta(0)-\frac1z\partial\beta(0)$となって$\partial\beta$の係数が$-1$になり、$T$として正しくない(全体の符号と$\lambda\leftrightarrow1-\lambda$がずれている)。
+\end{note}
+\textbf{中心電荷}\ \ 次に中心電荷を求める。$u=z-w$とし、$T=A-\lambda B$、$A=\no{(\partial\beta)\gamma}$、$B=\partial\no{\beta\gamma}$と分けて$T(z)T(w)$の2回縮約を計算すると
+\begin{align}
+    T(z)T(w) =&\qty(A(z)-\lambda B(z))\qty(A(w)-\lambda B(w))\notag\\
+    \sim&\frac{1}{u^4}-\lambda\frac{3}{u^4}-\lambda\frac{3}{u^4}+\lambda^2\frac{6}{u^4}+\frac{2}{u^2}T(w)+\frac1u\partial T(w)\notag\\
+    =&\frac{6\lambda^2-6\lambda+1}{u^4}+\frac{2}{u^2}T(w)+\frac1u\partial T(w)
+\end{align}
+となる(1回縮約の項は$T$が正しいエネルギー運動量テンソルであることから\eqref{OPE of T and T}式の形になる)。
+$\frac c2=6\lambda^2-6\lambda+1$より中心電荷は
+\begin{align}
+    c = 12\lambda^2-12\lambda+2=3(2\lambda - 1)^2-1, \qquad\tilde{c}=0\label{betagamma central charge}
+\end{align}
+であるとわかる。これは同じ$\lambda$の$bc$系の中心電荷\eqref{bc central charge}式とちょうど符号が逆である。
+特に、$\lambda=\frac32$のとき、すなわち$h_\beta=\frac32$、$h_\gamma=-\frac12$のときの$\beta\gamma$理論は$c=11$であり、
+超弦をゲージ固定する時のFaddeev-Popovのghost系(超共形ゴースト)に対応することを10章でみる。
+このとき$bc$ゴースト($c=-26$)と合わせたゴーストの中心電荷は$-26+11=-15$となる。
+一方、$D$個の$X^\mu$と$\psi^\mu$は$D+\frac D2=\frac{3D}{2}$を与えるので、全中心電荷が$0$になる条件$\frac{3D}{2}=15$から超弦の臨界次元$D=10$が得られる。
+また$\lambda=\frac12$のとき$c=-1$であり、これは$\lambda=\frac12$の$bc$系($c=1$)とちょうど打ち消し合う。
+\subsection{The Virasoro algebra}
+ビラソロ演算子のdefとかは先でしているので、ここではまず保存電荷についてみる。
+\blankline
+ビラソロ演算子はその正則性から半径を変えても不変である。
+動径量子化のもとで、半径を変えるような変換というのは時間変換に対応している。
+それは時間が経っても変わらない、すなわち保存量があることが示唆される。その保存量をどのように組み立てるかみてみよう。
+holomorphicなネーターカレントを用いて、電荷を次のように定義する。
+\begin{align}
+    Q_i\qty{C}=\oint_C \frac{dz}{2\pi i} j_i(z)
+\end{align}
+\begin{tikzpicture}[thick, font=\Large]
+
+  %% ---------- (a) 原点を中心とする同心円 ----------
+  \coordinate (O) at (0,0);
+  \draw[ccw arrow=0.20] (O) circle (0.9);   % C3
+  \draw[ccw arrow=0.17] (O) circle (1.6);   % C2
+  \draw[ccw arrow=0.15] (O) circle (2.4);   % C1
+
+  \fill (O) circle (1.8pt);
+  \node[right, inner sep=2pt] at (O) {$z\!=\!0$};
+
+  \node at (-45:1.25) {$C_3$};
+  \node at (-40:1.95) {$C_2$};
+  \node at (-35:2.75) {$C_1$};
+
+  \node at (-2.6,-2.7) {(a)};
+
+  %% ---------- (b) C2 と z2 を囲む小さな円 ----------
+  \begin{scope}[xshift=7.2cm]
+    \coordinate (P) at (0,0);
+    \draw[ccw arrow=0.17] (P) circle (1.6);   % C2
+    \fill (P) circle (1.8pt);
+    \node at (-20:1.95) {$C_2$};
+
+    % z2 は C2 の円周上
+    \coordinate (Z2) at (235:1.6);
+    \draw[ccw arrow=0.20] (Z2) circle (0.55); % C1 - C3
+    \fill (Z2) circle (1.8pt);
+    \node[left, inner sep=3pt] at (Z2) {$z_2$};
+    \node[below=0.55cm] at (Z2) {$C_1\!-\!C_3$};
+
+    \node at (-2.6,-2.7) {(b)};
+  \end{scope}
+
+\end{tikzpicture}
+そのもとで  (a)の図に対応する次のような組み合わせを考える。
+\begin{align}
+    Q_1\qty{C_1}Q_2\qty{C_2}-Q_1\qty{C_3}Q_2\qty{C_3}
+\end{align}
+動径量子化をしているので、経路積分を考えるときは自動的にこの順序が達成される。
+それを踏まえて、次のような行列要素を考えることができる。
+\begin{align}
+    \hat{Q_1}\hat{Q_2}-\hat{Q_2}\hat{Q_1}\equiv\qty[\hat{Q_1},\hat{Q_2}]
+\end{align}
+今、$C_2$の経路上にある一点
+$z_2$をとる。この時$C_1$と$C_3$の経路の差はｈｓ図の(b)に示される小さな円$C_1-C_3$に変形することができる。
+これはつまりOPEの$z_2$まわりの留数をみることに対応している。
+つまり、式で表すと次のようになる。
+\begin{align}
+    [Q_1,Q_2] = \oint_{C_2} \frac{dz}{2\pi i}\Res[j_1(z) j_2(z_2) ]_{z\to z_2}
+\end{align}
+この交換関係と留数の関係から、OPEの特異項を見ることは
+保存電荷の交換関係を見ていることになる。
+これはより一般に保存電荷を任意の演算子に置き換えても同様の議論が成り立つ。
+\begin{align}
+    [Q,\mathcal{A}(z_2)]=\Res[j(z_1)\mathcal{A}(z_2)]_{z_1\to z_2}=
+   \frac{1}{i\varepsilon}\delta \mathcal{A}
+\end{align}
+最後の等号は\eqref{ward residue}式を用いたことに注意する。これからQが生成子としての役割を果たすことがわかる。
+
+CFTは無限個の保存電荷、ビラソロ演算子を持つことが特徴である。これらのビラソロ演算子は
+ヒルベルト空間に作用し、共形変換を生成している。
+一般の演算子に対するビラソロ演算子の作用をみる。
+ここでは一般にholomorphicで共形次元$(h,0)$の演算子$\mathcal{O}(z)$を考える。
+この時次のようにローラン展開を行う。
+\begin{align}
+    \mathcal{O}(z) = \sum_{n\in\mathbb{Z}} \frac{\mathcal{O}_n}{z^{n+h}}
+\end{align}
+ここで、次のような交換関係を考えてみる。
+\begin{align}
+    [L_m, \mathcal{O}_n] =[(h-1)m - n] \mathcal{O}_{m+n}
+\end{align}
+\begin{note}
+    この導出を行う。$L_m=\oint \frac{dz}{2\pi i} z^{m+1} T(z)$と書き直せることを用いる。
+    \begin{lalign}
+        [L_m, \mathcal{O}_n] &= \left[ \oint \frac{dz}{2\pi i} z^{m+1} T(z), \oint \frac{dw}{2\pi i} w^{n+h-1} \mathcal{O}(w) \right] \\
+        &= \oint \frac{dw}{2\pi i} w^{n+h-1} \oint \frac{dz}{2\pi i} z^{m+1} [T(z), \mathcal{O}(w)] \\
+        &= \oint \frac{dw}{2\pi i} w^{n+h-1} \oint \frac{dz}{2\pi i} z^{m+1} \left( \frac{h \mathcal{O}(w)}{(z-w)^2} + \frac{\partial_w \mathcal{O}(w)}{z-w} \right) \\
+        &= \oint \frac{dw}{2\pi i} w^{n+h-1} \left( h (m+1) w^m \mathcal{O}(w) + w^{m+1} \partial_w \mathcal{O}(w) \right) \\
+        &= \oint \frac{dw}{2\pi i} w^{n+h-1} \left( w^{m+1} \partial_w + h (m+1) w^m \right) \sum_{k\in\mathbb{Z}} \frac{\mathcal{O}_k}{w^{k+h}} \\
+        &= \oint \frac{dw}{2\pi i} w^{n+h-1} \sum_{k\in\mathbb{Z}} \frac{(h (m+1) w^m - (k+h) w^{m}) \mathcal{O}_k}{w^{k+h}} \\
+        &= \sum_{k\in\mathbb{Z}} (h (m+1) - (k+h)) \mathcal{O}_k \oint \frac{dw}{2\pi i} w^{n+h-1} w^{m-k-h} \\
+        &= \sum_{k\in\mathbb{Z}} (h (m+1) - (k+h)) \mathcal{O}_k \delta_{n, k-m} \\
+        &= ((h-1)m - n) \mathcal{O}_{m+n}
+    \end{lalign}
+\end{note}
+この関係から状態$\ket{\psi}$が$L_0\ket{\psi}=\Delta\ket{\psi}$のように固有状態であるとき
+\begin{align}
+    L_0 \mathcal{O}_m \ket{\psi} &= (\mathcal{O}_m L_0 + [L_0, \mathcal{O}_m]) \ket{\psi} \\
+    &= (\mathcal{O}_m L_0 - m \mathcal{O}_m) \ket{\psi} \\
+    &= (\Delta - m) \mathcal{O}_m \ket{\psi}
+\end{align}
+と$L_0$の共形次元を下げる性質があることが見て取れる。
+
+\blankline
+話が一片変わってここまではあくまで閉弦に対しての議論であった。それは動径量子化をするときに、同一視をした空間に対して行っていたからである。
+では開弦ではどうなるか考えてみよう。$z=-\exp(-iw)$に対して、$w=\sigma+i\tau$と書くことができる。
+\begin{align}
+    0\leq\Re(w) \leq \pi\iff \Im{z}\geq 0
+\end{align}
+が開弦の世界面に対する領域である。
+境界においてエネルギー運動量テンソルは次を満たす。
+\begin{align}
+    T_{ab}n^at^b = 0
+\end{align}
+$n^a,t^a$はそれぞれ境界に垂直な法線ベクトルと接線ベクトルである。
+これを考えるために境界が真っ直ぐになるような座標系を考える。
+境界が存在することから、法線方向の並進対称性は破れている一方で、接線方向の並進対称性は保たれている。
+接線方向$t^a$への並進$\delta\sigma^a=\epsilon t^a$に対するネーターカレントは、\eqref{EM tensor current}式で$v^a=t^a$(定ベクトル)とおいて
+\begin{align}
+    j_a=i\,t^bT_{ab}
+\end{align}
+である(係数$i$は規格化の問題なので以下では効かない)。つまり$T_{ab}t^b$は「接線方向の運動量の流れ」を表すカレントであり、$T_{ab}t^b=0$となるわけではない。
+境界条件$T_{ab}n^at^b=0$は、このカレントの法線成分$n^aj_a$が境界で$0$、すなわち接線方向の運動量が境界から外へ流れ出ないことを表している。
+これによって、境界があっても接線方向の運動量(電荷)が保存される。
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}[scale=1.0]
+        \fill[gray!15] (-3,0) rectangle (3,2);
+        \draw[thick] (-3,0) -- (3,0);
+        \node[right] at (3,0) {境界 $\Im z=0$};
+        \node at (-2,1.5) {世界面};
+        \draw[->,thick,blue] (0,0) -- (1.2,0) node[below] {$t^a$};
+        \draw[->,thick,red] (0,0) -- (0,-1) node[right] {$n^a$};
+        \draw[->,thick,teal] (-1.5,1.2) .. controls (-0.8,0.6) .. (-0.6,0.15);
+        \node[teal,left] at (-1.5,1.2) {$j_a=it^bT_{ab}$};
+        \node[teal] at (-0.2,0.35) {\small$\times$};
+    \end{tikzpicture}
+    \caption{境界と法線ベクトル$n^a$、接線ベクトル$t^a$。接線方向の運動量の流れ$j_a=it^bT_{ab}$は境界を通り抜けられない($n^aj_a=0$)。}
+\end{figure}
+\begin{note}
+    境界を真っ直ぐにとった座標($\sigma^1$が境界に沿う方向、$\sigma^2$が垂直な方向)では$t^a$は定ベクトルなので、$\partial^aT_{ab}=0$より
+    \begin{align}
+        \partial^aj_a=i\,t^b\,\partial^aT_{ab}=0
+    \end{align}
+    となり、$j_a$は保存カレントである。電荷の保存はガウスの定理からみえる。
+    領域$R$の中の電荷の変化は、$R$の境界$\partial R$を通って流れ出る量$\oint_{\partial R}ds\,n^aj_a$で決まる。
+    $\partial R$のうち世界面の境界に乗っている部分では$n^aj_a=iT_{ab}n^at^b$なので、これが$0$でなければ電荷が世界面の外へ漏れ出てしまう。
+    したがって、接線方向の並進対称性に対応する電荷が保存されるための条件が$T_{ab}n^at^b=0$である。
+    一方、法線方向の並進は境界によって破れているので、$T_{ab}n^an^b$は境界で$0$である必要はない(境界は法線方向の運動量を吸収・供給できる)。
+\end{note}
+特に、境界を実軸$\Im z=0$にとると$t^a$は$\sigma^1$方向、$n^a$は$\sigma^2$方向なので、条件は$T_{12}=0$となる。
+$T_{zz}=\frac14(T_{11}-2iT_{12}-T_{22})$、$T_{\bar z\bar z}=\frac14(T_{11}+2iT_{12}-T_{22})$より、実軸上で
+\begin{align}
+    T_{zz}=T_{\bar z\bar z},\quad\text{すなわち}\quad T(z)=\tilde T(\bar z)\qquad(\Im z=0)
+\end{align}
+が成り立つ。
+ここで$T$と$\tilde T$の性質を確認しておく。
+\begin{note}
+    共形場理論ではトレースレス条件$T^a{}_a=0$より$T_{z\bar z}=0$である。これを保存則$\partial^aT_{ab}=0$に代入すると
+    \begin{align}
+        \bar\partial T_{zz}=0,\qquad \partial T_{\bar z\bar z}=0
+    \end{align}
+    となる。したがって$T(z)\propto T_{zz}$は$z$のみに依存する正則関数、$\tilde T(\bar z)\propto T_{\bar z\bar z}$は$\bar z$のみに依存する反正則関数であり、$T_{\bar z\bar z}$は正則ではない。
+\end{note}
+境界条件$T(z)=\tilde T(\bar z)$は、上半平面で正則な関数$T$と反正則な関数$\tilde T$が実軸上で一致するという条件である。
+そこで下半平面$\Im z<0$で$T$を
+\begin{align}
+    T(z)\equiv\tilde T(z'),\qquad z'=\bar z\qquad(\Im z<0)\label{doubling trick}
+\end{align}
+と定義する。$z$が下半平面にあるとき$z'$は上半平面にあり、$\tilde T(z')$は$z'=\bar z$の反正則関数なので$z$については正則である。
+境界条件より上半平面の$T$と下半平面の$T$は実軸上で連続につながるので、$T(z)$は全複素平面上の1つの正則関数とみなせる。
+これを\textbf{doubling trick}という。開弦の$T$と$\tilde T$は独立ではなく、全平面上の1つの正則な$T(z)$にまとめられる。
+
+この結果、Virasoro生成子も1組だけになる。閉弦では$L_m$と$\tilde L_m$が独立であったが、開弦では保存電荷を上半平面の半円$C$で定義して
+\begin{align}
+    L_m=\frac{1}{2\pi i}\int_C\qty(dz\,z^{m+1}T(z)-d\bar z\,\bar z^{m+1}\tilde T(\bar z))
+    =\frac{1}{2\pi i}\oint dz\,z^{m+1}T(z)\label{open Virasoro}
+\end{align}
+となる。
+\begin{note}
+    第2項で$z'=\bar z$とおくと、$C$が上半平面の半円($z$が$+r$から$-r$へ)のとき$z'$は下半平面の半円を$+r$から$-r$へ逆向きに動くので
+    \begin{align}
+        -\int_C d\bar z\,\bar z^{m+1}\tilde T(\bar z)=-\int_{C'} dz'\,z'^{m+1}T(z')
+    \end{align}
+    ($C'$は下半平面を$+r$から$-r$へ向かう半円)となる。つまり$\tilde T$の部分の経路$C'$は、$z'$平面でみると\textbf{時計回り}の半円である。これは$z=re^{i\theta}$($\theta:0\to\pi$)のとき$\bar z=re^{-i\theta}$となり、偏角が減少する向きに回ることからわかる。
+    閉弦の$\tilde L_m=-\frac{1}{2\pi i}\oint d\bar z\,\bar z^{m+1}\tilde T(\bar z)$に付くマイナス符号も同じ理由で、$\bar z$平面で時計回りになる経路を反時計回りに直すためのものである。
+   マイナス符号で向きを反転させると下半平面の半円を$-r$から$+r$へ回ることになり、上半平面の半円とつなぐと原点まわりの反時計回りの円周になる。
+    よって$L_m=\frac{1}{2\pi i}\oint dz\,z^{m+1}T(z)$である。
+\end{note}
+\subsection{Mode expansion}
+自由場の理論の場合、場は調和振動子に分解することができる。スペクトラムやenergy-momentum tensorはモード展開を用いて計算することができる。
+まず、閉弦の場合を考える。
+$\partial X^\mu(z,\bar z)$はholomorphicな場であったので、ローラン展開を次のように行う。
+\begin{align}
+    \partial X^\mu(z) = -i \left( \frac{\alpha'}{2} \right)^{1/2} \sum_{m=-\infty}^{\infty} \frac{\alpha_m^\mu}{z^{m+1}} \, , \quad \bar{\partial} X^\mu(\bar{z}) = -i \left( \frac{\alpha'}{2} \right)^{1/2} \sum_{m=-\infty}^{\infty} \frac{\tilde{\alpha}_m^\mu}{\bar{z}^{m+1}} 
+\end{align}
+ここで、$\alpha_n^\mu,\tilde\alpha_n^\mu$は次のように与えられている。
+\begin{align}
+    \alpha_n^\mu = \sqrt{\frac{2}{\alpha'}} \oint \frac{dz}{2\pi} z^n \partial X^\mu(z) \, , \quad \tilde{\alpha}_n^\mu = -\sqrt{\frac{2}{\alpha'}} \oint \frac{d\bar z}{2\pi} \bar z^n \bar{\partial} X^\mu(\bar z) \, .\label{alpha mode integral}
+\end{align}
+\begin{note}
+    積分路はどちらも$z$平面で原点を反時計回りに回る円である。$\oint dz\,z^{n-m-1}=2\pi i\,\delta_{nm}$より
+    \begin{align}
+        \sqrt{\frac{2}{\alpha'}}\oint\frac{dz}{2\pi}z^n\partial X^\mu
+        =\sqrt{\frac{2}{\alpha'}}\cdot\frac{1}{2\pi}\cdot(-i)\sqrt{\frac{\alpha'}{2}}\cdot2\pi i\,\alpha_n^\mu=\alpha_n^\mu
+    \end{align}
+    となる(分母は$2\pi i$ではなく$2\pi$である)。
+    反正則部分では、$z$が反時計回りに回るとき$\bar z$は時計回りに回るので$\oint d\bar z\,\bar z^{n-m-1}=-2\pi i\,\delta_{nm}$となる。このため$\tilde\alpha_n^\mu$の式には余分なマイナス符号が付く。
+\end{note}
+
+\textbf{$\alpha_0$と$\tilde\alpha_0$の関係}\ \ $m\neq0$の$\alpha_m,\tilde\alpha_m$は互いに独立な振動子であるが、$m=0$だけは$\alpha_0^\mu=\tilde\alpha_0^\mu$という関係がつく。
+これは$m=0$の項だけが$X^\mu$の一価性に関わるからである。
+$\partial X^\mu,\bar\partial X^\mu$を積分して$X^\mu$を求めると、$z^{-m-1}$($m\neq0$)からは$z^{-m}$が出るが、$m=0$の$z^{-1}$からは$\ln z$が出る。
+\begin{align}
+    X^\mu(z,\bar z)=x^\mu-i\sqrt{\frac{\alpha'}{2}}\qty(\alpha_0^\mu\ln z+\tilde\alpha_0^\mu\ln\bar z)+i\sqrt{\frac{\alpha'}{2}}\sum_{m\neq0}\frac1m\qty(\frac{\alpha_m^\mu}{z^m}+\frac{\tilde\alpha_m^\mu}{\bar z^m})
+\end{align}
+$z^{-m}$は原点のまわりを1周しても元に戻るが、$\ln z$は$2\pi i$、$\ln\bar z$は$-2\pi i$だけずれる。
+閉弦では$\sigma^1\sim\sigma^1+2\pi$、すなわち$z\to e^{2\pi i}z$で$X^\mu$が一価でなければならないので
+\begin{align}
+    0=X^\mu(e^{2\pi i}z,e^{-2\pi i}\bar z)-X^\mu(z,\bar z)=-i\sqrt{\frac{\alpha'}{2}}\qty(2\pi i\,\alpha_0^\mu-2\pi i\,\tilde\alpha_0^\mu)
+    =2\pi\sqrt{\frac{\alpha'}{2}}\qty(\alpha_0^\mu-\tilde\alpha_0^\mu)
+\end{align}
+より$\alpha_0^\mu=\tilde\alpha_0^\mu$となる。
+さらに$\alpha_0^\mu$は時空運動量$p^\mu$と関係している。時空並進のカレント\eqref{translation current}式$j^\mu=\frac{i}{\alpha'}\partial X^\mu$、$\tilde j^\mu=\frac{i}{\alpha'}\bar\partial X^\mu$から運動量は
+\begin{align}
+    p^\mu=\frac{1}{2\pi i}\oint\qty(dz\,j^\mu-d\bar z\,\tilde j^\mu)=\frac{1}{\sqrt{2\alpha'}}\qty(\alpha_0^\mu+\tilde\alpha_0^\mu)
+\end{align}
+となる。$\alpha_0^\mu=\tilde\alpha_0^\mu$と合わせて
+\begin{align}
+    \alpha_0^\mu=\tilde\alpha_0^\mu=\sqrt{\frac{\alpha'}{2}}\,p^\mu
+\end{align}
+を得る。つまり$m=0$のモードは振動子ではなく、弦の重心の運動量を表している。
+
 
 \end{document}
 
