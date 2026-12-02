@@ -1,7 +1,7 @@
 \documentclass[11pt, dvipdfmx]{ujreport}
 
 \usepackage[margin=35truemm]{geometry} % 余白を35mmに設定
-\usepackage{tikz-feynhand}
+\usepackage[compat=1.1.0]{tikz-feynhand}
 % --- 数学関連のパッケージ ---
 \usepackage{amsmath}      % 様々な数式環境
 \usepackage{amsthm}       % 定理環境
@@ -26,6 +26,11 @@
 \newcommand{\intinf}{\int_{-\infty}^\infty}
 \newcommand{\pathint}{\int \mathcal{D}\varphi}
 \newcommand{\blankline}{\par\vspace{\baselineskip}} % 1行分の空白を入れて段落を分ける
+% 白丸コロン（Conformal normal ordering）
+\newcommand{\cno}[1]{\mathopen{\substack{\circ \\ \circ}} #1 \mathclose{\substack{\circ \\ \circ}}}
+
+% 黒丸コロン（Creation-annihilation normal ordering）
+\newcommand{\ano}[1]{\mathopen{:} #1 \mathclose{:}}
 \newcommand{\lhsm}{( \mathrm{LHS})}
 \newcommand{\rhsm}{( \mathrm{RHS})}
 \newcommand{\no}[1]{{:}#1{:}}
@@ -33,7 +38,10 @@
     \vspace{1ex} % 上部の余白（お好みで調整）
     \par\footnotesize\noindent\textbf{【注】}
 }{
-    \par\vspace{1ex} % 下部の余白
+    % 注の終わりを示す』を最終行の右端に置く(行に余裕がなければ次行の右端へ)
+    {\ifhmode\unskip\fi\nobreak\hfil\penalty50\hskip1em\null\nobreak\hfil\textbf{』}%
+     \parfillskip=0pt\finalhyphendemerits=0\par}
+    \vspace{1ex} % 下部の余白
 }
 \tikzset{
   ccw arrow/.style={
@@ -108,12 +116,25 @@
         arc=1.5mm
     }
 }{lem}
+% --- ヘッダー：左に章、右に節(上段)と小節(下段)を表示 ---
+\usepackage{fancyhdr}
+\setlength{\headheight}{26pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\leftmark}
+\fancyhead[R]{\small\begin{tabular}[b]{@{}r@{}}\rightmark\end{tabular}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\cursec}{}
+\renewcommand{\chaptermark}[1]{\markboth{第\thechapter 章\quad #1}{}}
+\renewcommand{\sectionmark}[1]{\gdef\cursec{\thesection\quad #1}\markright{\cursec\\\strut}}
+\renewcommand{\subsectionmark}[1]{\markright{\cursec\\\thesubsection\quad #1}}
 \begin{document}
 
 \title{Polchinskiのノート}
 \author{小武}
 \date{\today}
-\maketitle
+{\hypersetup{pageanchor=false}\maketitle}
 \setcounter{secnumdepth}{3} % subsubsectionまで番号を付ける
 \setcounter{tocdepth}{3}    % 目次にsubsubsectionまで載せる
 \tableofcontents
@@ -473,7 +494,7 @@ $D$次元に一般化すると、ベクトル粒子は次のようになる。
     \item massiveなベクトル粒子は$SO(D-1)$のベクトルとして$D-1$個の状態を持つ。
     \item masslessなベクトル粒子は$SO(D-2)$のベクトルとして$D-2$個の状態を持つ。
 \end{itemize}
-\subsection{ローレンツ不変性と$A=-1$}
+\subsection{ローレンツ不変性と\texorpdfstring{$A=-1$}{A=-1}}
 第一励起状態$\alpha_{-1}^i \ket{0;k}$に戻ろう。この状態は横方向の添字$i=2,\dots,D-1$を持ち、ちょうど$D-2$個の状態からなる。
 光円錐ゲージで明白に見えている対称性は横方向の回転$SO(D-2)$であり、$\alpha^i_{-1}$は$SO(D-2)$のベクトルとして変換する。
 \begin{itemize}
@@ -3415,11 +3436,33 @@ $a_\mu$を外して各$\mu$ごとのカレントとして書くと
 \begin{align}
     T(z)\equiv T_{zz}(z), \quad \bar{T}(\bar{z})\equiv T_{\bar{z}\bar{z}}(\bar z)
 \end{align}
-自由質量ゼロスカラー場においては、$g_{zz}=0$より\eqref{EM tensor}式の$\delta_{ab}$の項が落ちて
+自由質量ゼロスカラー場の場合は$T_{ab}$が\eqref{EM tensor}式で与えられるので、これの$zz$成分をとればよい。
+このとき平坦計量$\delta_{ab}$の$zz$成分が$g_{zz}=0$であることから\eqref{EM tensor}式の$\delta_{ab}$の項が落ちて
 \begin{align}
-    T(z) = -\frac{1}{\alpha'}\no{\partial X^\mu \partial X_\mu}, \quad \bar{T}(\bar{z}) = -\frac{1}{\alpha'}\no{\bar{\partial} X^\mu \bar{\partial} X_\mu}
+    T(z) = -\frac{1}{\alpha'}\no{\partial X^\mu \partial X_\mu}, \quad \bar{T}(\bar{z}) = -\frac{1}{\alpha'}\no{\bar{\partial} X^\mu \bar{\partial} X_\mu}\label{free scalar energy-momentum}
 \end{align}
-とかける。運動方程式$\partial\bar\partial X^\mu=0$より$\partial X^\mu$は正則、$\bar\partial X^\mu$は反正則なので、$T(z)$の正則性、$\bar T(\bar z)$の反正則性がこの表式からも直接確かめられる。
+とかける。
+\begin{note}
+    「自由質量ゼロ」という条件は、$T_{ab}$として\eqref{EM tensor}式(作用$S=\frac{1}{4\pi\alpha'}\int d^2\sigma\,\partial_aX^\mu\partial_aX_\mu$から導いたもの)を使う、という意味でしか効いていない。$\delta_{ab}$の項が落ちるのは純粋に座標変換の性質である。
+    実際、\eqref{EM tensor}式の右辺は2つの部分$A_{ab}\equiv\partial_aX^\mu\partial_bX_\mu$と$B_{ab}\equiv\delta_{ab}\,\partial_cX^\mu\partial_cX_\mu$からなり、どちらも2階の共変テンソルなので\eqref{energy-momentum trans1}式と同じ規則で$zz$成分に変換される:
+    \begin{align}
+        T_{zz}=\pdv{\sigma^a}{z}\pdv{\sigma^b}{z}T_{ab},\qquad \pdv{\sigma^1}{z}=\frac12,\quad \pdv{\sigma^2}{z}=-\frac i2 .
+    \end{align}
+    \textbf{$A$の部分:}
+    \begin{align}
+        A_{zz}=\pdv{\sigma^a}{z}\pdv{\sigma^b}{z}\partial_aX^\mu\partial_bX_\mu
+        =\qty(\pdv{\sigma^a}{z}\partial_aX^\mu)\qty(\pdv{\sigma^b}{z}\partial_bX_\mu)
+        =\partial X^\mu\,\partial X_\mu
+    \end{align}
+    となる。$\pdv{\sigma^a}{z}\partial_a=\partial_z$は単なる連鎖律である。成分で書けば$\frac14\qty(\partial_1X\cdot\partial_1X-2i\,\partial_1X\cdot\partial_2X-\partial_2X\cdot\partial_2X)=\qty[\frac12(\partial_1-i\partial_2)X]^2=(\partial X)^2$である。\\
+    \textbf{$B$の部分:}$\partial_cX^\mu\partial_cX_\mu$はスカラー(添字が縮約済み)なので、変換を受けるのは$\delta_{ab}$だけである。
+    \begin{align}
+        \pdv{\sigma^a}{z}\pdv{\sigma^b}{z}\delta_{ab}=\qty(\frac12)^2+\qty(-\frac i2)^2=\frac14-\frac14=0
+    \end{align}
+    これはまさに平坦計量の$zz$成分$g_{zz}=0$に他ならない(\eqref{energy-momentum trans1}式に$T_{ab}=\delta_{ab}$を入れると$\frac14(1-0-1)=0$と言ってもよい)。一方$g_{z\bar z}=\frac12\neq0$なので、$B$の項は$T_{z\bar z}$にのみ寄与する。\\
+    以上より$T_{zz}=-\frac1{\alpha'}\no{\qty(A_{zz}-\frac12B_{zz})}=-\frac1{\alpha'}\no{\partial X^\mu\partial X_\mu}$を得る。$\bar T$も$\pdv{\sigma^1}{\bar z}=\frac12,\ \pdv{\sigma^2}{\bar z}=\frac i2$として同様である。\\
+    \textbf{補足(質量がある場合):}質量項$\frac{m^2}{2}X^2$を加えると$T_{ab}$に$\delta_{ab}m^2X^2$に比例する項が加わるが、これも$\delta_{ab}$に比例するので$T_{zz}$には寄与しない。ただしこの項はトレース$T^a_{\ a}\propto m^2X^2\neq0$を生み、$T_{z\bar z}\neq0$となる。すると保存則から$\bar\partial T_{zz}=-\partial T_{\bar zz}\neq0$となり、$T_{zz}$は正則ではなくなる。つまり「質量ゼロ」が本質的に効くのは$T_{zz}$の表式ではなく、$T(z)$が正則であること(共形不変性)の方である。
+\end{note}運動方程式$\partial\bar\partial X^\mu=0$より$\partial X^\mu$は正則、$\bar\partial X^\mu$は反正則なので、$T(z)$の正則性、$\bar T(\bar z)$の反正則性がこの表式からも直接確かめられる。
 \blankline
 エネルギー運動量テンソルと$X^\mu$のOPEは次のようにかける(Polchinski 2.4節)。
 \begin{align}
@@ -3646,7 +3689,7 @@ $\no{e^{ik\cdot X}}$は弦理論において、弦の状態を世界面上の局
 複素座標で書かれたgauge fixedしたポリヤコフ作用に基づいて、
 次のようなエネルギー運動量テンソルを持つCFTの族を考える。
 \begin{align}
-    T(z) &= -\frac{1}{\alpha'} :\partial X^\mu \partial X_\mu: + V_\mu \partial^2 X^\mu \\
+    T(z) &= -\frac{1}{\alpha'} :\partial X^\mu \partial X_\mu: + V_\mu \partial^2 X^\mu \label{liner dilaton T}\\
     \widetilde{T}(\bar{z}) &= -\frac{1}{\alpha'} :\bar{\partial} X^\mu \bar{\partial} X_\mu: + V_\mu \bar{\partial}^2 X^\mu
 \end{align}
 $V_\mu$はある固定された$d$次元ベクトルである。
@@ -4074,7 +4117,7 @@ $\psi_1,\psi_2$のOPEは\eqref{bc OPE}式($\psi(z)\bar\psi(0)\sim\bar\psi(z)\psi
 \end{note}
 1つの実フェルミオン$\psi_i$はウェイト$\frac12$、中心電荷$\frac12$のCFT(Ising模型の臨界点と同じ)であり、2つ合わせて$c=\frac12+\frac12=1$となって上の結果と一致する。
 $\lambda=\frac12$の$bc$系は超弦理論の世界面フェルミオン$\psi^\mu$として現れる。また、$c=1$であることから1つの自由ボソンと等価であることが示される(ボソン化、10章)。
-\subsubsection{$\beta\gamma\,$CFT}
+\subsubsection{\texorpdfstring{$\beta\gamma\,$}{βγ }CFT}
 $bc$理論と同じような、ただし可換な場の理論を構成する。
 $\beta$が共形次元$(h_\beta,0)$のテンソルであり、$\gamma$が$(h_\gamma,0)$のテンソルであるとする。
 そこで、$bc$系と同様に次のような関係になっている時を考える。
@@ -4342,7 +4385,7 @@ $T_{zz}=\frac14(T_{11}-2iT_{12}-T_{22})$、$T_{\bar z\bar z}=\frac14(T_{11}+2iT_
 まず、閉弦の場合を考える。
 $\partial X^\mu(z,\bar z)$はholomorphicな場であったので、ローラン展開を次のように行う。
 \begin{align}
-    \partial X^\mu(z) = -i \left( \frac{\alpha'}{2} \right)^{1/2} \sum_{m=-\infty}^{\infty} \frac{\alpha_m^\mu}{z^{m+1}} \, , \quad \bar{\partial} X^\mu(\bar{z}) = -i \left( \frac{\alpha'}{2} \right)^{1/2} \sum_{m=-\infty}^{\infty} \frac{\tilde{\alpha}_m^\mu}{\bar{z}^{m+1}} 
+    \partial X^\mu(z) = -i \left( \frac{\alpha'}{2} \right)^{1/2} \sum_{m=-\infty}^{\infty} \frac{\alpha_m^\mu}{z^{m+1}} \, , \quad \bar{\partial} X^\mu(\bar{z}) = -i \left( \frac{\alpha'}{2} \right)^{1/2} \sum_{m=-\infty}^{\infty} \frac{\tilde{\alpha}_m^\mu}{\bar{z}^{m+1}} \label{mode expansion}
 \end{align}
 ここで、$\alpha_n^\mu,\tilde\alpha_n^\mu$は次のように与えられている。
 \begin{align}
@@ -4361,9 +4404,11 @@ $\partial X^\mu(z,\bar z)$はholomorphicな場であったので、ローラン�
 \textbf{$\alpha_0$と$\tilde\alpha_0$の関係}\ \ $m\neq0$の$\alpha_m,\tilde\alpha_m$は互いに独立な振動子であるが、$m=0$だけは$\alpha_0^\mu=\tilde\alpha_0^\mu$という関係がつく。
 これは$m=0$の項だけが$X^\mu$の一価性に関わるからである。
 $\partial X^\mu,\bar\partial X^\mu$を積分して$X^\mu$を求めると、$z^{-m-1}$($m\neq0$)からは$z^{-m}$が出るが、$m=0$の$z^{-1}$からは$\ln z$が出る。
+\begin{mythm}{モード展開による$X^\mu$の表示}{mode expansion of X}
 \begin{align}
     X^\mu(z,\bar z)=x^\mu-i\sqrt{\frac{\alpha'}{2}}\qty(\alpha_0^\mu\ln z+\tilde\alpha_0^\mu\ln\bar z)+i\sqrt{\frac{\alpha'}{2}}\sum_{m\neq0}\frac1m\qty(\frac{\alpha_m^\mu}{z^m}+\frac{\tilde\alpha_m^\mu}{\bar z^m})
 \end{align}
+\end{mythm}
 $z^{-m}$は原点のまわりを1周しても元に戻るが、$\ln z$は$2\pi i$、$\ln\bar z$は$-2\pi i$だけずれる。
 閉弦では$\sigma^1\sim\sigma^1+2\pi$、すなわち$z\to e^{2\pi i}z$で$X^\mu$が一価でなければならないので
 \begin{align}
@@ -4380,6 +4425,602 @@ $z^{-m}$は原点のまわりを1周しても元に戻るが、$\ln z$は$2\pi i
     \alpha_0^\mu=\tilde\alpha_0^\mu=\sqrt{\frac{\alpha'}{2}}\,p^\mu
 \end{align}
 を得る。つまり$m=0$のモードは振動子ではなく、弦の重心の運動量を表している。
+\blankline
+\eqref{mode expansion}式を積分することによって、$X^\mu$の表示を得る。
+\begin{align}
+   X^\mu(z, \bar{z}) = x^\mu - i \frac{\alpha'}{2} p^\mu \ln |z|^2 + i \left( \frac{\alpha'}{2} \right)^{1/2} \sum_{\substack{m=-\infty \\ m \neq 0}}^{\infty} \frac{1}{m} \left( \frac{\alpha_m^\mu}{z^m} + \frac{\tilde{\alpha}_m^\mu}{\bar{z}^m} \right) 
+\end{align}
+通常の正準量子化をするかもしくは$XX$ OPEと会うように量子化を行うと結果として次を得る。これは光円錐の場合の結果と一緒であろう。
+\begin{align}
+    [\alpha_m^\mu, \alpha_n^\nu] = m \delta_{m+n,0} \eta^{\mu\nu} \, , \quad [\tilde{\alpha}_m^\mu, \tilde{\alpha}_n^\nu] = m \delta_{m+n,0} \eta^{\mu\nu} \, , \quad [\alpha_m^\mu, \tilde{\alpha}_n^\nu] = 0 \, , \quad [x^\mu, p^\nu] = i \eta^{\mu\nu}
+\end{align}
+\begin{note}
+    \textbf{$\ln$の項と$x^\mu,p^\mu$の非可換性の関係}\ \
+    $\ln|z|^2$の項が現れること自体は、$\partial X^\mu$の$z^{-1}$の項を積分したという古典的な理由によるもので、非可換性とは無関係である。
+    また$X^\mu$の表式の中では$x^\mu$と$p^\mu$は別々の項に足し算で入っているだけで積になっていないので、$X^\mu$1つを書く段階では順序の問題は起きない。
+
+    しかし$\ln$の項があるおかげで$X^\mu$は$x^\mu$と$p^\mu$を\textbf{両方}含むことになり、$X^\mu$の積をとると$[x^\mu,p^\nu]=i\eta^{\mu\nu}$が効いてくる。
+    実際、$XX$ OPE$X^\mu(z_1,\bar z_1)X^\nu(z_2,\bar z_2)\sim-\frac{\alpha'}{2}\eta^{\mu\nu}\ln|z_{12}|^2$の$\ln|z_1|^2$の部分は、まさにこの交換関係から出てくる。
+    これを確かめよう。正規順序(生成消滅の順序)では$x^\mu$を生成演算子側(左)、$p^\mu$を消滅演算子側(右)に置く。$|z_1|>|z_2|$として、ゼロモードの部分だけ取り出すと
+    \begin{align}
+        \qty(x^\mu-i\frac{\alpha'}{2}p^\mu\ln|z_1|^2)\qty(x^\nu-i\frac{\alpha'}{2}p^\nu\ln|z_2|^2)
+    \end{align}
+    のうち順序が正規順序と逆になっているのは$p^\mu x^\nu$の項だけである。これを並べ替えると
+    \begin{align}
+        -i\frac{\alpha'}{2}\ln|z_1|^2\,p^\mu x^\nu
+        &=-i\frac{\alpha'}{2}\ln|z_1|^2\qty(x^\nu p^\mu+[p^\mu,x^\nu])
+        =-i\frac{\alpha'}{2}\ln|z_1|^2\,x^\nu p^\mu-i\frac{\alpha'}{2}\ln|z_1|^2\,(-i\eta^{\mu\nu})\\
+        &=(\text{正規順序積})-\frac{\alpha'}{2}\eta^{\mu\nu}\ln|z_1|^2
+    \end{align}
+    となり、$c$数$-\frac{\alpha'}{2}\eta^{\mu\nu}\ln|z_1|^2$が出る。
+    一方、振動子の部分では$\alpha_m$($m>0$)を$\alpha_{-m}$の右へ移す際に$[\alpha_m^\mu,\alpha_{-m}^\nu]=m\eta^{\mu\nu}$から
+    \begin{align}
+        \qty(i\sqrt{\frac{\alpha'}{2}})^2\frac{1}{m}\cdot\frac{1}{-m}\qty(\frac{z_2}{z_1})^m m\,\eta^{\mu\nu}=\frac{\alpha'}{2}\eta^{\mu\nu}\frac1m\qty(\frac{z_2}{z_1})^m
+    \end{align}
+    が出て、$m$について和をとると$-\frac{\alpha'}{2}\eta^{\mu\nu}\ln\qty(1-\frac{z_2}{z_1})$となる($\tilde\alpha$からはその複素共役)。合計すると
+    \begin{align}
+        -\frac{\alpha'}{2}\eta^{\mu\nu}\qty[\ln|z_1|^2+\ln\qty(1-\frac{z_2}{z_1})+\ln\qty(1-\frac{\bar z_2}{\bar z_1})]=-\frac{\alpha'}{2}\eta^{\mu\nu}\ln|z_1-z_2|^2
+    \end{align}
+    となり、$XX$ OPEが再現される。
+    つまり$[x^\mu,p^\nu]=i\eta^{\mu\nu}$がなければ$\ln|z_1|^2$が足りず、並進不変な$\ln|z_{12}|^2$にならない。
+    「$XX$ OPEと合うように量子化する」と$[x^\mu,p^\nu]=i\eta^{\mu\nu}$が決まるのはこのためである。
+    この非可換性は、後で$\no{e^{ik\cdot X}}$のような演算子を扱うとき($x$と$p$の順序で$e^{ik\cdot x}$が運動量を$k$だけずらす)にも重要になる。
+\end{note}
+スペクトラムは状態$\ket{0;k}$を与えることから始まる。この状態は運動量$k^\mu$を持つ真空状態であり、すべての下降演算子が作用すると消える。(下降演算子とはここでは$\alpha_m^\mu$および$\tilde{\alpha}_m^\mu$で$m>0$のものを指す)。
+\\
+mode operatorを用いて、ビラソロ生成子は次のように構成される。
+\begin{mythm}{モード展開を用いたビラソロ演算子の表式}{Virasoro}
+    ビラソロ生成子は次のように構成される。
+    \begin{align}
+        L_m = \frac{1}{2} \sum_n :\alpha_{m-n} \cdot \alpha_n: \, , \quad \tilde{L}_m = \frac{1}{2} \sum_n :\tilde{\alpha}_{m-n} \cdot \tilde{\alpha}_n:
+    \end{align}
+\end{mythm}
+\begin{note}
+このことを確認してみよう。
+energy-momentum tensorの表式\eqref{free scalar energy-momentum}をモード展開に代入して確認してみよう。
+\begin{lalign}
+    T(z) =& -\frac{1}{\alpha'}\no{\partial X^\mu(z) \partial X_\mu(z)}\\
+=& -\frac{1}{\alpha'}\no{\left( -i \sqrt{\frac{\alpha'}{2}} \sum_{m \neq 0} \frac{\alpha_m^\mu}{z^{m+1}} \right) \left( -i \sqrt{\frac{\alpha'}{2}} \sum_{n \neq 0} \frac{\alpha_{n\mu}}{z^{n+1}} \right)}\\
+=& \frac{1}{2} \sum_{m,n \neq 0} \frac{:\alpha_m^\mu \alpha_{n\mu}:}{z^{m+n+2}}\\
+=& \frac{1}{2} \sum_{k \neq 0} \sum_{n \neq 0} \frac{:\alpha_{k-n}^\mu \alpha_{n\mu}:}{z^{k+2}}\\
+=& \sum_{k \neq 0} \frac{L_k}{z^{k+2}}
+\end{lalign}
+\end{note}
+$m\neq0$の時はこの演算子はwelldefinedであり、$L_m$として定義される。$m=0$の場合は正規化の順序に注意が必要である。ここでの正規順序は下降演算子が右に来て、上昇演算子が左に来ることを意味する。
+この正規順序に伴う定数も考慮して計算してみよう。
+\begin{align}
+    L_0 =& \frac{1}{2} \sum_{n \neq 0} :\alpha_{-n} \cdot \alpha_n: + \frac{1}{2} \alpha_0 \cdot \alpha_0\\
+=&\sum_{n>0} \alpha_{-n} \cdot \alpha_n +\frac{1}{2}\sum_{n>0} n + \frac{\alpha' }{4} p^2 
+\end{align}
+ここで2項目は無限和であり、正規順序に伴う定数として現れる。1章でも同じようなものが出てきて聞いたここではこれを$a^X$としてこの値を求めてみよう。何個かの方法があるが
+ここでは最も簡単なビラソロ代数を用いた方法を紹介する。
+\begin{align}
+    2L_0\ket{0;0}=(L_1L_{-1}-L_{-1}L_1)\ket{0;0}=0
+\end{align}
+\begin{note}
+    $L_{-1}$は並進の生成子であり、共形不変な真空状態$\ket{0;0}$に作用すると消える。
+    したがって、$(L_1L_{-1}-L_{-1}L_1)\ket{0;0}=0$となる。
+    \end{note}
+よってこの結果より、正規順序に伴う定数$a^X$は0であることがわかる。
+さて、ここで正規順序といったがこれは上昇演算子を右に下降演算子を左に持ってくる操作のことであった。
+振り返ると、共形場理論における正規順序とはOPEにおいて特異部分を取り除く操作のことであった。これらの関係はどうなっているのであろうか。
+この二つの意味での正規順序の関係を明らかにしてみよう。
+\blankline
+区別のつくようにここから先、下降上昇演算子の意味での正規順序を
+$\cno{\alpha_m \alpha_n}$などと書く。
+$X^\mu(z,\bar{z})X^\nu(z',\bar{z}')$というOPEを考えモード展開を代入する。
+ 下降演算子が右に来るように調整すると次の関係が成り立つことがわかる。
+\begin{align}
+    X^\mu(z,\bar{z})X^\nu(z',\bar{z}') = &\cno{X^\mu(z,\bar{z})X^\nu(z',\bar{z}')} + \frac{\alpha'}{2}\eta^{\mu\nu} \qty[-\ln |z|^2+\sum_{m = 1}^\infty \frac{1}{m} \left( \qty(\frac{z'}{z})^m +\qty(\frac{\bar{z}'}{\bar{z}})^m\right) ]\\
+    =&\cno{X^\mu(z,\bar{z})X^\nu(z',\bar{z}')} - \frac{\alpha'}{2}\eta^{\mu\nu} \ln |z-z'|^2
+\end{align}
+\begin{note}
+    右辺の$c$数の各項がどこから来たかを確認する。$\cno{\ }$ではゼロモードについても、$x^\mu$(ここでは$x_0^\mu$とも書く)を生成演算子の側(左)、$p^\mu$を消滅演算子の側(右)に置くと約束する。
+    ゼロモードも正規順序の影響を受け、$[x^\mu,p^\nu]=i\eta^{\mu\nu}$が非自明な寄与を与えることに注意する。
+    \begin{itemize}
+        \item \textbf{$-\ln|z|^2$の項(ゼロモードの寄与)}:
+        $X^\mu(z,\bar z)X^\nu(z',\bar z')$のゼロモード部分
+        \begin{align}
+            \qty(x^\mu-i\frac{\alpha'}{2}p^\mu\ln|z|^2)\qty(x^\nu-i\frac{\alpha'}{2}p^\nu\ln|z'|^2)
+        \end{align}
+        のうち$x^\mu x^\nu$、$x^\mu p^\nu$、$p^\mu p^\nu$の項は初めから正規順序になっている。順序が逆なのは$p^\mu x^\nu$の項だけで、これを並べ替えると
+        \begin{align}
+            -i\frac{\alpha'}{2}\ln|z|^2\,p^\mu x^\nu
+            =-i\frac{\alpha'}{2}\ln|z|^2\qty(x^\nu p^\mu-i\eta^{\mu\nu})
+            =-i\frac{\alpha'}{2}\ln|z|^2\,x^\nu p^\mu-\frac{\alpha'}{2}\eta^{\mu\nu}\ln|z|^2
+        \end{align}
+        となる。第1項は$\cno{XX}$に含まれ、第2項が$-\ln|z|^2$の項である。
+        $\ln|z'|^2$が出てこないのは、$X^\nu(z',\bar z')$の側の$p^\nu$はもともと右にあるからである。
+        \item \textbf{$\sum_m$の項(振動子の寄与)}:
+        $\alpha_m^\mu$($m>0$)を$\alpha_{-m}^\nu$の右へ移すとき$[\alpha_m^\mu,\alpha_{-m}^\nu]=m\eta^{\mu\nu}$から
+        \begin{align}
+            \qty(i\sqrt{\frac{\alpha'}{2}})^2\frac{1}{m}\cdot\frac{1}{-m}\cdot\frac{z'^m}{z^m}\cdot m\,\eta^{\mu\nu}=\frac{\alpha'}{2}\eta^{\mu\nu}\frac1m\qty(\frac{z'}{z})^m
+        \end{align}
+        が出る。$\tilde\alpha$からも同様に$\bar z'/\bar z$の項が出る。
+    \end{itemize}
+    $|z|>|z'|$で$\sum_{m\geq1}\frac1m w^m=-\ln(1-w)$を使うと
+    \begin{align}
+        -\ln|z|^2-\ln\qty(1-\frac{z'}{z})-\ln\qty(1-\frac{\bar z'}{\bar z})=-\ln\qty|z\qty(1-\frac{z'}{z})|^2=-\ln|z-z'|^2
+    \end{align}
+    となり2行目を得る。
+    振動子の寄与だけでは$-\ln|1-z'/z|^2$にしかならず、並進不変な$-\ln|z-z'|^2$にするには$[x^\mu,p^\nu]$由来の$-\ln|z|^2$が不可欠である。
+    つまり、OPEの特異部分$\ln|z-z'|^2$は振動子とゼロモードの両方の寄与を合わせて初めて得られる。
+\end{note}
+この表式は\eqref{normal order XX}と一致する。つまり、下降上昇演算子で定義しても、共形場理論の特異性をなくすという定義で正規順序を取っても、少なくとも自由場の場合は両者が等価であることが結論された。
+\begin{align}
+   \cno{X^\mu(z,\bar{z})X^\nu(z',\bar{z}')} = \ano{X^\mu(z,\bar{z})X^\nu(z',\bar{z}')}
+\end{align}
+しかし、気をつけなければいけないのはこのような関係は一般のCFTに対しては成り立たないということである。
+例えば、円筒の話に戻り座標として$w$を用いるとこれらは一致しない。
+逆にこれらが成り立つことからmode expansionが得られる。
+\blankline
+正規順序には一意に定まるわけではない。しかし、その差は有限なものであり、計算することができる。
+\begin{note}
+    ここでいう一意でないというのは、例えばWickの定理を考えた時に、すべての縮約を取ることとされているが、その縮約がどんなものなのかは決まっていない。
+    しかし、その縮約は正規順序が決まれば一意に定まる。そのような意味で正規順序はuniqueでないといえる。
+\end{note}
+異なる正規順序の間には2点関数でかけるだけの差異が存在する。
+\begin{align}
+    [X^\mu(z,\bar{z})X^\nu(z',\bar{z}')]_1=[X^\mu(z,\bar{z})X^\nu(z',\bar{z}')]_2+\eta^{\mu\nu}\Delta(z,\bar{z},z',\bar{z}')
+\end{align}
+正規順序とは、積$X^\mu X^\nu$から何かしらの2点関数を引き算して$z'\to z$の発散を取り除く操作である。
+発散するのは$-\frac{\alpha'}{2}\eta^{\mu\nu}\ln|z-z'|^2$の部分だけなので、どちらの正規順序もこの特異部分を引いている限り、両者の差$\Delta$は$z'\to z$で有限な（なめらかな）関数にしかならない。
+これが「差は有限であり、計算できる」ということの意味である。
+\begin{note}
+    具体例として、前に出てきた「円筒では一致しない」場合を見てみよう。$z=e^{-iw}$とする。
+    $w$座標での共形正規順序は$\frac{\alpha'}{2}\ln|w-w'|^2$を足して特異性を消し、生成消滅演算子の正規順序（平面上では$z$座標での共形正規順序と同じ）は$\frac{\alpha'}{2}\ln|z-z'|^2$を足して特異性を消す。したがって
+    \begin{align}
+        \cno{X^\mu X^\nu}_w=\ano{X^\mu X^\nu}+\eta^{\mu\nu}\frac{\alpha'}{2}\ln\left|\frac{w-w'}{z-z'}\right|^2
+    \end{align}
+    であり、$\Delta=\frac{\alpha'}{2}\ln|(w-w')/(z-z')|^2$となる。$w'\to w$では$z-z'\simeq\partial_wz\,(w-w')$なので$\Delta\to-\frac{\alpha'}{2}\ln|\partial_wz|^2$となり、確かに有限である。
+    この有限な差を$T$に対して計算したものが、円筒上の$T_{ww}$に現れる定数のずれ$-\frac{c}{24}$である。
+\end{note}
+これを一般の演算子に拡張すると、
+\begin{align}
+    [\mathcal{F}]_1=\exp(\frac{1}{2}\int d^2z\,d^2z'\,\frac{\delta}{\delta X^\mu(z,\bar{z})}\eta^{\mu\nu}\Delta(z,\bar{z},z',\bar{z}')\frac{\delta}{\delta X^\nu(z',\bar{z}')})[\mathcal{F}]_2
+\end{align}
+\begin{note}
+    この式はWickの定理と同じ構造をしている。$[\mathcal F]_2$を$[\mathcal F]_1$に書き換えるには、$\mathcal F$に含まれる場のペアを選び、そのペアを$\eta^{\mu\nu}\Delta$で置き換える（「$\Delta$で縮約する」）操作を、縮約0個、1個、2個、\ldots についてすべて足し上げればよい。
+    \begin{itemize}
+        \item $\frac{\delta}{\delta X^\mu(z,\bar z)}$は$\mathcal F$から場を1つ取り除く操作である。したがって$\frac12\int\!\!\int\frac{\delta}{\delta X^\mu}\eta^{\mu\nu}\Delta\frac{\delta}{\delta X^\nu}$は、場を2つ取り除いて$\eta^{\mu\nu}\Delta$に置き換える、つまり縮約を1つ取る操作になる。$\frac12$は2つの微分の順番を入れ替えた同じ縮約の二重数えを打ち消す。
+        \item 指数関数を展開した$\frac1{n!}(\cdots)^n$は縮約を$n$個取る項であり、$\frac1{n!}$は$n$個の縮約を取る順番の重複を打ち消す。
+    \end{itemize}
+    確認として$\mathcal F=X^\rho(w,\bar w)X^\sigma(w',\bar w')$とすると、2次以上の項は場が足りずに消え、1次の項は
+    \begin{align}
+        \frac12\int d^2z\,d^2z'\,\eta^{\mu\nu}\Delta(z,z')\qty[\delta^\rho_\mu\delta^\sigma_\nu\delta^2(z-w)\delta^2(z'-w')+\delta^\sigma_\mu\delta^\rho_\nu\delta^2(z-w')\delta^2(z'-w)]=\eta^{\rho\sigma}\Delta(w,w')
+    \end{align}
+    となる（$\Delta$は対称）。よって最初の$XX$の式が再現される。
+\end{note}
+次に、正規順序の取り方は同じでも、エネルギー運動量テンソルそのものが変わるとビラソロ演算子が変わる例として、線形dilatonCFTを考える。
+線形dilatonCFTの作用は平坦な世界面上では自由場と同じ（dilaton項は世界面の曲率$R$に比例するので平坦なら消える）なので、$X^\mu$の運動方程式・OPE・ローラン展開\eqref{mode expansion}・交換子はすべて変化しない。
+しかし$T$には$V_\mu\partial^2X^\mu$が加わるので、ビラソロ演算子はextra termをもち
+\begin{align}
+    L_m=\frac{1}{2}\sum_{n=-\infty}^{\infty}:\alpha_{m-n}\cdot\alpha_n:+i\qty(\frac{\alpha'}{2})^{1/2}(m+1)V^\mu\alpha_{m,\mu}
+\end{align}
+\begin{note}
+    この表式を導出できるのか確かめてみよう。線形dilatonの\eqref{liner dilaton T}式から考えてみよう。ビラソロ演算子はTのモード展開として得ることができていたので。
+    \begin{align}
+        T(z) = \sum_m L_m z^{-m-2} = -\frac{1}{\alpha'} :\partial X^\mu \partial X_\mu: + V_\mu \partial^2 X^\mu\\
+        L_m = \oint \frac{dz}{2\pi i} z^{m+1} T(z) = \frac{1}{2}\sum_{n=-\infty}^{\infty}:\alpha_{m-n}\cdot\alpha_n:+i\qty(\frac{\alpha'}{2})^{1/2}(m+1)V^\mu\alpha_{m,\mu}
+    \end{align}
+    第1項は自由場と全く同じ計算である。第2項は\eqref{mode expansion}をもう一度微分して
+    \begin{align}
+        \partial^2X^\mu=-i\qty(\frac{\alpha'}{2})^{1/2}\sum_{m}\frac{-(m+1)\,\alpha_m^\mu}{z^{m+2}}
+        \quad\Longrightarrow\quad
+        V_\mu\partial^2X^\mu=\sum_m\frac{i\qty(\frac{\alpha'}{2})^{1/2}(m+1)V\cdot\alpha_m}{z^{m+2}}
+    \end{align}
+    となるので、$z^{-m-2}$の係数を読めばextra termが得られる。
+    この項は$\alpha_m$について1次なので、正規順序の取り方には影響されない（正規順序が効くのは演算子の積だけである）。
+\end{note}
+つまり、$X^\mu$の展開や交換関係が全く同じでも、どの$T$を選ぶか（どのCFTを考えるか）によってビラソロ演算子は異なりうる。
+これは正規順序の不定性とは別の理由によるもので、線形dilatonでは$V\cdot\alpha_m$という1次の項として現れる。
+\subsection{bc CFT}
+$b,c$場に対するローラン展開を行なってみよう。
+\begin{align}
+    b(z) = \sum_{m=-\infty}^{\infty} b_m z^{-m-\lambda},\quad c(z) = \sum_{m=-\infty}^{\infty} c_m z^{-m+(\lambda-1)}\label{bcLarant}
+\end{align}
+正確にいうと、$m$を整数としたこの展開で$b,c$が$z$平面上で一価（原点のまわりを1周して元に戻る）になるのは$\lambda$が整数のときである。
+ここではそれを仮定して考える。$\lambda$が半整数の場合は、$m$を半整数にとる展開（一価）と整数にとる展開（原点に分岐をもつ）の2通りがあり、10章で考える。OPEから反交換関係をいうことができる。
+OPEは\eqref{bc OPE}により
+$b(z)c(z') \sim \frac{1}{z-z'}$
+となる。
+\begin{align}
+    b(z)c(z')=\sum_{m=-\infty}^{\infty} \sum_{n=-\infty}^{\infty} b_m c_n z^{-m-\lambda} z'^{-n+(\lambda-1)}
+\end{align}
+\begin{note}
+    反交換関係の導出をきちんと書いておく。モードは
+    \begin{align}
+        b_m=\oint\frac{dz}{2\pi i}z^{m+\lambda-1}b(z),\qquad c_n=\oint\frac{dz'}{2\pi i}z'^{n-\lambda}c(z')
+    \end{align}
+    で取り出せる（$z^{m+\lambda-1}\cdot z^{-m'-\lambda}=z^{m-m'-1}$なので$m'=m$の項だけが残る）。
+    $b,c$はGrassmann奇なので、動径順序積は$|z|<|z'|$のとき$\mathcal R[b(z)c(z')]=-c(z')b(z)$と符号がつく。
+    したがって$|z|>|z'|$の積分路から$|z|<|z'|$の積分路を引くと反交換子が得られ、その差は$z'$を囲む積分路になる。
+    \begin{align}
+        \{b_m,c_n\}&=\oint_0\frac{dz'}{2\pi i}z'^{n-\lambda}\oint_{z'}\frac{dz}{2\pi i}z^{m+\lambda-1}\,b(z)c(z')
+        =\oint_0\frac{dz'}{2\pi i}z'^{n-\lambda}\oint_{z'}\frac{dz}{2\pi i}\frac{z^{m+\lambda-1}}{z-z'}\notag\\
+        &=\oint_0\frac{dz'}{2\pi i}z'^{n-\lambda}z'^{m+\lambda-1}=\oint_0\frac{dz'}{2\pi i}z'^{m+n-1}=\delta_{m+n,0}
+    \end{align}
+    $z$の積分では$b(z)c(z')\sim\frac{1}{z-z'}$の極だけが効く。$\{b_m,b_n\}$と$\{c_m,c_n\}$は$bb$, $cc$のOPEに特異性がないので$0$になる。
+    \blankline
+    同じことは$|z|>|z'|$での展開
+    \begin{align}
+        \frac{1}{z-z'}=\frac{1}{z}\frac{1}{1-\frac{z'}{z}}=\sum_{k=0}^{\infty}z^{-k-1}z'^{k}
+    \end{align}
+    からも読み取れる。両辺の$z^{-m-\lambda}z'^{-n+\lambda-1}$の係数を比べると、$m+n=0$の組だけが特異部分に現れることがわかる。
+\end{note}
+これにより反交換関係は
+\begin{align}
+    \{b_m, c_n\} = \delta_{m+n,0}, \quad \{b_m, b_n\} = \{c_m, c_n\} = 0
+\end{align}
+まず$n>0$のときに消滅される状態を考えてみよう。つまり、$b_n$や$c_n$が$n>0$のときに作用すると消えるような状態を定義する。
+\begin{subequations}
+\begin{align}
+    & b_0|\downarrow\rangle = 0 \, , \quad b_0|\uparrow\rangle = |\downarrow\rangle \, , \\
+    & c_0|\downarrow\rangle = |\uparrow\rangle \, , \quad c_0|\uparrow\rangle = 0 \, , \\
+    & b_n|\downarrow\rangle = b_n|\uparrow\rangle = c_n|\downarrow\rangle = c_n|\uparrow\rangle = 0 \, , \quad n > 0 \, .\label{bc ghost}
+\end{align}
+\end{subequations}
+\begin{note}
+    なぜ真空が2つになるのか考えてみよう。$n>0$の$b_n,c_n$がすべて消す状態を考えても、ゼロモード$b_0,c_0$は$L_0$と可換でエネルギーを変えないので、まだ自由度が残る。ゼロモードは
+    \begin{align}
+        b_0^2=c_0^2=0,\qquad \{b_0,c_0\}=1
+    \end{align}
+    を満たし、これは1つのフェルミオン的な振動子（$b_0$が消滅、$c_0$が生成）の代数と同じである。
+    この代数の既約表現は2次元である：$b_0\ket{\downarrow}=0$となる状態$\ket{\downarrow}$を1つとると、$\ket{\uparrow}\equiv c_0\ket{\downarrow}$はもう一つの状態で、$c_0\ket{\uparrow}=c_0^2\ket{\downarrow}=0$、
+    $b_0\ket{\uparrow}=b_0c_0\ket{\downarrow}=(1-c_0b_0)\ket{\downarrow}=\ket{\downarrow}$となる。
+    したがって$b_0,c_0$は2つの状態$\ket{\downarrow},\ket{\uparrow}$の間を行き来するだけで、これ以上状態は増えない。これが上の関係式の意味である。
+\end{note}
+このように2つの真空状態を定義することができる。
+一般の状態は上昇演算子（$n>0$の$b_{-n},c_{-n}$）を作用させることにより構成される。
+ここでは$b_0$を下降演算子の仲間、$c_0$を上昇演算子の仲間として扱うと便利である。つまり
+\begin{align}
+    \text{下降演算子}:\ b_n\ (n\ge0),\ c_n\ (n\ge1),\qquad \text{上昇演算子}:\ b_n\ (n\le-1),\ c_n\ (n\le0)
+\end{align}
+とする。これにより、すべての下降演算子で消える$\ket{\downarrow}$をゴースト真空として扱うことが出来る。
+\blankline
+この時ビラソロ代数は次のようになる。
+\begin{align}
+    L_m=\sum_{n=-\infty}^{\infty} (m\lambda-n) :b_n c_{m-n}: +\delta_{m,0} a^g
+\end{align}
+\begin{note}
+    ここでは定数部分は無視して、そのほかの部分の導出をしてみよう。出発点は
+    \eqref{bc EM tensor}式である。
+    これをローラン展開に代入し、$L_m$の定義
+    \begin{align}
+        L_m = \oint \frac{dz}{2\pi i} z^{m+1} T(z)
+    \end{align}
+    を用いる。$L_m$は$T(z)$のローラン展開の$z^{-m-2}$の係数そのものなので、$T$を$b_k,c_l$で展開して$z$の冪をそろえればよい。
+    \blankline
+    \textbf{Step 1：各因子のモード展開}\ \
+    $b(z)=\sum_k b_kz^{-k-\lambda}$, $c(z)=\sum_l c_lz^{-l+\lambda-1}$を微分すると
+    \begin{align}
+        \partial b(z)=\sum_{k}(-k-\lambda)\,b_k\,z^{-k-\lambda-1}
+    \end{align}
+    である。積を作ると$\lambda$を含む冪はすべて打ち消し合う。
+    \begin{align}
+        (\partial b)\,c&=\sum_{k,l}(-k-\lambda)\,b_kc_l\,z^{(-k-\lambda-1)+(-l+\lambda-1)}=\sum_{k,l}(-k-\lambda)\,b_kc_l\,z^{-(k+l)-2}\\
+        b\,c&=\sum_{k,l}b_kc_l\,z^{-(k+l)-1}
+        \quad\Longrightarrow\quad
+        \partial(bc)=\sum_{k,l}\qty(-(k+l)-1)\,b_kc_l\,z^{-(k+l)-2}
+    \end{align}
+    これは$b$と$c$のウェイトの和が$\lambda+(1-\lambda)=1$なので、$bc$がウェイト1、$(\partial b)c$と$\partial(bc)$がウェイト2の量になっていることの反映である。
+    \blankline
+    \textbf{Step 2：$T$にまとめる}\ \
+    \eqref{bc EM tensor}式$T=\no{(\partial b)c}-\lambda\partial\no{bc}$に代入すると（正規順序は次のStep 3で扱い、ここではモードの積を$:b_kc_l:$と書いておく）
+    \begin{align}
+        T(z)&=\sum_{k,l}\qty[(-k-\lambda)-\lambda\qty(-(k+l)-1)]:b_kc_l:\,z^{-(k+l)-2}\notag\\
+        &=\sum_{k,l}\qty[-k-\lambda+\lambda k+\lambda l+\lambda]:b_kc_l:\,z^{-(k+l)-2}\notag\\
+        &=\sum_{k,l}\qty[\lambda(k+l)-k]:b_kc_l:\,z^{-(k+l)-2}
+    \end{align}
+    となる。定数$-\lambda$と$+\lambda$が打ち消すことに注意する。
+    \blankline
+    \textbf{Step 3：$z^{-m-2}$の係数を読む}\ \
+    $k+l=m$となる項だけが$z^{-m-2}$に寄与するので、$k=n$, $l=m-n$とおいて$n$について和をとると
+    \begin{align}
+        L_m=\oint\frac{dz}{2\pi i}z^{m+1}T(z)=\sum_{n=-\infty}^{\infty}(m\lambda-n):b_nc_{m-n}:
+    \end{align}
+    が得られる。係数$(m\lambda-n)$の$n$は$b$の添字であることに注意する（$b_{m-n}c_n$と書くと係数は$m\lambda-(m-n)=m(\lambda-1)+n$になる）。
+    \blankline
+    \textbf{Step 4：正規順序と定数項}\ \
+    \eqref{bc EM tensor}式の$\no{\ }$は共形正規順序（OPEの特異部分$1/z$を引く）であり、上の$:b_nc_{m-n}:$は生成消滅演算子の正規順序（下降演算子を右に置く）である。
+    両者の差はモードの並べ替えで出る反交換子だけから来るが、$\{b_n,c_{m-n}\}=\delta_{n+(m-n),0}=\delta_{m,0}$なので、これが非零になるのは$m=0$のときだけである。
+    したがって2つの正規順序の違いは$L_0$の定数項$\delta_{m,0}a^g$にしか現れず、$m\neq0$の$L_m$は上の式のままで正しい。定数項$a^g$は正規順序の取り方に依存するものである。
+    具体的には、正規順序を変更すると、$L_0$の定数項が変化し、真空のエネルギーが変わることになる。
+    これは、$b$や$c$のモードの順序を入れ替えることで、反交換関係により定数項が生じるためである。
+    したがって、正規順序の取り方を明示することが重要であり、特に$L_0$の真空期待値を計算する際には注意が必要である。
+\end{note}
+この定数部分を決めるために$L_0$を作用させた時のことを考える。
+まず、正規順序の部分は$\ket{\downarrow}$を消すので$L_0\ket{\downarrow}=a^g\ket{\downarrow}$である。
+一方、ビラソロ代数$[L_m,L_n]=(m-n)L_{m+n}+\frac{c}{12}(m^3-m)\delta_{m+n,0}$で$m=1,n=-1$とすると中心項は$1^3-1=0$で消え、$[L_1,L_{-1}]=2L_0$となる。これを$\ket{\downarrow}$に作用させて
+\begin{align}
+    2a^g\ket{\downarrow}=2L_0\ket{\downarrow}=&(L_1 L_{-1} - L_{-1} L_1)\ket{\downarrow} \notag\\
+    =&L_1L_{-1}\ket{\downarrow}\quad\text{($L_1\ket{\downarrow}=0$)}\notag\\
+    =&\qty(\sum_{n=-\infty}^{\infty} (\lambda-n) :b_n c_{1-n}: )\qty(\sum_{m=-\infty}^{\infty} (-\lambda-m) :b_m c_{-1-m}: )\ket{\downarrow} \notag\\
+    =&(\lambda\, b_0c_1)\,[(1-\lambda)\,b_{-1}c_0]\ket{\downarrow} \quad\text{(非零になるのは$m=-1$, $n=0$のみ)}\notag\\
+    =&\lambda(1-\lambda)\ket{\downarrow}
+\end{align}
+となり、$a^g=\frac{1}{2}\lambda(1-\lambda)$が得られる。
+\begin{note}
+    各ステップを確かめておく。下降演算子は$b_n\,(n\ge0)$, $c_n\,(n\ge1)$であり、正規順序$:\ :$ではこれらを右に置く。
+    \begin{itemize}
+        \item \textbf{$L_0\ket{\downarrow}=a^g\ket{\downarrow}$}：$L_0=\sum_n(-n):b_nc_{-n}:+a^g$の各項で、$n\ge0$なら$b_n$が、$n<0$なら$c_{-n}$（$-n\ge1$）が下降演算子であり、右に置かれて$\ket{\downarrow}$を消す。
+        \item \textbf{$L_1\ket{\downarrow}=0$}：$:b_nc_{1-n}:$で$n\ge0$なら$b_n$が下降、$n\le0$なら$c_{1-n}$（$1-n\ge1$）が下降なので、どの$n$でも下降演算子が右に来て消える。
+        \item \textbf{$L_{-1}\ket{\downarrow}$}：$:b_mc_{-1-m}:\ket{\downarrow}$が残るには$b_m$と$c_{-1-m}$がともに上昇演算子、つまり$m\le-1$かつ$-1-m\le0$でなければならない。これを満たすのは$m=-1$だけで、係数は$-\lambda-(-1)=1-\lambda$である。よって$L_{-1}\ket{\downarrow}=(1-\lambda)\,b_{-1}c_0\ket{\downarrow}$。
+        \item \textbf{$L_1$を作用}：$b_{-1}c_0\ket{\downarrow}$から元に戻すには$b_{-1}$と$c_0$を両方消す必要がある。$\{c_1,b_{-1}\}=1$, $\{b_0,c_0\}=1$なので、$c_1$と$b_0$を含む項、つまり$n=0$の項$\lambda\,b_0c_1$だけが効く（$n=-1$の$b_{-1}c_2$や$n=1$の$b_1c_0$は$c_2,b_1$が反可換で通り抜けて$\ket{\downarrow}$を消す）。
+        \begin{align}
+            b_0c_1b_{-1}c_0\ket{\downarrow}=b_0(1-b_{-1}c_1)c_0\ket{\downarrow}=b_0c_0\ket{\downarrow}=(1-c_0b_0)\ket{\downarrow}=\ket{\downarrow}
+        \end{align}
+        （$c_1c_0\ket{\downarrow}=-c_0c_1\ket{\downarrow}=0$を使った）。
+    \end{itemize}
+    ゴースト系の$\lambda=2$では$a^g=-1$となる。これはゴースト真空$\ket{\downarrow}$の$L_0$が$-1$であることを意味し、のちにボソン弦の基底状態（タキオン）の質量に効いてくる。
+\end{note}
+よって、ビラソロ演算子の完全な形が得られた。
+\begin{mythm}{bcCFTのビラソロ演算子}{bcCFTVirasoro}
+    ビラソロ演算子$L_m$は次の形で表される：
+    \begin{align}
+        L_m = \sum_{n=-\infty}^{\infty} (m\lambda - n) :b_n c_{m-n}: + \delta_{m,0} \frac{1}{2} \lambda(1-\lambda)
+    \end{align}
+\end{mythm}
+
+ゴースト数のカレントは
+\eqref{ghost current}式より
+$j=-\no{bc}$であり、その保存電荷（ゴースト数）を求めるために円筒座標$w$で、一定時刻の円周に沿って積分をしてみる。
+\begin{align}
+    N^g=&-\frac{1}{2\pi i}\int_{0}^{2\pi} dw\,j_w\\
+    =&\sum_{n=1}^{\infty} (c_{-n}b_n - b_{-n}c_n) + c_0 b_0 -\frac{1}{2}\label{ghost number}
+\end{align}
+定数$-\frac12$は、円筒上での自然な順序付けとして、ゼロモードについて対称な並べ方をしたことに対応している。実際$\{b_0,c_0\}=1$より
+\begin{align}
+    c_0b_0 - \frac12 = \frac12\left(c_0b_0 - b_0c_0\right)
+\end{align}
+と書ける。この結果は$\lambda$によらない。
+\begin{note}
+    導出を順に追う。$z=e^{-iw}$であり、$w=\sigma^1+i\sigma^2$の$\sigma^1$が$0\to2\pi$と動くと、$z$は原点のまわりを時計回りに1周する。
+    \blankline
+    \textbf{Step 1：平面上のモード展開と正規順序の差}\ \
+    $j_z=-\no{bc}$は共形正規順序（$bc$から特異部分$\frac{1}{z-z'}$を引いたもの）である。これをモードの正規順序$:\ :$（下降演算子を右）で書き直す。
+    $b(z)c(z')$のうち順序を入れ替える必要があるのは、$b_k$が下降（$k\ge0$）で$c_{-k}$が上昇の組だけで、$b_kc_{-k}=:b_kc_{-k}:+1$となる。よって$|z|>|z'|$で
+    \begin{align}
+        b(z)c(z')&=:b(z)c(z'):+\sum_{k=0}^{\infty}z^{-k-\lambda}z'^{k+\lambda-1}
+        =:b(z)c(z'):+\qty(\frac{z'}{z})^{\lambda-1}\frac{1}{z-z'}\notag\\
+        &=:b(z)c(z'):+\frac{1}{z-z'}-\frac{\lambda-1}{z}+O(z-z')
+    \end{align}
+    （$(z'/z)^{\lambda-1}=\qty(1-\frac{z-z'}{z})^{\lambda-1}\simeq1-(\lambda-1)\frac{z-z'}{z}$を使った）。$z'\to z$で特異部分$\frac{1}{z-z'}$を引くと
+    \begin{align}
+        \no{bc}(z)=\,:bc:(z)+\frac{1-\lambda}{z}
+        \quad\Longrightarrow\quad
+        j_z=-:bc:(z)-\frac{1-\lambda}{z}
+    \end{align}
+    となる。$\lambda$に依存する定数のずれが出ることに注意する。
+    \blankline
+    \textbf{Step 2：円筒への変換}\ \
+    \eqref{T ghost current OPE}式のように$Tj$のOPEには$\frac{1-2\lambda}{z^3}$の項があるので、$j$はテンソルとして変換しない。$Tj\sim\frac{a}{z^3}+\cdots$（$a=1-2\lambda$）のとき、有限の共形変換は
+    \begin{align}
+        j_w=(\partial_wz)\,j_z+\frac{a}{2}\frac{\partial_w^2z}{\partial_wz}
+    \end{align}
+    となる（無限小変換$w=z+\epsilon v$にすると、Ward恒等式から出る$\delta j=-\epsilon[v\partial j+(\partial v)j]-\epsilon\frac a2\partial^2v$を再現する）。
+    $z=e^{-iw}$では$\partial_wz=-iz$, $\partial_w^2z=-z$なので$\frac{\partial_w^2z}{\partial_wz}=-i$であり、
+    \begin{align}
+        j_w=-iz\,j_z-\frac{i}{2}(1-2\lambda)
+    \end{align}
+    \blankline
+    \textbf{Step 3：積分}\ \
+    第1項は$dw\,(-iz\,j_z)=dz\,j_z$であり、$w$の積分路は$z$平面で時計回りなので、反時計回りの$\oint$に直すと符号が反転する。
+    \begin{align}
+        N^g&=-\frac{1}{2\pi i}\int_0^{2\pi}dw\,j_w
+        =\oint\frac{dz}{2\pi i}\,j_z+\frac{1}{2\pi i}\cdot2\pi\cdot\frac{i}{2}(1-2\lambda)\notag\\
+        &=-\sum_n:b_nc_{-n}:-(1-\lambda)+\frac{1-2\lambda}{2}
+        =-\sum_n:b_nc_{-n}:-\frac12
+    \end{align}
+    Step 1の$-(1-\lambda)$と、非テンソル項からくる$\frac{1-2\lambda}{2}$の$\lambda$依存性がちょうど打ち消し、$-\frac12$だけが残る。
+    最後に$-\sum_n:b_nc_{-n}:$を$n\ge1$, $n=0$, $n\le-1$に分けると（$n\ge0$では$:b_nc_{-n}:=-c_{-n}b_n$）
+    \begin{align}
+        -\sum_n:b_nc_{-n}:=\sum_{n=1}^\infty c_{-n}b_n+c_0b_0-\sum_{n=1}^{\infty}b_{-n}c_n
+    \end{align}
+    となり、\eqref{ghost number}式が得られる。
+\end{note}
+これにより、次の交換関係が成り立つ。
+\begin{align}
+    [N^g, b_n] &= -b_n, \\
+    [N^g, c_n] &= c_n.
+\end{align}
+\begin{note}
+    これを確かめてみよう。Grassmann奇の演算子$A,B,C$に対して成り立つ恒等式
+    \begin{align}
+        [AB,C]=A\{B,C\}-\{A,C\}B
+    \end{align}
+    を使う（定数$-\frac12$は交換子に効かない）。$\{b_m,c_n\}=\delta_{m+n,0}$, $\{b_m,b_n\}=0$より
+    \begin{align}
+        [c_{-m}b_m,b_n]&=c_{-m}\{b_m,b_n\}-\{c_{-m},b_n\}b_m=-\delta_{m,n}\,b_n\notag\\
+        [b_{-m}c_m,b_n]&=b_{-m}\{c_m,b_n\}-\{b_{-m},b_n\}c_m=\delta_{m+n,0}\,b_n
+    \end{align}
+    となる。したがって$N^g$の各項は
+    \begin{itemize}
+        \item $n\ge1$：$\sum_m c_{-m}b_m$の$m=n$の項から$-b_n$
+        \item $n=0$：$c_0b_0$の項から$-b_0$
+        \item $n\le-1$：$-\sum_m b_{-m}c_m$の$m=-n$の項から$-b_n$
+    \end{itemize}
+    を与え、どの$n$でも$[N^g,b_n]=-b_n$となる。同様に$[c_{-m}b_m,c_n]=\delta_{m+n,0}c_n$などから$[N^g,c_n]=c_n$も確認できる。
+    これは$b$がゴースト数$-1$、$c$が$+1$をもつという\eqref{ghost number OPE}式の結果と一致する。
+\end{note}
+これにより基底状態(ground state)はゴースト数$\pm\frac{1}{2}$を持つことがわかる。
+\begin{align}
+    N^g\ket{\downarrow} &= -\frac{1}{2}\ket{\downarrow}, \\
+    N^g\ket{\uparrow} &= \frac{1}{2}\ket{\uparrow}
+\end{align}
+\begin{note}
+    $\ket{\downarrow}$では和の各項が下降演算子$b_n\,(n\ge0)$, $c_n\,(n\ge1)$を右にもつので消え、$-\frac12$だけが残る。
+    $\ket{\uparrow}=c_0\ket{\downarrow}$では$c_0b_0\ket{\uparrow}=c_0\ket{\downarrow}=\ket{\uparrow}$が加わり$1-\frac12=\frac12$となる。$[N^g,c_0]=c_0$から、$c_0$がゴースト数を1上げることとも整合している。
+    \blankline
+    この議論は$\lambda=\frac12$に限ったものではなく、任意の$\lambda$で成り立つ。$N^g$の表式の導出で、平面上の正規順序から出る$\lambda$依存性と、$j$が非テンソル的に変換することから出る$\lambda$依存性が打ち消し合ったためである。
+    $\pm\frac12$という値は$b\leftrightarrow c$（同時に$\lambda\leftrightarrow1-\lambda$）の入れ替えで$N^g\to-N^g$となるとき、2つの基底状態が対称に並ぶように、ゼロモードを対称に順序付けたことの反映である。
+    なお、ゴースト数の定数部分は順序付けの取り方に依存する慣習的なものであり、定数をずらして基底状態のゴースト数を整数にとる流儀もある。
+\end{note}
+\subsection{Vertex Operators}
+QFT では、一方で状態の空間があり、もう一方で局所演算子の集合がある。これらは一般に1対1に対応しているとは限らない。例えば自由場の場合、
+
+$$\phi(x)|0\rangle = \int\frac{d^3k}{(2\pi)^32E_{\boldsymbol k}}e^{-ik\cdot x}a^\dagger_{\boldsymbol k}|0\rangle$$
+
+のように、局所演算子 $\phi(x)$ を真空に作用させると1粒子状態ができる。しかし、この状態はあらゆる運動量を含むためノルムが発散し、物理的な状態にするには空間的にぼかす必要がある。また、離れた位置にいる多粒子状態のような一般の状態は、一点の局所演算子からは作ることができない。逆に、異なる点の $\phi(x)$ が同じ1粒子の部分空間の状態を与えるので、演算子と状態の対応は1対1にならない。
+
+これに対し共形場理論では、動径量子化を用いると原点に置いた局所演算子と円周上の状態が1対1に対応する(演算子・状態対応)。
+\blankline
+共形場理論において原点に演算子$\mathcal{A}$がある状況で、ある円で積分した時の経路積分を
+円筒場のある始状態$\ket{\mathcal{A}}$に対応させたい。
+自由場の場合であれば、このような同型を詳細に書き下すことが出来る。
+\begin{tikzpicture}[
+    >=Straight Barb,
+    contour/.style={
+        very thick,
+        postaction={decorate},
+        decoration={
+            markings,
+            mark=at position #1 with {\arrow[scale=1.3]{>}}
+        }
+    }
+]
+    % --- (a) 円筒 ---
+    % 上端の楕円
+    \draw[thick] (0, 5.2) ellipse (0.85 and 0.24);
+    % 左右の側面
+    \draw[thick] (-0.85, 5.2) -- (-0.85, 0.4);
+    \draw[thick] ( 0.85, 5.2) -- ( 0.85, 0.4);
+    % 積分路 Q（奥側：破線、手前側：矢印付き実線）
+    \draw[thick, dashed] (0.85, 4.1) arc (0:180:0.85 and 0.24);
+    \draw[contour=0.42] (-0.85, 4.1) arc (180:360:0.85 and 0.24);
+    \node at (0.45, 3.7) {$Q$};
+    % 下端の点線と状態ベクトル
+    \draw[very thick, dotted] (-0.85, 0.4) arc (180:360:0.85 and 0.24);
+    \node at (0.55, 0.0) {$|\mathscr{A}\rangle$};
+    % ラベル (a)
+    \node[font=\sffamily\large] at (-1.75, 1.8) {(a)};
+
+    % --- (b) 複素平面 ---
+    % 外側の円
+    \draw[thick] (6.2, 2.8) circle (2.0);
+    % 内側の積分路 Q（反時計回り）
+    \draw[contour=0.75] (6.2, 2.8) circle (1.25);
+    \node at (7.3, 1.75) {$Q$};
+    % 原点の演算子 A
+    \fill (6.2, 2.8) circle (1.3pt);
+    \node[right=2pt] at (6.2, 2.8) {$\mathscr{A}$};
+    % ラベル (b)
+    \node[font=\sffamily\large] at (3.5, 1.8) {(b)};
+\end{tikzpicture}
+ここでは保存電荷$Q$がありそれが図の(a)の状態$\ket{\mathcal{A}}$に作用することを考える。それは局所演算子に対するOPEを使って(b)のような積分を行   い評価することに対応する。
+これにより例えば状態$\ket{1}$を単位演算子とみなせる。
+一方原点に演算子が挿入されていない時は $Q$の内側で、$\partial X^\mu$は正則になる、
+\eqref{alpha mode integral}式を用いると,
+モード演算子も $Q$ の内側で正則になり、0になることがわかる。
+よって、$\ket{1}$はこれらのモード演算子に対して0になってしまう。
+これはあたかも$\ket{1}$が基底状態と同一視できることを表している。
+\begin{align}
+    \ket{1}=\ket{0;0}
+\end{align}
+ここで例として、$\alpha^\mu_{-m}\ket{1}$のような状態を考えてみる。これは先の議論と異なり、この演算子が0になっているわけではない。
+$\partial X^\mu$が正則であったので、
+\begin{align}
+    \alpha^\mu_{-m}=\qty(\frac{2}{\alpha'})^{1/2}\oint\frac{dz}{2\pi i}z^{-m}\partial X^\mu(z)\longrightarrow \qty(\frac{2}{\alpha'})^{1/2}\frac{i}{(m-1)!}\partial^m X^\mu(0)
+\end{align}
+これにより次のような対応関係が得られる。
+\begin{align}
+     \alpha^\mu_{-m}\ket{1} \sim \qty(\frac{2}{\alpha'})^{1/2}\frac{i}{(m-1)!}\partial^m X^\mu(0)\label{alpha-state-correspondence}
+\end{align}
+\begin{note}
+    ここでの$\sim$とは演算子・状態対応で対応しているという意味である。正確に書けば、右辺の演算子を真空に作用させた状態
+
+$$\alpha^\mu_{-m}|1\rangle = \left(\frac{2}{\alpha'}\right)^{1/2}\frac{i}{(m-1)!}\,\partial^mX^\mu(0)|0;0\rangle$$
+
+と左辺が等しい、ということである。
+\end{note}
+この対応は一般に$\alpha^\mu_{-m}$が$\ket{\mathcal{A}}$に作用するときに対しても成り立つ。
+仮に$\ano{\mathcal{A}}$が任意の正規順序であるとする。
+すると、うまいこと特異な部分が消えるので、次の等式が成り立つ。
+\begin{align}
+    \alpha^\mu_{-m}\ano{\mathcal{A}(0,0)}=\ano{\alpha^\mu_{-m}\mathcal{A}(0,0)}
+\end{align}
+\begin{note}
+    この主張を整理してみよう。
+    \begin{align}
+        \lhsm\approx\oint dz z^{-m}\partial X^\mu\ano{\mathcal{A}(0,0)}
+        = \oint dz z^{-m}\partial X^\mu\ano{\mathcal{A}(0,0)}
+    \end{align}
+$z=0$での特異性に注意して、$\mathcal{A}$に$\partial^k X^\mu$のような正則な項が現れることを考えると、critivcalに効いてくるのは次のようなtermである。
+\begin{align}
+    \partial X^\mu(z)\;\partial^kX^\nu(0)\ \text{の縮約} \;\propto\; \frac{\eta^{\mu\nu}}{z^{k+1}}
+\end{align}
+したがって残る$z$の冪は$1/z^{k+m+1}$でありこれは2より大きくなるため、正則な部分のみが残り積分は0である。
+よって縮約を取ったこうが積分に寄与せず、正規順序に書き換えることが出来る。
+\end{note}
+正規順序の中では縮約で生じる特異項の留数などということは考えなくてよく、\eqref{alpha-state-correspondence}式をそのまま適用することができて$$\alpha^\mu_{-m}{:}\mathcal A(0,0){:} \;\cong\; \left(\frac{2}{\alpha'}\right)^{1/2}\frac{i}{(m-1)!}\,{:}\partial^mX^\mu\,\mathcal A(0,0){:}$$が成り立つ。
+例えば、$m=1$の場合を考えると、
+
+$$\alpha^\mu_{-1}\alpha^\nu_{-1}|0;k\rangle \;\cong\; -\frac{2}{\alpha'}\,{:}\partial X^\mu\partial X^\nu e^{ik\cdot X}(0){:}$$
+
+のように、振動子で書いた弦の状態と、それに対応する頂点演算子が機械的に対応づけることが出来る。
+同様に弦の中心$x_0$はつぢのように対応づける。
+\begin{align}
+    x_0^\mu\to X^\mu(0,0)
+\end{align}
+これらを持って、弦の振動子状態と頂点演算子の対応関係を一般に書くことができる。
+\\
+例として次の状態を考えてみよう。
+\begin{align}
+    \ket{0;k}\sim {:}e^{ik\cdot X(0,0)}{:}
+\end{align}
+これは並進変換$X^\mu \to X^\mu + a^\mu$に対して、状態と頂点演算子が同様の変換($\exp(ik\cdot a)$をかけるという)を受けることがわかる。
+\begin{note}
+    並進変換$X^\mu \to X^\mu + a^\mu$に対して、頂点演算子は
+    \begin{align}
+        {:}e^{ik\cdot X(0,0)}{:} \to {:}e^{ik\cdot (X(0,0)+a)}{:} = e^{ik\cdot a}{:}e^{ik\cdot X(0,0)}{:}
+    \end{align}
+    と変換される。これは状態$\ket{0;k}$が
+    \begin{align}
+        \ket{0;k} \to e^{ik\cdot a}\ket{0;k}
+    \end{align}
+    と変換されるのと一致している。
+\end{note}
+同様の方法を$bc$理論にも適用することが出来る。
+ここでは、ボゾン弦において興味のある$\lambda=2$の場合について考えてみよう。
+\eqref{bcLarant}式において$\lambda=2$を代入すると
+\begin{align}
+    b(z) = \sum_{m=-\infty}^{\infty} b_m z^{-m-2},\quad c(z) = \sum_{m=-\infty}^{\infty} c_m z^{-m+1}
+\end{align}
+となる。周回積分を考えることにより、真空状態に対して次の条件が科される。
+\begin{align}
+    b_m\ket{1}=0 \quad (m \geq -1),\quad c_m\ket{1}=0 \quad (m \geq 2)
+\end{align}
+$b,c$の共形次元のズレにより、単位演算子はもはや基底状態に対応するわけではなくなる。それよりもむしろ
+\begin{align}
+    \ket{1}=b_{-1}\ket{\downarrow}
+\end{align}
+と定義する方が自然である。
+上昇演算子を素直に対応させると、
+\begin{align}
+    b_{-m}\to& \frac{1}{(m-2)!}\partial^{m-2}b(0),\quad (m\geq 2),\\
+    \quad c_{-m}\to& \frac{1}{(1-m)!}\partial^{1-m}c(0)\quad (m\geq 1)
+\end{align}
+\begin{note}
+    この対応はローラン展開を用いて
+    \begin{align}
+        b_{-m} = \oint \frac{dz}{2\pi i} z^{m+1} b(z) \sim \frac{1}{(m-2)!}\partial^{m-2}b(0),\quad (m\geq 2),\\
+        c_{-m} = \oint \frac{dz}{2\pi i} z^{m-2} c(z) \sim \frac{1}{(m+1)!}\partial^{m+1}c(0),\quad (m\geq 1)
+    \end{align}
+    と書けることに基づく対応である。
+\end{note}
+ここで注目するべきは、ゴースト数$-\frac{3}{2}$である状態$b_{-1}\ket{\downarrow}$($\ket{\downarrow}$のゴースト数が$-1/2$でb1つにつき$-1$のゴースト数が加わる)に対応するゴースト0の単位演算子に対応していることである。
+また、ゴースト数$-1/2$の状態$\ket{\downarrow}$は、ゴースト数$-1/2$の頂点演算子$c(0)$に対応している。(\eqref{bc ghost}式より)\\
+この違いはどこから来たものか考察してみよう。
+そもそもゴースト数というのは$bc$場に対するU(1)対称性に対応する量である。この対称性のカレントの有限変換\eqref{j finite}式を思い出してみると、カレントはテンソルのようには変換できなかった。これによりゴースト数のずれが生じたのだと考えることかが出来る。つまり、円筒の状態と平面の演算子ではうまいことカレントを変換することができずにズレが生じ、それが見えていると解釈することが出来るだろう。
+\begin{align}
+    (\partial_z w)j_w(w)=j_z(z)-\frac{3}{2}\frac{\partial_z^2 w}{\partial_z w}=j_z-\frac{q_0}{z},\quad q_0 = \frac{3}{2}
+\end{align}
+
+
+
+
+
+
 
 
 \end{document}
