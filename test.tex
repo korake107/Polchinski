@@ -15,6 +15,7 @@
 \usepackage{tikz}         % 図形描画
 \usetikzlibrary{intersections,calc,arrows.meta}
 \usepackage{float}        % 図表の位置を調整 [H]など
+\usepackage{booktabs}     % 表の罫線 \toprule, \midrule, \bottomrule
 \usepackage{siunitx}      % 単位をきれいに表示 \SI{100}{\kilo\gram}など
 \usepackage{ascmac}       % itemboxなどの囲み枠
 \usepackage{amssymb}      % 数学記号 (\becauseなど)
@@ -2316,7 +2317,7 @@ $\frac{2\pi}{l}$に比例しているということである。つまり、円�
     \begin{align}
         L_{0,\text{cyl}}=& \oint \frac{dz}{2\pi i}\qty(\frac{l}{2\pi})^2\frac{1}{z}\qty(\frac{2\pi}{l}z)^{2}\qty[T_{\text{plane}}(z) - \frac{c}{24}\frac{1}{z^2}]\notag\\
         =& \oint \frac{dz}{2\pi i} z T_{\text{plane}}(z) - \frac{c}{24}\oint \frac{dz}{2\pi i} \frac{1}{z}\notag\\
-        =& L_{0,\text{plane}} - \frac{c}{24}
+        =& L_{0,\text{plane}} - \frac{c}{24}\label{L0 cyl plane}
         \end{align}
         となり、$c=1$とすれば上の表式と一致する。
 これによりハミルトニアンは次のように表される。
@@ -4489,7 +4490,7 @@ energy-momentum tensorの表式\eqref{free scalar energy-momentum}をモード�
 $m\neq0$の時はこの演算子はwelldefinedであり、$L_m$として定義される。$m=0$の場合は正規化の順序に注意が必要である。ここでの正規順序は下降演算子が右に来て、上昇演算子が左に来ることを意味する。
 この正規順序に伴う定数も考慮して計算してみよう。
 \begin{align}
-    L_0 =& \frac{1}{2} \sum_{n \neq 0} :\alpha_{-n} \cdot \alpha_n: + \frac{1}{2} \alpha_0 \cdot \alpha_0\\
+    L_0 =& \frac{1}{2} \sum_{n \neq 0} \alpha_{-n} \cdot \alpha_n + \frac{1}{2} \alpha_0 \cdot \alpha_0\\
 =&\sum_{n>0} \alpha_{-n} \cdot \alpha_n +\frac{1}{2}\sum_{n>0} n + \frac{\alpha' }{4} p^2 
 \end{align}
 ここで2項目は無限和であり、正規順序に伴う定数として現れる。1章でも同じようなものが出てきて聞いたここではこれを$a^X$としてこの値を求めてみよう。何個かの方法があるが
@@ -4502,6 +4503,28 @@ $m\neq0$の時はこの演算子はwelldefinedであり、$L_m$として定義�
     したがって、$(L_1L_{-1}-L_{-1}L_1)\ket{0;0}=0$となる。
     \end{note}
 よってこの結果より、正規順序に伴う定数$a^X$は0であることがわかる。
+\begin{note}
+    \textbf{光円錐ゲージの定数との違い:平面と円筒の$L_0$}\par
+    光円錐ゲージ(\eqref{light cone mass shell}式)では、正規順序の定数は$A=-\frac{D-2}{24}\neq0$だった。ここで$a^X=0$となったのは矛盾ではない。
+    \textbf{2つは別の$L_0$についての定数}である。
+    \begin{itemize}
+        \item 光円錐ゲージで求めた$A$は、弦の世界面、つまり\textbf{円筒}$(\sigma,\tau)$上で$\tau$並進を生成するハミルトニアンのゼロ点エネルギーである。これは円筒のビラソロ生成子$L_{0,\text{cyl}}$の定数にあたる。
+        \item ここで求めた$a^X$は、\textbf{平面}$z=e^{-iw}$上で原点まわりのスケール変換を生成する$L_0$(=$L_{0,\text{plane}}$)の定数である。共形不変な真空$\ket{0;0}$のスケーリング次元は0なので、$L_0\ket{0;0}=0$、すなわち$a^X=0$となる。
+    \end{itemize}
+    円筒と平面の$L_0$は、シュワルツ微分の項のぶんだけずれている(\eqref{L0 cyl plane}式)。
+    \begin{align*}
+        L_{0,\text{cyl}}=L_{0,\text{plane}}-\frac{c}{24}
+    \end{align*}
+    $D$個の自由ボソンでは$c=D$なので、$L_{0,\text{cyl}}=L_0-\frac{D}{24}$となる。
+    実際、上の式の無限和をそのまま正則化すると、1成分あたり$\frac12\sum_{n>0}n=\frac12\cdot\qty(-\frac{1}{12})=-\frac{1}{24}$になる。$D$成分では$-\frac{D}{24}$で、これはちょうど円筒側の定数$-\frac{c}{24}$に一致する。
+    つまり、無限和を素朴に正則化すると円筒のカシミールエネルギーが得られ、平面の$L_0$ではそれがシュワルツ微分の項に吸収されて0になる、という関係になっている。
+
+    光円錐ゲージで$D$ではなく$D-2$が現れたのは、物理的な横方向の振動子しか残らなかったからである。共変的な扱いでは、ここで$X^\mu$が出す$-\frac{D}{24}$に、後で導入するゴーストの寄与が加わる。$bc$ゴースト($c=-26$)の基底状態は、平面で$L_0=-1$、円筒で$-1+\frac{26}{24}=\frac{2}{24}$を持つ。そのため円筒の定数の合計は
+    \begin{align*}
+        -\frac{D}{24}+\frac{2}{24}=-\frac{D-2}{24}
+    \end{align*}
+    となり、光円錐ゲージの$A$が再現される。$D=26$では全中心電荷が$c=26-26=0$になって平面と円筒の区別がなくなり、どちらで見ても定数は$-1$になる。
+\end{note}
 さて、ここで正規順序といったがこれは上昇演算子を右に下降演算子を左に持ってくる操作のことであった。
 振り返ると、共形場理論における正規順序とはOPEにおいて特異部分を取り除く操作のことであった。これらの関係はどうなっているのであろうか。
 この二つの意味での正規順序の関係を明らかにしてみよう。
@@ -4635,6 +4658,53 @@ $b(z)c(z') \sim \frac{1}{z-z'}$
     で取り出せる（$z^{m+\lambda-1}\cdot z^{-m'-\lambda}=z^{m-m'-1}$なので$m'=m$の項だけが残る）。
     $b,c$はGrassmann奇なので、動径順序積は$|z|<|z'|$のとき$\mathcal R[b(z)c(z')]=-c(z')b(z)$と符号がつく。
     したがって$|z|>|z'|$の積分路から$|z|<|z'|$の積分路を引くと反交換子が得られ、その差は$z'$を囲む積分路になる。
+    \blankline
+    \textbf{どの点のまわりで積分するのか}\par
+    手順を分けて整理しておく。
+    \begin{enumerate}
+        \item \textbf{モード1つは原点のまわりの積分。}
+        $b_m$, $c_n$はどちらも、原点を中心とする円($|z|=$一定、つまり動径量子化での「一定時刻」)に沿った積分で定義される。単独のモードを考えている限り、積分路は常に原点を囲む。
+        \item \textbf{演算子の積の順番は、円の半径の大小で決まる。}
+        動径量子化では$|z|$が時間に相当し、経路積分の中の積は動径順序積として読む。演算子として左にあるもの(時間的に後のもの)ほど外側の円に置く。
+        \begin{align*}
+            b_mc_n&\;\leftrightarrow\;\oint_{|z'|=\rho'}\frac{dz'}{2\pi i}\oint_{|z|=\rho}\frac{dz}{2\pi i}\cdots\quad(\rho>\rho'),\\
+            -c_nb_m&\;\leftrightarrow\;\oint_{|z'|=\rho'}\frac{dz'}{2\pi i}\oint_{|z|=\rho}\frac{dz}{2\pi i}\cdots\quad(\rho<\rho')
+        \end{align*}
+        ($-$はGrassmann奇な$b,c$を入れ替えた符号)。どちらも被積分関数は同じ$z^{m+\lambda-1}z'^{n-\lambda}\,\mathcal R[b(z)c(z')]$で、違うのは$z$の円が$z'$の円の外側か内側かだけである。
+        \item \textbf{$z'$を固定して$z$積分の差をとると、$z'$のまわりの積分になる。}
+        反交換子$\{b_m,c_n\}=b_mc_n-(-c_nb_m)$は、$z'$を一点に固定して$z$積分だけを見ると「外側の円$-$内側の円」になる。この2つの円にはさまれた円環の中で、被積分関数の特異点は$z=z'$だけである($z=0$は両方の円の内側にあるので差で打ち消す)。したがってコーシーの定理により、円環の境界の積分は$z'$を小さく囲む積分に変形できる(下図)。
+        \item \textbf{最後に残った$z'$の積分は原点のまわり。}
+        $z$積分を$z'$のまわりで実行してOPEの極$\frac1{z-z'}$を拾うと、$z'$だけの関数が残る。その$z'$積分はもとの$c_n$の定義どおり原点のまわりで行う。
+    \end{enumerate}
+    つまり、\textbf{内側の積分($z$)は$z'$のまわり、外側の積分($z'$)は原点のまわり}である。上の式の$\oint_{z'}$と$\oint_0$はこの意味である。
+    \begin{center}
+    \begin{tikzpicture}[scale=0.9,>=Stealth]
+        % 左: 外側の円 - 内側の円
+        \begin{scope}
+            \fill (0,0) circle (1.5pt) node[below left]{$0$};
+            \draw[dashed,gray] (0,0) circle (1.2);
+            \fill (1.2,0) circle (1.5pt) node[right]{$z'$};
+            \draw[thick,blue,->] (0,0) circle (1.8);
+            \draw[thick,blue,->] (1.8,0) arc (0:90:1.8);
+            \node[blue] at (1.6,1.5){$|z|>|z'|$};
+            \draw[thick,red,->] (0,0) circle (0.6);
+            \draw[thick,red,->] (0.6,0) arc (0:90:0.6);
+            \node[red] at (-0.4,-0.85){$|z|<|z'|$};
+            \node at (0,-2.4){$b_mc_n$(青)$-\,(-c_nb_m)$(赤)};
+        \end{scope}
+        \node at (3.1,0){\Large$=$};
+        % 右: z' を囲む小円
+        \begin{scope}[xshift=6cm]
+            \fill (0,0) circle (1.5pt) node[below left]{$0$};
+            \draw[dashed,gray] (0,0) circle (1.2);
+            \fill (1.2,0) circle (1.5pt) node[below right]{$z'$};
+            \draw[thick,blue,->] (1.2,0) circle (0.35);
+            \draw[thick,blue,->] (1.55,0) arc (0:90:0.35);
+            \node at (0,-2.4){$z$は$z'$のまわり、$z'$は原点のまわり(灰色)};
+        \end{scope}
+    \end{tikzpicture}
+    \end{center}
+    \blankline
     \begin{align}
         \{b_m,c_n\}&=\oint_0\frac{dz'}{2\pi i}z'^{n-\lambda}\oint_{z'}\frac{dz}{2\pi i}z^{m+\lambda-1}\,b(z)c(z')
         =\oint_0\frac{dz'}{2\pi i}z'^{n-\lambda}\oint_{z'}\frac{dz}{2\pi i}\frac{z^{m+\lambda-1}}{z-z'}\notag\\
@@ -5015,6 +5085,134 @@ $b,c$の共形次元のズレにより、単位演算子はもはや基底状態
 \begin{align}
     (\partial_z w)j_w(w)=j_z(z)-\frac{3}{2}\frac{\partial_z^2 w}{\partial_z w}=j_z-\frac{q_0}{z},\quad q_0 = \frac{3}{2}
 \end{align}
+ゴースト数を勘定する$N^g$というのは通常、円筒の状態に対して定義されるものである。(\eqref{ghost number}式)
+一方で、$z$の方の周回積分はvertex operatorのゴースト数を動径座標系での電荷にある種無理やり結びつけている。
+\begin{align}
+    Q^g\equiv\frac{1}{2\pi i}\oint dz\, j_z(z)
+    =\frac{1}{2\pi i}\oint dz\, \left((\partial_z w) j_w(w) + \frac{3}{2} \frac{\partial_z^2 w}{\partial_z w}\right)
+    = N^g + q_0
+\end{align}
+カレントがテンソルであればこのようなずれは生じず、円筒の状態と平面の頂点演算子のゴースト数は一致するはずである。しかし、$bc$場のカレントはテンソルのようには変換されないため、このようなずれが生じるのである。
+この議論は$\beta \gamma$理論にも適用することが出来る。それは10章で詳しく扱われる。
+\blankline
+ここまでの議論を開弦の場合に拡張してみよう。
+半無限の帯
+\begin{align}
+    0\leq\Re w < \pi,\quad \Im w \geq 0
+\end{align}
+は半分の円に対応する。ここでも、始状態は原点に対応するが、境界上にも位置しているため、次のような同値関係が成り立つ。
+\begin{align}
+\text{境界上の局所演算子} \leftrightarrow  \text{区間上の状態} 
+\end{align}
+この後は、閉弦の場合と同じ議論を展開することになる。
+doubling trickを用いることにより
+場をした半面に拡張して、周回積分等を用いることが出来る。
+\subsubsection{経路積分の導出}
+状態・演算子対応は便利だが、直観的には分かりにくい考え方である。そこで、経路積分を用いてこの対応を直接導いてみよう。こちらの導出の方が具体的で、使い勝手もよい。
+\begin{note}\textbf{経路積分は何を表しているか}\par
+    基本は「ある状態からある状態への遷移振幅」という理解でよい。量子力学では、始状態と終状態の位置を両方固定した経路積分が
+    \begin{align*}
+        \int_{x(t_i)=x_i}^{x(t_f)=x_f}[dx]\,e^{iS[x]} = \bra{x_f}e^{-iH(t_f-t_i)}\ket{x_i}
+    \end{align*}
+    となり、これは $x_i$ から $x_f$ への遷移振幅そのものである。ただし、ここで扱っているのはユークリッド化した経路積分なので、$e^{iS}$ は $e^{-S}$ に、$e^{-iHt}$ は $e^{-H\tau}$ に置き換わる。そのため、正確には確率振幅ではなく、虚時間発展演算子の行列要素 $\bra{x_f}e^{-H\tau}\ket{x_i}$ を表している。
+
+    この節で大事なのは、\textbf{境界のうち何を固定するかで、経路積分が表すものが変わる}という点である。
+    \begin{itemize}
+        \item \textbf{両端を固定した場合}(円環で $\phi_b,\phi'_b$ を固定):行列要素 $\bra{\phi_b}r^{L_0+\tilde L_0}\ket{\phi'_b}$ になる。これは遷移振幅に相当する。
+        \item \textbf{片方の端だけ固定し、もう一方を $\Psi$ で重みづけして積分した場合}:$\int[d\phi'_b]\bra{\phi_b}r^{L_0+\tilde L_0}\ket{\phi'_b}\Psi[\phi'_b] = \bra{\phi_b}r^{L_0+\tilde L_0}\ket{\Psi}$ になる。これは状態 $\Psi$ を時間発展させた後の\emph{波動汎関数}であり、$\phi_b$ の関数として一つの状態を表す。
+        \item \textbf{片方の端だけ固定し、もう一方には端がない場合}(円板):内側に「始めの時刻」の円がないので、始状態を指定する場所がない。代わりに原点に演算子 $\mathcal A$ を置くと、結果 $\Psi_{\mathcal A}[\phi_b]$ はやはり $\phi_b$ の関数、つまり状態の波動汎関数になる。原点に置いた演算子が始状態の役割を果たしている、というのが状態・演算子対応の中身である。
+    \end{itemize}
+    つまり、境界を一つだけ固定して残りを積分しきった経路積分は、遷移振幅という「数」ではなく、固定した境界の配位の関数、すなわち\textbf{状態}を与える。
+\end{note}
+
+\paragraph{演算子 $\to$ 状態}
+$z$平面上の単位円板 $|z|\leq 1$ を考え、その原点に局所演算子$\mathcal{A}$を挿入する。
+円板の境界 $|z|=1$ 上の場の値を $\phi_b$ に固定し、円板内部の場 $\phi_i$ について経路積分を行う。すると、境界値 $\phi_b$ の汎関数
+\begin{align}
+    \Psi_{\mathcal A}[\phi_b] = \int [d\phi_i]_{\phi_b}\, e^{-S[\phi_i]}\, \mathcal{A}(0)\label{disk wavefunctional}
+\end{align}
+が得られる。ここで $[d\phi_i]_{\phi_b}$ は、境界で $\phi=\phi_b$ となる場の配位についての積分を表す。
+この汎関数 $\Psi_{\mathcal A}[\phi_b]$ は、$|z|=1$ という「一定時刻」の円周上で定義された状態を、シュレディンガー表現で書いたもの(波動汎関数)にほかならない。
+こうして、演算子 $\mathcal A$ から状態 $\ket{\Psi_{\mathcal A}}$ が一つ決まる。
+\begin{note}
+    シュレディンガー表現とは、ある時刻での場の演算子 $\hat\phi(\boldsymbol x)$ の固有状態、つまり場の配位の固有状態で状態を展開したものである。
+    \begin{align*}
+        \hat\phi(\boldsymbol x)\ket{\phi} = \phi(\boldsymbol x)\ket{\phi}, \qquad \Psi[\phi] = \braket{\phi}{\Psi}
+    \end{align*}
+    動径量子化では「時刻一定の面」が原点を中心とする円になるので、$|z|=1$ 上の配位 $\phi_b$ がこの $\phi(\boldsymbol x)$ の役割を果たす。
+\end{note}
+量子力学との対応をまとめると次のようになる。
+\begin{table}[htbp]
+  \centering
+  \renewcommand{\arraystretch}{1.4}
+  \begin{tabular}{ll}
+    \toprule
+    量子力学 & 場の理論 \\
+    \midrule
+    状態 $\lvert\psi\rangle$
+      & 状態 $\lvert \Psi_{\mathcal A}\rangle$(演算子 $\mathcal{A}$ が作る) \\
+    位置の固有状態 $\lvert x\rangle$
+      & 場の配位の固有状態 $\lvert\phi_{\mathrm{b}}\rangle$ \\
+    波動関数 $\psi(x) = \langle x\vert\psi\rangle$
+      & 波動汎関数 $\Psi_{\mathcal{A}}[\phi_{\mathrm{b}}] = \langle\phi_{\mathrm{b}}\vert \Psi_{\mathcal A}\rangle$ \\
+    \bottomrule
+  \end{tabular}
+  \caption{量子力学のシュレディンガー表現と、演算子・状態対応における波動汎関数の対応}
+\end{table}
+
+\paragraph{状態 $\to$ 演算子}
+逆に、任意の状態 $\Psi[\phi_b]$ が与えられたとき、それに対応する局所演算子を作ろう。
+$0<r<1$ として、円環 $r\leq|z|\leq 1$ を考える。外側の円 $|z|=1$ 上の場を $\phi_b$ に、内側の円 $|z|=r$ 上の場を $\phi'_b$ に固定し、円環内部の場 $\phi_i$ について経路積分を行う。さらに内側の円の上に状態 $r^{-L_0-\tilde L_0}\Psi$ を置き、$\phi'_b$ についても積分する。
+\begin{align}
+    \int [d\phi'_{\mathrm{b}}]\, [d\phi_{\mathrm{i}}]_{\phi_{\mathrm{b}}, \phi'_{\mathrm{b}}}\, e^{-S[\phi_{\mathrm{i}}]}\, \big(r^{-L_0 - \tilde{L}_0} \Psi\big)[\phi'_{\mathrm{b}}] \label{annulus path integral}
+\end{align}
+円環内部の経路積分は、内側の円 $|z|=r$ から外側の円 $|z|=1$ への時間発展にちょうど対応している。実際、$z=e^{-iw}$, $w=\sigma+i\tau$ より $\tau=\ln|z|$ であり、円筒上のハミルトニアンは(定数項を除いて) $L_0+\tilde L_0$ なので、表\ref{tab:annulus}のような対応がつく。
+\begin{table}[htbp]
+  \centering
+  \renewcommand{\arraystretch}{1.4}
+  \begin{tabular}{lll}
+    \toprule
+      & 量子力学 & 動径量子化 \\
+    \midrule
+    始めの時刻
+      & $t_i$
+      & $\tau_i = \ln r$(内側の円) \\
+    終わりの時刻
+      & $t_f$
+      & $\tau_f = 0$(外側の円) \\
+    その時刻での「位置」
+      & $x_i,\ x_f$
+      & 円の上の場の配位 $\phi'_{\mathrm{b}},\ \phi_{\mathrm{b}}$ \\
+    経過時間
+      & $t_f - t_i$
+      & $0 - \ln r = -\ln r\ (>0)$ \\
+    時間発展の演算子
+      & $e^{-H(t_f - t_i)}$
+      & $e^{(L_0+\tilde L_0)\ln r}=r^{L_0 + \tilde{L}_0}$ \\
+    \bottomrule
+  \end{tabular}
+  \caption{量子力学の経路積分と、動径量子化における円環上の経路積分の対応}
+  \label{tab:annulus}
+\end{table}
+したがって、円環上の経路積分は時間発展演算子の行列要素
+\begin{align}
+    \int[d\phi_i]_{\phi_b,\phi'_b}\,e^{-S[\phi_i]} = \bra{\phi_b}\,r^{L_0+\tilde L_0}\,\ket{\phi'_b}
+\end{align}
+を与える。これを\eqref{annulus path integral}式に代入し、$\int[d\phi'_b]\ket{\phi'_b}\bra{\phi'_b}=1$ を使うと
+\begin{align}
+    \eqref{annulus path integral}
+    = \bra{\phi_b}\,r^{L_0+\tilde L_0}\, r^{-L_0-\tilde L_0}\ket{\Psi}
+    = \Psi[\phi_b]
+\end{align}
+となり、外側の円の上では元の状態 $\Psi[\phi_b]$ がそのまま再現される。
+つまり\eqref{annulus path integral}式は、「円環を伝播するあいだに $r^{L_0+\tilde L_0}$ だけ時間発展するので、内側の円にはあらかじめ時間を逆向きに戻した状態 $r^{-L_0-\tilde L_0}\Psi$ を置いておく」という操作を式にしたものである。
+
+この結果は $r$ によらない。そこで $r\to 0$ の極限をとると、円環は原点に穴の開いた円板になり、内側の円上に置いたもの $r^{-L_0-\tilde L_0}\Psi$ は原点の一点に縮む。これは原点に挿入された局所演算子とみなせる。
+こうして、任意の状態 $\Psi$ に対応する局所演算子が得られ、\eqref{disk wavefunctional}式と合わせて状態と局所演算子が一対一に対応することがわかる。
+\begin{note}
+    $r^{-L_0-\tilde L_0}$ は $r\to0$ で発散しうるが、これは問題ない。状態 $\Psi$ を $L_0,\tilde L_0$ の固有状態で展開すると、各項は $r^{-h-\tilde h}$ 倍されるだけであり、これは原点に置く演算子の規格化を $r$ に応じて変えていることに相当する。経路積分全体としては\eqref{annulus path integral}式が $r$ によらず $\Psi[\phi_b]$ に等しいので、極限は well-defined である。
+\end{note}
+
 
 
 
